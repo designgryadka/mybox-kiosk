@@ -67,7 +67,7 @@ nav img { position: absolute; width: 100%; left: 0; top: 0 }
   width: 102rem;
   height: 102rem;
   margin: -6rem 0;
-  background: url("../assets/catalog/category-grid.png") no-repeat 0 0 / 300% 300%;
+  background: url("../assets/catalog/webp/category-grid.webp") no-repeat 0 0 / 300% 300%;
 }
 nav button:last-child { font-size: 19rem }
 .menu {

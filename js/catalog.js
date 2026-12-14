@@ -4,7 +4,7 @@ const menu = document.querySelector('.menu');
 const nav = document.querySelector('nav');
 const search = document.querySelector('#search');
 const dialog = document.querySelector('dialog');
-const path = name => `assets/catalog/${name}.png`;
+const path = name => `assets/catalog/webp/${name}.webp`;
 const money = price => `${price} ₽`;
 const cards = [];
 const groups = [];
