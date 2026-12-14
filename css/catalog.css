@@ -41,17 +41,23 @@ nav button {
   padding: 14rem 0 20rem;
   background: transparent;
   border-radius: 12rem;
-  line-height: 24rem;
+  font: 400 22rem/24rem Juneau,sans-serif;
+  color: #71717b;
   white-space: pre;
 }
 nav button + button { margin-top: 25rem }
 nav button + button::before { content: ''; position: absolute; top: -13rem; width: 100%; height: 1rem; background: #d4d4d8 }
-nav button[aria-pressed=true] { background: white; box-shadow: var(--shadow) }
+nav button[aria-pressed=true] { color: #09090b; background: white; box-shadow: var(--shadow) }
 nav span { display: block; position: relative; width: 90rem; height: 90rem; overflow: hidden }
 nav img { position: absolute; width: 100%; left: 0; top: 0 }
 .signature img { width: 140.11%; left: -19.77%; top: -19.21% }
 .baked-category img { width: 121.57%; left: -10.78%; top: -6.86% }
-.tube { width: 157rem; height: 109rem; margin-top: -9rem }
+.tube {
+  width: 157rem;
+  height: 109rem;
+  margin-top: -9rem;
+  mask-image: linear-gradient(to left, transparent, black 37rem);
+}
 .tube img { width: 134.6rem; left: auto; right: 0; top: -14.65rem }
 .wok img { width: 128.66%; left: -14.22%; top: -15.09% }
 .sets { width: 103rem }
@@ -69,7 +75,7 @@ nav img { position: absolute; width: 100%; left: 0; top: 0 }
   margin: -6rem 0;
   background: url("../assets/catalog/webp/category-grid.webp") no-repeat 0 0 / 300% 300%;
 }
-nav button:last-child { font-size: 19rem }
+
 .menu {
   isolation: isolate;
   top: 128rem;

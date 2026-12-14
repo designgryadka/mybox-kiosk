@@ -108,7 +108,7 @@ find('.promo-open').onclick = () => {
   promo.showModal();
   field.focus();
 };
-for (const close of promo.querySelectorAll('.cross,.cancel')) close.onclick = () => promo.close();
+promo.querySelector('.cross').onclick = () => promo.close();
 promo.querySelector('form').onsubmit = event => {
   event.preventDefault();
   cart.promo = field.value.trim();

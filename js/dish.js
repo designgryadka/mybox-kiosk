@@ -86,7 +86,7 @@ export function openDish(item, onSave) {
   gallery.scrollLeft = 0;
 }
 
-dish.querySelector('.back').onclick = () => dish.close();
+for (const close of dish.querySelectorAll('.back, .wok-close')) close.onclick = () => dish.close();
 gallery.onclick = event => {
   const slide = event.target.closest('.gallery > div');
   if (!slide) return;

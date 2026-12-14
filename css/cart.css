@@ -1,3 +1,9 @@
+@font-face {
+  font-family: Inter;
+  font-weight: 500;
+  src: url("../assets/fonts/Inter-Medium.ttf") format("truetype");
+  font-display: swap;
+}
 .cart { background: white }
 .bar { height: 120rem; padding: 32rem }
 .bar > img { width: 137rem }
@@ -13,7 +19,7 @@
 .heading,.line,.adjust,.sides,.promo-open,.actions,.keyboard > div { display: flex; align-items: center }
 .heading { justify-content: space-between; margin-bottom: 24rem }
 .heading h1,.code h2 { margin: 0; font: 500 56rem/1 Juneau }
-.clear,.adjust,.promo-open,.code input,.cancel,.cross,.cart footer a {
+.clear,.adjust,.promo-open,.code input,.cross,.cart footer a {
   border-radius: 999rem;
   background: radial-gradient(ellipse at top,#f6f6f6,white);
   box-shadow: var(--shadow);
@@ -67,14 +73,14 @@ button:disabled { opacity: .28 }
 .checkout { width: 481rem }
 .code {
   position: fixed;
-  inset: 934rem 0 0;
-  width: 1080rem;
+  inset: 914rem 0 20rem;
+  width: 1040rem;
   height: 986rem;
   max-width: none;
   max-height: none;
   padding: 0;
-  border-radius: 44rem 44rem 0 0;
-  background: linear-gradient(white 322rem, #f5f6fa 322rem);
+  border-radius: 56rem;
+  background: linear-gradient(white 322rem, #f4f4f5 322rem);
 }
 .code::backdrop { background: #0006 }
 .code form { display: block; text-align: center; padding-top: 76rem }
@@ -83,7 +89,7 @@ button:disabled { opacity: .28 }
   display: block;
   width: 500rem;
   height: 80rem;
-  margin: 43rem auto 108rem;
+  margin: 43rem auto 102rem;
   padding: 0 24rem;
   font: 400 32rem Juneau;
   text-align: center;
@@ -93,19 +99,25 @@ button:disabled { opacity: .28 }
   caret-color: #ff6900;
 }
 .code input::placeholder { color: #9f9fa9 }
-.keyboard > div { justify-content: center; gap: 12rem; margin-bottom: 12rem }
+.keyboard > div { width: 960rem; margin: 0 auto 12rem; gap: 12rem }
+.keyboard > div:nth-child(3) { width: 864rem }
+.keyboard > div:last-child { width: 816rem }
 .keyboard button {
-  background: white;
-  width: 90rem;
+  flex: 1;
   height: 94rem;
+  color: black;
+  background: white;
   border-radius: 20rem;
-  box-shadow: 0 1.3rem #0006;
-  font: 500 36rem/1 Juneau,sans-serif;
+  border-bottom: 1rem solid #d8d8de;
+  box-shadow: 0 4rem 4rem #00000014;
+  font: 500 36rem/1 Inter,sans-serif;
 }
-.keyboard .erase { width: 141rem; background: #dde1ec url("../assets/cart/erase.svg") center / 36rem no-repeat }
-.actions { position: absolute; left: 24rem; right: 24rem; bottom: 44rem; justify-content: space-between }
-.actions .cancel,.notice button { width: 308rem; height: 90rem; font: 500 38rem Juneau }
-.actions .orange { width: 434rem }
+.keyboard .erase {
+  flex: 0 0 135rem;
+  background: white url("../assets/cart/erase.svg") center / 29rem no-repeat;
+}
+.actions { position: absolute; inset: auto 0 44rem; justify-content: center }
+.actions .orange { width: 418rem }
 .notice { font-size: 34rem; padding: 40rem; background: white }
 .notice form { margin-top: 40rem }
-.notice button { width: 275rem }
+.notice button { width: 275rem; height: 90rem; font: 500 38rem Juneau }
