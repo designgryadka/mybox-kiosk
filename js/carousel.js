@@ -19,17 +19,12 @@ export class Carousel {
       card.className = 'card';
       card.type = 'button';
       card.setAttribute('aria-label', banner.label);
-      if (banner.template) {
-        card.classList.add('feature');
-        card.append(document.getElementById(banner.template).content.cloneNode(true));
-      } else {
-        const img = new Image();
-        img.src = banner.src;
-        img.alt = banner.label;
-        img.draggable = false;
-        if (banner.inset) img.style.setProperty("--inset", banner.inset);
-        card.append(img);
-      }
+      const img = new Image();
+      img.src = banner.src;
+      img.alt = banner.label;
+      img.draggable = false;
+      if (banner.inset) img.style.setProperty("--inset", banner.inset);
+      card.append(img);
       const offer = banner.offerId && document.getElementById(banner.offerId);
       if (offer) {
         card.setAttribute('aria-haspopup', 'dialog');
@@ -173,7 +168,7 @@ export class Carousel {
     const fill = this.segments[this.index].firstElementChild;
     const animation = fill.animate(
       [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
-      { duration: this.config.banners[this.index].dwell ?? this.config.dwell, fill: 'forwards', easing: 'linear' }
+      { duration: this.config.dwell, fill: 'forwards', easing: 'linear' }
     );
     this.animation = animation;
     animation.onfinish = () => {

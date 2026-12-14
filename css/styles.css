@@ -151,3 +151,6 @@ header {
   from { opacity: 0 }
   to { opacity: 1 }
 }
+
+.home-switch { position: absolute; top: calc(40 * var(--u)); left: calc(32 * var(--u)); pointer-events: auto }
+.home-switch .brand { position: static; display: block }
