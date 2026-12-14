@@ -1,0 +1,1 @@
+export const config = Object.freeze({ dwell:3000, transition:800, swipeThreshold:35, spacing:69, banners:[1,2,3,4].map(n=>({src:`assets/images/banner-${n}.svg`,label:['Горячий том ям','Любимые роллы','Сет для компании','Выгодное предложение'][n-1]})) });
