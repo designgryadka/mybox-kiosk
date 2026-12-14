@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>MYBOX — КСО</title>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/offer.css">
 </head>
 <body>
   <main class="kiosk">
@@ -29,6 +30,26 @@
       </div>
       <p id="status" role="status"></p>
     </section>
+    <dialog class="offer" id="birthday" aria-labelledby="birthday-title">
+      <form method="dialog">
+        <button aria-label="Закрыть акцию" autofocus></button>
+      </form>
+      <div class="offer-scroll">
+        <img class="offer-hero" src="assets/offer/birthday.webp" loading="lazy" alt="С днём рождения MYBOX">
+        <div class="offer-body">
+          <h1 id="birthday-title">MYBOX — 14 лет! Разбей пиньяту и забери подарок</h1>
+          <p class="offer-date">Срок действия акции — до 15 декабря</p>
+          <div class="offer-copy">
+            <p>Нам исполняется 14 лет — и вместо торжественных речей мы спрятали подарки<br>в оранжевой пиньяте-ламе в мобильном приложении MYBOX🎉</p>
+            <p>Сделай 14 ударов по экрану в мобильном приложении — по одному за каждый год MYBOX — и забирай гарантированный приз: любимый ролл или сет, скидку до 400 ₽ или до 500 майбаксов на счёт.</p>
+            <p>Уже сыграл? Возвращайся снова: после первой игры пиньята появляется в приложении раз<br>в 2 дня, так что подарков может быть несколько.</p>
+          </div>
+          <div class="offer-qr">
+            <img src="assets/offer/qr.png" loading="lazy" alt="QR-код акции">
+          </div>
+        </div>
+      </div>
+    </dialog>
   </main>
   <script type="module" src="js/app.js"></script>
 </body>

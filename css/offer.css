@@ -1,0 +1,73 @@
+.card[aria-haspopup="dialog"] { -webkit-tap-highlight-color: transparent }
+@font-face {
+  font-family: Juneau;
+  src: url("../assets/fonts/Juneau-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+.offer {
+  position: fixed;
+  inset: calc(139 * var(--u)) 0 0;
+  margin: auto;
+  width: calc(1040 * var(--u));
+  height: calc(1741 * var(--u));
+  max-width: none;
+  max-height: none;
+  border: none;
+  padding: 0;
+  border-radius: calc(56 * var(--u));
+  overflow: hidden;
+  color: inherit;
+  background: white;
+}
+.offer::backdrop { background: rgb(0 0 0 / 60%) }
+.offer-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.offer form button {
+  position: absolute;
+  z-index: 1;
+  top: calc(24 * var(--u));
+  right: calc(24 * var(--u));
+  width: calc(80 * var(--u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: black url("../assets/cart/close.svg") center / 52% no-repeat;
+  box-shadow: 0 1px calc(5 * var(--u)) #00000017, 0 0 calc(66 * var(--u)) #4d4d4d1a;
+}
+.offer form button:active { transform: scale(.96) }
+.offer-hero { display: block; width: 100%; aspect-ratio: 1 }
+.offer-body {
+  position: relative;
+  margin-top: calc(-44 * var(--u));
+  border-radius: calc(44 * var(--u)) calc(44 * var(--u)) 0 0;
+  background: white;
+  padding: calc(40 * var(--u));
+}
+.offer h1,.offer p { margin: 0 }
+.offer h1 { font: 500 calc(36 * var(--u))/calc(32 * var(--u)) Juneau,sans-serif }
+.offer .offer-date {
+  margin-top: calc(8 * var(--u));
+  font-size: calc(24 * var(--u));
+  line-height: calc(32 * var(--u));
+  background: linear-gradient(#ffd8bd, #fda475 5.55%, #fc7b50 23%, #fb5e29 61%, #fa6705 92%);
+  background-clip: text;
+  color: transparent;
+}
+.offer-copy {
+  margin-top: calc(24 * var(--u));
+  display: grid;
+  gap: calc(12 * var(--u));
+  font: 400 calc(22 * var(--u))/calc(26 * var(--u)) Juneau,sans-serif;
+}
+.offer-qr {
+  position: relative;
+  width: calc(320 * var(--u));
+  height: calc(322 * var(--u));
+  margin: calc(40 * var(--u)) auto 0;
+  overflow: hidden;
+}
+.offer-qr img { position: absolute; width: 122.2%; height: 122.05%; left: -10.98%; top: -11.08% }

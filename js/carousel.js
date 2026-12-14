@@ -25,9 +25,15 @@ export class Carousel {
       img.draggable = false;
       if (banner.inset) img.style.setProperty("--inset", banner.inset);
       card.append(img);
+      const offer = banner.offerId && document.getElementById(banner.offerId);
+      if (offer) {
+        card.setAttribute('aria-haspopup', 'dialog');
+        card.setAttribute('aria-controls', offer.id);
+      }
       card.addEventListener('click', event => {
         if (event.detail && this.swiped) return;
         if (i !== this.index) this.go(i);
+        else if (offer) this.showOffer(offer);
       });
       this.root.append(card);
       this.cards.push(card);
@@ -133,6 +139,18 @@ export class Carousel {
     });
   }
 
+  showOffer(offer) {
+    offer.showModal();
+    this.paused = true;
+    this.animation?.pause();
+    offer.addEventListener('close', () => {
+      this.paused = false;
+      if (document.hidden) return;
+      if (this.animation?.playState === 'paused') this.animation.play();
+      else this.schedule();
+    }, {once: true});
+  }
+
   stop() {
     if (this.moves.length) this.moves[0].onfinish = null;
     this.animation?.cancel();
@@ -141,7 +159,7 @@ export class Carousel {
 
   schedule() {
     this.stop();
-    if (document.hidden) return;
+    if (document.hidden || this.paused) return;
     const move = this.moves[0];
     if (move && move.playState !== 'finished') {
       move.onfinish = () => this.schedule();
@@ -154,7 +172,7 @@ export class Carousel {
     );
     this.animation = animation;
     animation.onfinish = () => {
-      if (this.animation === animation) this.go(this.index + 1);
+      if (!this.paused && this.animation === animation) this.go(this.index + 1);
     };
   }
 

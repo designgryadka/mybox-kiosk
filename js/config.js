@@ -10,7 +10,7 @@ export const config = Object.freeze({
     tilt: 2
   },
   banners: [
-    { src: 'assets/images/Banner-2.png', label: 'С днём рождения MYBOX', inset: 44.47 },
+    { src: 'assets/images/Banner-2.png', label: 'С днём рождения MYBOX', inset: 44.47, offerId: 'birthday' },
     { src: 'assets/images/Banner-3.png', label: 'Фруктовая мотивация' },
     { src: 'assets/images/Banner-4.png', label: 'Тубус-ролл — ешь без палочек' },
     { src: 'assets/images/Banner-1.png', label: 'Два ролла в подарок' }
