@@ -20,7 +20,7 @@ document.querySelectorAll('[data-order]').forEach(button => {
     if (event.buttons) button.classList.remove('pressed');
   });
   button.addEventListener('click', () => {
-    status.textContent = `Выбрано: ${button.textContent.trim()}`;
+    window.location.assign("catalog.html");
   });
 });
 document.querySelector('.language').addEventListener('click', () => {

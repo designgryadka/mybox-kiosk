@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MYBOX — Каталог</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/catalog.css">
+</head>
+<body>
+  <main class="kiosk catalog">
+    <a href="index.html" aria-label="На стартовый экран"><img class="brand" src="assets/images/Logo.svg" alt="MYBOX"></a>
+    <input id="search" type="search" placeholder="Суши и роллы" aria-label="Поиск по каталогу">
+    <div class="language"><img src="assets/images/country.svg" alt="">RU</div>
+    <nav aria-label="Категории"></nav>
+    <div class="menu" aria-label="Меню" tabindex="0"></div>
+    <footer>
+      <div class="thumbnails"></div>
+      <button class="basket" aria-label="Корзина"><img src="assets/catalog/bag.svg" alt=""><output></output></button>
+    </footer>
+    <dialog aria-label="Корзина">
+      <form method="dialog"><h2>Корзина</h2><button aria-label="Закрыть">×</button></form>
+      <div class="summary"></div>
+    </dialog>
+  </main>
+  <template id="product">
+    <article>
+      <div class="photo">
+        <img alt="">
+        <div class="counter">
+          <button class="minus" aria-label="Убрать один"></button>
+          <output></output>
+          <button class="plus" aria-label="Добавить один"></button>
+        </div>
+      </div>
+      <h3></h3>
+      <small></small>
+      <p></p>
+      <strong></strong><del></del>
+    </article>
+  </template>
+  <script type="module" src="js/catalog.js"></script>
+</body>
+</html>
