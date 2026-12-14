@@ -1,9 +1,10 @@
+import { openDish, extraCost } from './dish.js';
 import { categories, sections, product, initialBasket } from './catalog-data.js';
 
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('nav');
 const search = document.querySelector('#search');
-const dialog = document.querySelector('dialog');
+const dialog = document.querySelector('.catalog > dialog');
 const path = name => `assets/catalog/webp/${name}.webp`;
 const money = price => `${price} ₽`;
 const cards = [];
@@ -18,8 +19,8 @@ function image(name) {
 }
 
 function updateBasket() {
-  const change = cards.reduce((sum, item) => sum + item.count - item.initial, 0);
-  const total = money(initialBasket.total + change * product.price);
+  const change = cards.reduce((sum, item) => sum + (item.count - item.initial) * product.price + item.count * extraCost(item), 0);
+  const total = money(initialBasket.total + change);
   const previews = [...initialBasket.previews];
   for (const item of cards) {
     if (item.count > item.initial) previews.unshift(item.name);
@@ -37,7 +38,12 @@ function makeProduct(name) {
   const item = { name, card, initial, count: initial };
   cards.push(item);
   card.querySelector('img').src = path(name);
-  card.querySelector('h3').textContent = product.name;
+  const open = card.querySelector('.open-dish');
+  open.textContent = product.name;
+  open.onclick = () => openDish(item, () => {
+    render();
+    updateBasket();
+  });
   card.querySelector('small').textContent = product.portion;
   card.querySelector('p').textContent = product.description;
   card.querySelector('strong').textContent = money(product.price);

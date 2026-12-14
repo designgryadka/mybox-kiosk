@@ -11,6 +11,7 @@
   <link rel="preload" as="image" href="assets/catalog/webp/roe.webp" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/catalog.css">
+  <link rel="stylesheet" href="css/dish.css">
 </head>
 <body>
   <main class="kiosk catalog">
@@ -28,6 +29,68 @@
       <div class="summary"></div>
     </dialog>
   </main>
+  <dialog id="dish" class="kiosk catalog" aria-labelledby="dish-title">
+    <div class="dish-top">
+      <img src="assets/images/Logo.svg" alt="MYBOX">
+      <div class="language"><img src="assets/images/country.svg" alt="">RU</div>
+    </div>
+    <div class="dish-scroll">
+      <div class="gallery" tabindex="0" aria-label="Фотографии блюда">
+      </div>
+      <div class="dish-body">
+        <div>
+          <h1 id="dish-title">Ролл Филадельфия с лососем и крабом</h1>
+          <div class="facts">104 шт / 2409 г <span>254.8 ккал</span><img src="assets/dish/info.svg" alt=""></div>
+          <p>Тропический реверанс японской классике: лосось, сливочный сыр и огурец под аккордом манго и сладкого васаби. В каждом кусочке — солнечный всплеск, будто лето внезапно ворвалось на вашу тарелку.</p>
+        </div>
+        <dl>
+          <dt>Состав</dt>
+          <dd>нори, рис, краб микс, огурец, сыр сливочный, лосось, соус Манго, кунжут чёрный</dd>
+          <dt>Аллергены</dt>
+          <dd>рыба, ракообразные, яйца, горчица, молоко, и продукты их переработки</dd>
+        </dl>
+        <div>
+          <h2>Добавить по вкусу</h2>
+          <div class="extras"></div>
+        </div>
+        <div>
+          <h2>Убрать ингредиенты</h2>
+          <div class="exclusions"></div>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <button class="back" aria-label="Назад" autofocus></button>
+      <div class="stepper">
+        <button data-step="-1" aria-label="Уменьшить количество"></button>
+        <output></output>
+        <button data-step="1" aria-label="Увеличить количество"></button>
+      </div>
+      <button class="confirm"><span>В корзине:</span> 570 ₽</button>
+    </footer>
+  </dialog>
+  <template id="dish-photos">
+        <div>
+          <img src="assets/dish/roll.webp" alt="Ролл с лососем">
+          <img class="pepper" src="assets/dish/pepper.svg" alt="Острое">
+          <div class="badges"><span>Новое</span><span>Хит</span></div>
+        </div>
+        <div><img src="assets/dish/nori.webp" alt="Ролл с креветкой"></div>
+        <div><img src="assets/dish/tuna.webp" alt="Суши с тунцом"></div>
+  </template>
+  <template id="extra">
+    <div class="extra">
+      <button class="pick">
+        <img alt="">
+        <span></span>
+      </button>
+      <div class="stepper" hidden>
+        <button data-step="-1"></button>
+        <output></output>
+        <button data-step="1"></button>
+      </div>
+    </div>
+  </template>
   <template id="product">
     <article>
       <div class="photo">
@@ -38,7 +101,7 @@
           <button class="plus" aria-label="Добавить один"></button>
         </div>
       </div>
-      <h3></h3>
+      <h3><button class="open-dish"></button></h3>
       <small></small>
       <p></p>
       <strong></strong><del></del>

@@ -1,0 +1,97 @@
+.open-dish { background: transparent; width: auto; text-align: left }
+.open-dish::after { content: ""; position: absolute; inset: 0; z-index: 1 }
+.photo .counter { z-index: 2 }
+.discount::after { pointer-events: none }
+#dish {
+  width: 1080rem;
+  height: 1920rem;
+  max-width: none;
+  max-height: none;
+  position: fixed;
+  margin: auto;
+  padding: 0;
+  border-radius: 0;
+  font: 500 22rem/1 Juneau,sans-serif;
+}
+#dish::backdrop { background: #292929 }
+#dish button { -webkit-tap-highlight-color: transparent; width: auto; height: auto; border-radius: 999rem; font: inherit }
+.dish-top { height: 113rem; padding: 32rem }
+.dish-top > img { width: 136rem }
+#dish .language { right: 32rem; top: 25rem }
+.dish-scroll { height: calc(100% - 113rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none }
+.gallery {
+  position: relative;
+  display: flex;
+  gap: 16rem;
+  padding: 0 24rem;
+  scroll-padding: 0 24rem;
+  scroll-snap-type: x mandatory;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.gallery::-webkit-scrollbar,.dish-scroll::-webkit-scrollbar { display: none }
+.gallery > div { flex: 0 0 764rem; height: 764rem; position: relative; scroll-snap-align: start }
+.gallery > div:last-child { scroll-snap-align: end }
+.gallery img:first-child { width: 100%; height: 100%; border-radius: 36rem; object-fit: cover; -webkit-user-drag: none }
+.pepper { position: absolute; top: 24rem; left: 24rem; width: 64rem }
+.badges { position: absolute; bottom: 24rem; left: 24rem; display: flex; gap: 12rem }
+.badges span {
+  padding: 6rem 8rem;
+  font-size: 16rem;
+  text-transform: uppercase;
+  border-radius: 32rem;
+  color: white;
+  border: 2rem solid;
+  background: linear-gradient(#78adff,#006aff);
+}
+.badges span + span { background: linear-gradient(#ff8768,#ff3819) }
+.dish-body { padding: 24rem 24rem 204rem; display: grid; gap: 40rem }
+.dish-body h1 { font: 500 36rem/32rem Juneau; margin: 0 }
+.facts { display: flex; align-items: center; gap: 14rem; color: #71717b; font: 400 20rem/22rem Juneau; margin: 12rem 0 20rem }
+.facts img { width: 20rem }
+.dish-body p { font: 400 22rem/26rem Juneau }
+.dish-body dl,.extra,#dish .exclusions button,#dish .stepper {
+  background: radial-gradient(ellipse at top,#f3f5f6,white);
+  box-shadow: var(--shadow);
+}
+.dish-body dl { margin: 0; padding: 20rem 16rem 24rem; border-radius: 24rem; line-height: 24rem }
+.dish-body dd { margin: 8rem 0 0; font: 400 20rem/18rem Juneau }
+.dish-body dd + dt { margin-top: 16rem }
+.dish-body h2 { font-size: 28rem; line-height: 24rem; margin-bottom: 20rem }
+.extras { display: grid; grid-template-columns: repeat(3,1fr); gap: 12rem }
+.extra { height: 360rem; position: relative; border-radius: 24rem; overflow: hidden }
+#dish .pick { width: 100%; height: 100%; background: none; border-radius: inherit; font: 400 20rem/20rem Juneau }
+.pick img { position: absolute; top: 16rem; left: 20rem; width: calc(100% - 40rem) }
+.pick span { position: absolute; inset: auto 16rem 12rem }
+.pick b { display: block; font: 700 22rem/22rem Juneau }
+.extra.chosen { background: #ff9c5730; box-shadow: inset 0 0 0 2rem #ff6900,var(--shadow) }
+.chosen .pick img { top: 0 }
+.chosen .pick span { text-align: right; bottom: 20rem }
+#dish .stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 229rem;
+  height: 90rem;
+  border-radius: 999rem;
+  font-size: 38rem;
+}
+#dish .stepper button { width: 78rem; height: 100%; background: url("../assets/dish/minus.svg") center / 40rem no-repeat }
+#dish .stepper button:last-child { background-image: url("../assets/dish/plus.svg") }
+#dish .extra .stepper { position: absolute; bottom: 10rem; left: 16rem; height: 58rem; width: 136rem; font-size: 28rem }
+#dish .extra .stepper button { width: 52rem; background-size: 26rem }
+.exclusions { display: flex; gap: 8rem }
+#dish .exclusions button { position: relative; padding: 12rem 24rem; line-height: 30rem }
+.exclusions [aria-pressed=true]::after {
+  content: "";
+  position: absolute;
+  inset: 10rem 24rem;
+  background: url("../assets/dish/line.svg") center / 100% 100% no-repeat;
+}
+.exclusions [aria-pressed=true]:nth-child(3)::after { background-image: url("../assets/dish/short.svg") }
+#dish footer { justify-content: center; gap: 24rem }
+#dish footer > * { pointer-events: auto }
+#dish .back { position: absolute; left: 24rem; width: 90rem; height: 90rem; background: black url("../assets/dish/back.svg") center / 42rem no-repeat }
+#dish .confirm { background: var(--orange); color: white; padding: 0 36rem 0 32rem; height: 90rem; font-size: 38rem }
+.confirm span { opacity: .64 }
