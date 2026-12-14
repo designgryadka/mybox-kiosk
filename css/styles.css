@@ -133,3 +133,21 @@ header {
 @media(prefers-reduced-motion: reduce) {
   .segment { transition: none }
 }
+
+/* Shared entrance for every native modal, including repeated openings. */
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: modal-rise 420ms cubic-bezier(.22, .75, .24, 1);
+  }
+  dialog[open]::backdrop {
+    animation: modal-dim 280ms ease-out;
+  }
+}
+@keyframes modal-rise {
+  from { transform: translateY(calc(50dvh + 50%)) }
+  to { transform: translateY(0) }
+}
+@keyframes modal-dim {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
