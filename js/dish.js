@@ -44,14 +44,31 @@ function option([id, label], i, counts) {
 }
 
 export function openDish(item, onSave) {
+  const wok = item.name === 'roe';
+  const rollContent = dish.querySelector('.roll-content');
+  const wokContent = dish.querySelector('.wok-content');
+  const content = wok ? wokContent : rollContent;
+  dish.classList.toggle('wok-modal', wok);
+  dish.setAttribute('aria-labelledby', wok ? 'wok-title' : 'dish-title');
+  rollContent.hidden = wok;
+  wokContent.hidden = !wok;
   const counts = item.extras?.slice() ?? extras.map(() => 0);
   const removed = new Set(item.removed);
   let quantity = item.count || 1;
-  if (!gallery.childElementCount) {
-    gallery.append(document.querySelector('#dish-photos').content.cloneNode(true));
+  if (wok) {
+    if (!content.childElementCount) {
+      content.append(document.querySelector('#wok-details').content.cloneNode(true));
+    }
+    for (const radio of content.querySelectorAll('input')) {
+      radio.checked = radio.value === (item.noodle ?? 'egg');
+    }
+  } else {
+    if (!gallery.childElementCount) {
+      gallery.append(document.querySelector('#dish-photos').content.cloneNode(true));
+    }
+    content.querySelector('.extras').replaceChildren(...extras.map((entry, i) => option(entry, i, counts)));
   }
-  dish.querySelector('.extras').replaceChildren(...extras.map((entry, i) => option(entry, i, counts)));
-  dish.querySelector('.exclusions').replaceChildren(...exclusions.map(label => {
+  content.querySelector('.exclusions').replaceChildren(...exclusions.map(label => {
     const button = document.createElement('button');
     button.textContent = label;
     button.setAttribute('aria-pressed', String(removed.has(label)));
@@ -63,12 +80,13 @@ export function openDish(item, onSave) {
   }));
   stepper(dish.querySelector('footer .stepper'), quantity, 1, value => { quantity = value; });
   confirm.onclick = () => {
+    if (wok) item.noodle = content.querySelector("input:checked").value;
     Object.assign(item, {count: quantity, extras: counts, removed});
     onSave();
     dish.close();
   };
   dish.showModal();
-  dish.querySelector('.dish-scroll').scrollTop = 0;
+  content.scrollTop = 0;
   gallery.scrollLeft = 0;
 }
 
