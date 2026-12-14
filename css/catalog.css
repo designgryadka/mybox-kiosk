@@ -71,6 +71,7 @@ nav img { position: absolute; width: 100%; left: 0; top: 0 }
 }
 nav button:last-child { font-size: 19rem }
 .menu {
+  isolation: isolate;
   top: 128rem;
   right: 0;
   width: 875rem;
@@ -128,6 +129,7 @@ article small,article p { display: block; color: #71717b; font: 400 16rem/18rem 
 article p { text-wrap: balance; margin: 6rem 0 8rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
 strong { display: inline-block; font: 700 28rem/24rem Juneau }
 del { margin-left: 8rem; color: #9f9fa9; text-decoration: none; font: 400 18rem/21rem Juneau; background: center / 95% 80% no-repeat url("../assets/catalog/strike.svg") }
+main.catalog > footer { z-index: 1; pointer-events: auto }
 footer {
   position: absolute;
   bottom: 0;
