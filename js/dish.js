@@ -1,4 +1,6 @@
-import { extras, extraPrice, exclusions } from './catalog-data.js';
+import { rolls } from './rolls.js';
+import { unitPrice } from './cart-data.js';
+import { extras, extraPrice } from './catalog-data.js';
 
 const dish = document.querySelector('#dish');
 const gallery = dish.querySelector('.gallery');
@@ -19,7 +21,7 @@ function stepper(element, initial, min, onChange) {
   return element.querySelector('[data-step="1"]').onclick;
 }
 
-function option([id, label], i, counts) {
+function option([id, label], i, counts, refresh) {
   const tile = extraTemplate.content.firstElementChild.cloneNode(true);
   const controls = tile.querySelector('.stepper');
   const pick = tile.querySelector('.pick');
@@ -31,6 +33,7 @@ function option([id, label], i, counts) {
   controls.querySelector('[data-step="1"]').ariaLabel = 'Добавить: ' + label;
   function render(value) {
     counts[i] = value;
+    refresh();
     controls.hidden = !value;
     tile.classList.toggle('chosen', value > 0);
   }
@@ -40,7 +43,8 @@ function option([id, label], i, counts) {
 }
 
 export function openDish(item, onSave) {
-  const wok = item.name === 'roe';
+  const product = rolls[item.name];
+  const wok = !!product.modal;
   const rollContent = dish.querySelector('.roll-content');
   const wokContent = dish.querySelector('.wok-content');
   const content = wok ? wokContent : rollContent;
@@ -51,35 +55,34 @@ export function openDish(item, onSave) {
   rollContent.hidden = wok;
   wokContent.hidden = !wok;
   const counts = item.extras?.slice() ?? extras.map(() => 0);
-  const removed = new Set(item.removed);
   let quantity = item.count || 1;
+  function refresh() {
+    confirm.querySelector('output').value = quantity * unitPrice(item.name, {extras: counts}) + ' ₽';
+  }
   if (wok) {
     if (!content.childElementCount) {
       content.append(document.querySelector('#wok-details').content.cloneNode(true));
-    }
-    for (const radio of content.querySelectorAll('input')) {
-      radio.checked = radio.value === (item.noodle ?? 'egg');
     }
   } else {
     if (!gallery.childElementCount) {
       gallery.append(document.querySelector('#dish-photos').content.cloneNode(true));
     }
-    content.querySelector('.extras').replaceChildren(...extras.map((entry, i) => option(entry, i, counts)));
+    content.querySelector('.extras').replaceChildren(...extras.map((entry, i) => option(entry, i, counts, refresh)));
+    gallery.querySelector('.pepper').hidden = !product.spicy;
+    const badges = gallery.querySelectorAll('.badges span');
+    badges[0].hidden = product.badge !== 'NEW';
+    badges[1].hidden = product.badge !== 'ХИТ';
   }
-  content.querySelector('.exclusions').replaceChildren(...exclusions.map(label => {
-    const button = document.createElement('button');
-    button.textContent = label;
-    button.setAttribute('aria-pressed', String(removed.has(label)));
-    button.onclick = () => {
-      if (!removed.delete(label)) removed.add(label);
-      button.setAttribute('aria-pressed', String(removed.has(label)));
-    };
-    return button;
-  }));
-  stepper(dish.querySelector('footer .stepper'), quantity, 1, value => { quantity = value; });
+  const photo = content.querySelector('.gallery img, .wok-photo');
+  photo.src = product.photo;
+  photo.alt = product.name;
+  content.querySelector('h1').textContent = product.name;
+  content.querySelector('.facts').textContent = product.portion;
+  content.querySelector('.dish-body p').textContent = product.description;
+  refresh();
+  stepper(dish.querySelector('footer .stepper'), quantity, 1, value => { quantity = value; refresh(); });
   confirm.onclick = () => {
-    if (wok) item.noodle = content.querySelector("input:checked").value;
-    Object.assign(item, {count: quantity, extras: counts, removed});
+    Object.assign(item, {count: quantity, extras: counts});
     onSave();
     dish.close();
   };

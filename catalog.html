@@ -35,23 +35,13 @@
       </div>
       <div class="dish-body">
         <div>
-          <h1 id="dish-title">Ролл Филадельфия с лососем и крабом</h1>
-          <div class="facts">104 шт / 2409 г <span>254.8 ккал</span><img src="assets/dish/info.svg" alt=""></div>
-          <p>Тропический реверанс японской классике: лосось, сливочный сыр и огурец под аккордом манго и сладкого васаби. В каждом кусочке — солнечный всплеск, будто лето внезапно ворвалось на вашу тарелку.</p>
+          <h1 id="dish-title"></h1>
+          <div class="facts"></div>
+          <p></p>
         </div>
-        <dl>
-          <dt>Состав</dt>
-          <dd>нори, рис, краб микс, огурец, сыр сливочный, лосось, соус Манго, кунжут чёрный</dd>
-          <dt>Аллергены</dt>
-          <dd>рыба, ракообразные, яйца, горчица, молоко, и продукты их переработки</dd>
-        </dl>
         <div>
           <h2>Добавить по вкусу</h2>
           <div class="extras"></div>
-        </div>
-        <div>
-          <h2>Убрать ингредиенты</h2>
-          <div class="exclusions"></div>
         </div>
       </div>
     </div>
@@ -64,40 +54,22 @@
         <output></output>
         <button data-step="1" aria-label="Увеличить количество"></button>
       </div>
-      <button class="confirm"><span>В корзине:</span> 570 ₽</button>
+      <button class="confirm"><span>В корзине:</span> <output></output></button>
     </footer>
   </dialog>
   <template id="wok-details">
-    <img class="wok-photo" src="assets/dish/wok.webp" alt="Вок с курицей и овощами">
+    <img class="wok-photo" alt="">
     <div class="dish-body">
       <div>
-        <h1 id="wok-title">Вок Курица в терияки-соусе</h1>
-        <div class="facts">104 шт / 2409 г <span>254.8 ккал</span><img src="assets/dish/info.svg" alt=""></div>
-        <p>Нежная курочка в сладко-солёном терияки с овощами — любимая классика в азиатском стиле.</p>
-      </div>
-      <dl>
-        <dt>Состав</dt>
-        <dd>вода, соус рыбный, соус Терияки, кабачок, капуста пекинская, мука пшеничная, морковь, курица, соль, лук репчатый, фасоль стручковая, кунжут белый, чеснок, имбирь</dd>
-        <dt>Аллергены</dt>
-        <dd>злаки, содержащие глютен, и продукты их переработки, соя</dd>
-      </dl>
-      <div>
-        <h2 id="noodle-title">Выбрать лапшу</h2>
-        <div class="noodles" role="radiogroup" aria-labelledby="noodle-title">
-          <label><input type="radio" name="noodle" value="egg" checked><img src="assets/dish/egg.webp" alt="">Яичная<small>180 г</small></label>
-          <label><input type="radio" name="noodle" value="glass"><img src="assets/dish/glass.webp" alt="">Стеклянная<small>180 г</small></label>
-          <label><input type="radio" name="noodle" value="buckwheat"><img src="assets/dish/buckwheat.webp" alt="">Гречневая<small>180 г</small></label>
-        </div>
-      </div>
-      <div>
-        <h2>Убрать ингредиенты</h2>
-        <div class="exclusions"></div>
+        <h1 id="wok-title"></h1>
+        <div class="facts"></div>
+          <p></p>
       </div>
     </div>
   </template>
   <template id="dish-photos">
         <div>
-          <img src="assets/dish/roll.webp" alt="Ролл с лососем">
+          <img alt="">
           <img class="pepper" src="assets/dish/pepper.svg" alt="Острое">
           <div class="badges"><span>Новое</span><span>Хит</span></div>
         </div>
@@ -121,6 +93,7 @@
     <article>
       <div class="photo">
         <img alt="">
+        <span class="unavailable" hidden>Временно<br>недоступно</span>
         <div class="counter">
           <button class="minus" aria-label="Убрать один"></button>
           <output></output>
@@ -130,7 +103,7 @@
       <h3><button class="open-dish"></button></h3>
       <small></small>
       <p></p>
-      <strong></strong><del></del>
+      <strong></strong>
     </article>
   </template>
   <script type="module" src="js/catalog.js"></script>

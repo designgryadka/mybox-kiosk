@@ -1,6 +1,7 @@
+import { rolls } from './rolls.js';
 import { readCart, saveCart, totals, meal } from './cart-data.js';
 import { openDish } from './dish.js';
-import { categories, sections, product } from './catalog-data.js';
+import { categories, sections } from './catalog-data.js';
 
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('nav');
@@ -30,6 +31,7 @@ function updateBasket() {
   document.querySelector('.basket output').textContent = money(totals(cart).price);
   for (const {card, name} of cards) {
     const count = cart.lines[name]?.count ?? 0;
+    if (rolls[name].unavailable) continue;
     card.querySelector('output').textContent = count || '';
     card.classList.toggle('selected', count > 0);
   }
@@ -48,7 +50,8 @@ function changeLine(name, item) {
 function makeProduct(name) {
   const card = template.content.firstElementChild.cloneNode(true);
   cards.push({name, card});
-  card.querySelector('img').src = path(name);
+  const product = rolls[name];
+  card.querySelector('img').src = product.photo;
   const open = card.querySelector('.open-dish');
   open.textContent = product.name;
   open.onclick = () => {
@@ -58,8 +61,14 @@ function makeProduct(name) {
   card.querySelector('small').textContent = product.portion;
   card.querySelector('p').textContent = product.description;
   card.querySelector('strong').textContent = money(product.price);
-  card.querySelector('del').textContent = money(product.previous);
-  if (name === 'baked') card.classList.add('discount');
+  if (product.spicy) open.classList.add('spicy');
+  if (product.badge) card.querySelector('.photo').dataset.badge = product.badge;
+  if (product.unavailable) {
+    open.disabled = true;
+    card.querySelector('.counter').remove();
+    card.querySelector('.unavailable').hidden = false;
+    return card;
+  }
   for (const delta of [-1, 1]) {
     card.querySelector(delta > 0 ? '.plus' : '.minus').onclick = () => {
       const line = cart.lines[name] ?? {count: 0};
@@ -99,12 +108,19 @@ const empty = document.createElement('p');
 menu.append(empty);
 empty.hidden = true;
 
+const normalize = text => text.toLowerCase().replaceAll('ё', 'е');
+
 function filter() {
-  const query = search.value.trim().toLowerCase();
+  const query = normalize(search.value.trim());
   for (const entry of nav.children) entry.setAttribute("aria-pressed", "false");
   groups.forEach((group, i) => {
-    const content = [sections[i].title, product.name, product.description].join(' ').toLowerCase();
-    group.hidden = !content.includes(query);
+    const {title, items} = sections[i];
+    items.forEach((id, index) => {
+      const dish = rolls[id];
+      group.children[index + 1].hidden = !!query && (!dish ||
+        !normalize([title, dish.name, dish.description].join(' ')).includes(query));
+    });
+    group.hidden = !group.querySelector('article:not([hidden])');
   });
   empty.hidden = groups.some(group => !group.hidden);
   empty.textContent = 'Ничего не найдено';
@@ -125,7 +141,10 @@ categories.forEach(([title, name, target], i) => {
   button.append(icon, title);
   button.setAttribute('aria-pressed', String(i === 0));
   button.onclick = () => {
-    search.value = '';
+    if (search.value) {
+      search.value = '';
+      filter();
+    }
     for (const entry of nav.children) entry.setAttribute('aria-pressed', String(entry === button));
     groups.forEach(group => { group.hidden = target === undefined; });
     empty.hidden = target !== undefined;

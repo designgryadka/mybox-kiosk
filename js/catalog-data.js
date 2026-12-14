@@ -1,4 +1,4 @@
-// The design reuses the same example text for every product.
+// Legacy sample used by the prefilled basket.
 export const product = {
   name: 'Ролл Грин манго',
   portion: '8 шт / 231 г',
@@ -8,9 +8,12 @@ export const product = {
 };
 
 export const sections = [
-  { title: 'Фирменные роллы', items: ['tea', 'mango', 'roe'] },
-  { title: 'Горячие роллы', items: ['mango', 'berries', 'tuna', 'shrimp', 'tuna'] },
-  { title: 'Запеченные роллы', items: ['nori', 'baked', 'hits', 'shrimp', 'tuna'] }
+  { title: 'Фирменные роллы', items: ['californiaShrimp', 'californiaClassic', 'spicyTartar', 'tea', 'berries'] },
+  { title: 'Горячие роллы', items: ['tempuraShrimp', 'tempuraChicken', 'tempuraEel', 'tempuraSalmon', 'hits'] },
+  { title: 'Запеченные роллы', items: [
+    'chickenBacon', 'boldBacon', 'passionateTuna', 'tenderShrimp', 'smokySalmon', 'cheeseMango',
+    'tsypa', 'kyoto', 'samurai', 'hotPhilly', 'crabPhilly', 'nagato'
+  ] }
 ];
 
 // Numeric icons are zero-based cells in the 3×3 category grid.

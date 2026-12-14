@@ -1,3 +1,4 @@
+import { rolls } from './rolls.js';
 import { product, extraPrice } from './catalog-data.js';
 
 export const meals = {
@@ -25,6 +26,7 @@ export function saveCart(cart) {
 }
 
 export function meal(id) {
+  if (rolls[id]) return rolls[id];
   const item = meals[id];
   return item
     ? {portion: product.portion, photo: `assets/cart/${id}.webp`, ...item}
