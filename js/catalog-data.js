@@ -35,11 +35,6 @@ export const categories = [
   ['Дополнительно', 8]
 ];
 
-export const initialBasket = {
-  previews: ['baked', 'salmon', 'shrimp', 'roe', 'tuna'],
-  total: 2540
-};
-
 export const extras = [
   ['chicken', 'Курица'], ['cheese', 'Сыр'], ['shrimp', 'Креветки'],
   ['mushrooms', 'Шампиньоны'], ['matcha', 'Матча чай'], ['extra', 'Еще сыр']

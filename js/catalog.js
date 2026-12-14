@@ -1,10 +1,11 @@
-import { openDish, extraCost } from './dish.js';
-import { categories, sections, product, initialBasket } from './catalog-data.js';
+import { readCart, saveCart, totals, meal } from './cart-data.js';
+import { openDish } from './dish.js';
+import { categories, sections, product } from './catalog-data.js';
 
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('nav');
 const search = document.querySelector('#search');
-const dialog = document.querySelector('.catalog > dialog');
+let cart = readCart();
 const path = name => `assets/catalog/webp/${name}.webp`;
 const money = price => `${price} ₽`;
 const cards = [];
@@ -19,48 +20,52 @@ function image(name) {
 }
 
 function updateBasket() {
-  const change = cards.reduce((sum, item) => sum + (item.count - item.initial) * product.price + item.count * extraCost(item), 0);
-  const total = money(initialBasket.total + change);
-  const previews = [...initialBasket.previews];
-  for (const item of cards) {
-    if (item.count > item.initial) previews.unshift(item.name);
+  const previews = Object.keys(cart.lines).slice(0, 5).reverse().map(id => {
+    const img = new Image();
+    img.src = meal(id).photo;
+    img.alt = '';
+    return img;
+  });
+  document.querySelector('.thumbnails').replaceChildren(...previews);
+  document.querySelector('.basket output').textContent = money(totals(cart).price);
+  for (const {card, name} of cards) {
+    const count = cart.lines[name]?.count ?? 0;
+    card.querySelector('output').textContent = count || '';
+    card.classList.toggle('selected', count > 0);
   }
-  document.querySelector('.thumbnails').replaceChildren(...previews.slice(0, 5).reverse().map(image));
-  document.querySelector('.basket output').textContent = total;
-  const summary = dialog.querySelector('.summary');
-  summary.replaceChildren(...previews.map(image));
-  summary.append(`Итого: ${total}`);
+}
+
+function changeLine(name, item) {
+  if (!item.count) delete cart.lines[name];
+  else {
+    const {count, extras, noodle, removed} = item;
+    cart.lines[name] = {count, extras, noodle, removed: [...(removed ?? [])]};
+  }
+  saveCart(cart);
+  updateBasket();
 }
 
 function makeProduct(name) {
   const card = template.content.firstElementChild.cloneNode(true);
-  const initial = name === 'mango' ? 1 : 0;
-  const item = { name, card, initial, count: initial };
-  cards.push(item);
+  cards.push({name, card});
   card.querySelector('img').src = path(name);
   const open = card.querySelector('.open-dish');
   open.textContent = product.name;
-  open.onclick = () => openDish(item, () => {
-    render();
-    updateBasket();
-  });
+  open.onclick = () => {
+    const item = {name, ...cart.lines[name]};
+    openDish(item, () => changeLine(name, item));
+  };
   card.querySelector('small').textContent = product.portion;
   card.querySelector('p').textContent = product.description;
   card.querySelector('strong').textContent = money(product.price);
   card.querySelector('del').textContent = money(product.previous);
   if (name === 'baked') card.classList.add('discount');
-  function render() {
-    card.querySelector('output').textContent = item.count || '';
-    card.classList.toggle('selected', item.count > 0);
-  }
   for (const delta of [-1, 1]) {
     card.querySelector(delta > 0 ? '.plus' : '.minus').onclick = () => {
-      item.count = Math.max(0, item.count + delta);
-      render();
-      updateBasket();
+      const line = cart.lines[name] ?? {count: 0};
+      changeLine(name, {...line, count: Math.max(0, line.count + delta)});
     };
   }
-  render();
   return card;
 }
 
@@ -130,5 +135,11 @@ categories.forEach(([title, name, target], i) => {
   nav.append(button);
 });
 
-document.querySelector('.basket').onclick = () => dialog.showModal();
+document.querySelector('.basket').onclick = () => location.assign('cart.html');
+window.addEventListener('pageshow', event => {
+  if (event.persisted) {
+    cart = readCart();
+    updateBasket();
+  }
+});
 updateBasket();

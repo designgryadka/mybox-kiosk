@@ -5,10 +5,6 @@ const gallery = dish.querySelector('.gallery');
 const confirm = dish.querySelector('.confirm');
 const extraTemplate = document.querySelector('#extra');
 
-export function extraCost(item) {
-  return (item.extras || []).reduce((sum, count) => sum + count * extraPrice, 0);
-}
-
 function stepper(element, initial, min, onChange) {
   let value = initial;
   const output = element.querySelector('output');

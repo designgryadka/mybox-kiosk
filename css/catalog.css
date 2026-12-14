@@ -144,7 +144,7 @@ footer {
   mask-image: linear-gradient(transparent, black 29%);
 }
 .thumbnails { display: flex; flex-direction: row-reverse }
-.thumbnails img,.summary img { width: 88rem; height: 88rem; border-radius: 12rem; box-shadow: 5rem 0 16rem #0002 }
+.thumbnails img { width: 88rem; height: 88rem; border-radius: 12rem; box-shadow: 5rem 0 16rem #0002 }
 .thumbnails img + img { margin-right: -20rem }
 .basket { pointer-events: auto; display: flex; align-items: center; justify-content: center; gap: 12rem; width: 434rem; height: 90rem; background: var(--orange); color: white; font-size: 40rem; border-radius: 50rem }
 .basket img { width: 44rem }
@@ -153,4 +153,3 @@ dialog { width: 680rem; border: none; border-radius: 32rem; padding: 32rem; font
 dialog::backdrop { background: #0005 }
 dialog form,.summary { display: flex; justify-content: space-between; align-items: center; gap: 12rem; flex-wrap: wrap }
 dialog button { width: 64rem; height: 64rem; border-radius: 50%; font-size: 44rem }
-.summary { margin-top: 32rem; font-size: 32rem; justify-content: start }

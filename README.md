@@ -5,3 +5,4 @@
 Vercel: Framework Preset — Other, корневая папка проекта, без build command.
 
 Графика и шрифты хранятся в assets/. Порядок баннеров задаётся в js/config.js. Каталог доступен через обе кнопки или catalog.html. Данные в js/catalog-data.js, оформление заказа не реализовано.
+Корзина доступна по кнопке суммы или через cart.html. Её данные находятся в js/cart-data.js.

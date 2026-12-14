@@ -1,0 +1,45 @@
+import { product, extraPrice } from './catalog-data.js';
+
+export const meals = {
+  mango: { ...product, photo: 'assets/catalog/webp/mango.webp' },
+  soup: { name: 'Суп Том Ям с курицей и креветками', portion: '1 шт / 393 г', price: 495 },
+  chicken: { name: 'Ролл Вечное сияние Курицы-шиитаке', price: 345, previous: 520 },
+  salmon: { name: 'Ролл Филадельфия классическая', price: 560, previous: 620 },
+  caesar: { name: 'Ролл Цезарь с курицей', price: 375, previous: 520 }
+};
+
+export const sides = {wasabi: 'Васаби', ginger: 'Имбирь', soy: 'Соевый соус', sticks: 'Палочки'};
+export const keys = ['0123456789', 'qwertyui', 'lasdfgh', 'jzxcvb', 'npokm'];
+const storageKey = 'mybox.cart.v1';
+
+export function readCart() {
+  return JSON.parse(sessionStorage.getItem(storageKey)) ?? {
+    lines: Object.fromEntries(Object.keys(meals).map(id => [id, {count: 1}])),
+    sides: {wasabi: 1},
+    promo: ''
+  };
+}
+
+export function saveCart(cart) {
+  sessionStorage.setItem(storageKey, JSON.stringify(cart));
+}
+
+export function meal(id) {
+  const item = meals[id];
+  return item
+    ? {portion: product.portion, photo: `assets/cart/${id}.webp`, ...item}
+    : {...product, photo: `assets/catalog/webp/${id}.webp`};
+}
+
+export function unitPrice(id, line) {
+  return meal(id).price + (line.extras ?? []).reduce((price, count) => price + count * extraPrice, 0);
+}
+
+export function totals(cart) {
+  let count = 0, price = 0;
+  for (const [id, line] of Object.entries(cart.lines)) {
+    count += line.count;
+    price += line.count * unitPrice(id, line);
+  }
+  return {count, price};
+}
