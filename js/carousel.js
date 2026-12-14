@@ -6,8 +6,8 @@ export class Carousel {
     this.index = 0;
     this.cards = [];
     this.segments = [];
-    this.offsets = [];
-    this.readyAt = 0;
+    this.moves = [];
+    this.reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     this.build();
     this.render();
     this.schedule();
@@ -74,36 +74,58 @@ export class Carousel {
     });
   }
 
-  position(card, offset) {
-    const distance = Math.abs(offset);
-    card.style.setProperty("--x", offset * this.config.spacing);
-    card.style.setProperty("--y", distance === 0 ? 0 : -16.3);
-    card.style.setProperty('--angle', `${offset * -2}deg`);
-    card.style.setProperty('--opacity', distance > 1 ? 0 : 1);
-    card.style.setProperty('--z', 3 - distance);
+  // Signed shortest distance on the ring, including fractional positions.
+  distance(delta) {
+    const n = this.cards.length;
+    return delta - n * Math.round(delta / n);
   }
 
-  render() {
-    const n = this.cards.length;
-    this.cards.forEach((card, i) => {
-      const previous = this.offsets[i];
-      let d = (i - this.index + n) % n;
-      if (d > n / 2) d -= n;
-      // The opposite card can exit on either side. Keep it on its current side.
-      if (d === n / 2 && previous < 0) d = -d;
-      if (Math.abs(previous) > 1 && Math.abs(d) <= 1 && previous * d < 0) {
-        // Move the hidden card to the entry edge before starting its transition.
-        card.classList.add('no-motion');
-        this.position(card, -previous);
-        void card.offsetWidth;
+  transform(d) {
+    const { spacing, sideScale, drop, tilt } = this.config.motion;
+    const depth = 1 - Math.cos(Math.min(Math.abs(d), 1) * Math.PI / 2);
+    const scale = 1 - (1 - sideScale) * depth;
+    const x = d * spacing;
+    const y = depth * drop;
+    return `translate(calc(-50% + ${x} * var(--u)), calc(${y} * var(--u))) rotate(${-d * tilt}deg) scale(${scale})`;
+  }
+
+  trajectory(start, travel) {
+    const frames = [];
+    const steps = Math.ceil(Math.abs(travel) * 24);
+    let previous = start;
+    for (let i = 0; i <= steps; i++) {
+      const offset = i / steps;
+      const d = this.distance(start - travel * offset);
+      // Switch edges offscreen, with no interpolation across the viewport.
+      if (Math.abs(d - previous) > 1) {
+        frames.push({ offset, transform: this.transform(previous) });
       }
-      const crossesCenter = previous * d === -1;
-      card.classList.toggle('no-motion', previous === undefined || crossesCenter);
-      this.position(card, d);
+      frames.push({ offset, transform: this.transform(d) });
+      previous = d;
+    }
+    return frames;
+  }
+
+  render(from = this.index) {
+    const travel = this.distance(this.index - from);
+    const animate = !this.reducedMotion.matches && Math.abs(travel) > 0.001;
+    this.moves.forEach(move => move.cancel());
+    this.moves = [];
+    this.from = from;
+    this.travel = travel;
+    this.cards.forEach((card, i) => {
+      const d = this.distance(i - this.index);
+      card.style.transform = this.transform(d);
       const hidden = Math.abs(d) > 1;
       card.tabIndex = hidden ? -1 : 0;
       card.style.pointerEvents = hidden ? 'none' : '';
-      this.offsets[i] = d;
+      if (animate) {
+        const frames = this.trajectory(this.distance(i - from), travel);
+        this.moves.push(card.animate(frames, {
+          duration: this.config.transition * Math.max(1, Math.sqrt(Math.abs(travel))),
+          easing: this.config.motion.easing
+        }));
+      }
     });
     this.segments.forEach((segment, i) => {
       segment.classList.toggle('active', i === this.index);
@@ -112,7 +134,7 @@ export class Carousel {
   }
 
   stop() {
-    clearTimeout(this.timer);
+    if (this.moves.length) this.moves[0].onfinish = null;
     this.animation?.cancel();
     this.animation = null;
   }
@@ -120,26 +142,31 @@ export class Carousel {
   schedule() {
     this.stop();
     if (document.hidden) return;
-    this.timer = setTimeout(() => {
-      const fill = this.segments[this.index].firstElementChild;
-      const animation = fill.animate(
-        [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
-        { duration: this.config.dwell, fill: 'forwards', easing: 'linear' }
-      );
-      this.animation = animation;
-      animation.onfinish = () => {
-        if (this.animation === animation) this.go(this.index + 1);
-      };
-    }, Math.max(0, this.readyAt - performance.now()));
+    const move = this.moves[0];
+    if (move && move.playState !== 'finished') {
+      move.onfinish = () => this.schedule();
+      return;
+    }
+    const fill = this.segments[this.index].firstElementChild;
+    const animation = fill.animate(
+      [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+      { duration: this.config.dwell, fill: 'forwards', easing: 'linear' }
+    );
+    this.animation = animation;
+    animation.onfinish = () => {
+      if (this.animation === animation) this.go(this.index + 1);
+    };
   }
 
   go(index) {
     const n = this.cards.length;
     const next = (index % n + n) % n;
     if (next !== this.index) {
+      // Resume from the eased position when a gesture interrupts a move.
+      const progress = this.moves[0]?.effect.getComputedTiming().progress ?? 1;
+      const from = this.from + this.travel * progress;
       this.index = next;
-      this.render();
-      this.readyAt = performance.now() + this.config.transition;
+      this.render(from);
     }
     this.schedule();
   }

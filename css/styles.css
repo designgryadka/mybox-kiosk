@@ -17,7 +17,6 @@ button:focus-visible { outline: 4px solid #222; outline-offset: 5px }
 .kiosk {
   /* One unit on the 1080 × 1920 design canvas. */
   --u: min(calc(100vw / 1080), calc(100dvh / 1920));
-  --ease: cubic-bezier(.22,.8,.25,1);
   width: calc(1080 * var(--u));
   aspect-ratio: 9/16;
   position: relative;
@@ -86,10 +85,7 @@ header {
   overflow: hidden;
   background: white;
   box-shadow: 0 1px calc(4 * var(--u)) #00000017, 0 0 calc(48 * var(--u)) #4d4d4d1a;
-  transform: translate(calc(-50% + var(--x) * var(--u)), calc(var(--y) * var(--u))) rotate(var(--angle));
-  transition: transform var(--motion) var(--ease), opacity var(--motion) var(--ease);
-  opacity: var(--opacity);
-  z-index: var(--z);
+  will-change: transform;
 }
 .card img {
   /* Banner-2 includes a transparent shadow margin on all four sides. */
@@ -100,7 +96,6 @@ header {
   height: calc(100% + 2 * var(--pad));
   pointer-events: none;
 }
-.card.no-motion { transition: none }
 .choices { display: flex; justify-content: center; gap: calc(24 * var(--u)) }
 .choices button {
   position: relative;
@@ -117,5 +112,5 @@ header {
 .choices span { position: absolute; inset: 76% 0 auto; line-height: calc(32 * var(--u)) }
 #status { text-align: center; font-size: calc(22 * var(--u)) }
 @media(prefers-reduced-motion: reduce) {
-  .card, .segment, .choices button { transition: none }
+  .segment, .choices button { transition: none }
 }

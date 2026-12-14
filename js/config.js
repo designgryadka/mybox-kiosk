@@ -2,7 +2,13 @@ export const config = Object.freeze({
   dwell: 3000,
   transition: 800,
   swipeThreshold: 35,
-  spacing: 995.04,
+  motion: {
+    easing: 'cubic-bezier(.42, 0, .58, 1)',
+    spacing: 975,
+    sideScale: 0.94,
+    drop: 22,
+    tilt: 2
+  },
   banners: [
     { src: 'assets/images/Banner-2.png', label: 'С днём рождения MYBOX', inset: 48 },
     { src: 'assets/images/Banner-3.png', label: 'Фруктовая мотивация' },
