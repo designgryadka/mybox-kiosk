@@ -9,7 +9,7 @@ export const meals = {
 };
 
 export const sides = {wasabi: 'Васаби', ginger: 'Имбирь', soy: 'Соевый соус', sticks: 'Палочки'};
-export const keys = ['0123456789', 'qwertyui', 'lasdfgh', 'jzxcvb', 'npokm'];
+export const keys = ['1234567890', 'QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
 const storageKey = 'mybox.cart.v1';
 
 export function readCart() {

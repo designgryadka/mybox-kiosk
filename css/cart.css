@@ -93,17 +93,16 @@ button:disabled { opacity: .28 }
   caret-color: #ff6900;
 }
 .code input::placeholder { color: #9f9fa9 }
-.keyboard > div { justify-content: center; gap: 13rem; margin-bottom: 11rem }
+.keyboard > div { justify-content: center; gap: 12rem; margin-bottom: 12rem }
 .keyboard button {
   background: white;
-  width: 75rem;
-  height: 75rem;
-  border-radius: 6rem;
+  width: 90rem;
+  height: 94rem;
+  border-radius: 20rem;
   box-shadow: 0 1.3rem #0006;
-  font: 400 32rem Arial,sans-serif;
-  padding-top: 18rem;
+  font: 500 36rem/1 Juneau,sans-serif;
 }
-.keyboard .erase { background: #dde1ec url("../assets/cart/erase.svg") center / 29rem no-repeat }
+.keyboard .erase { width: 141rem; background: #dde1ec url("../assets/cart/erase.svg") center / 36rem no-repeat }
 .actions { position: absolute; left: 24rem; right: 24rem; bottom: 44rem; justify-content: space-between }
 .actions .cancel,.notice button { width: 308rem; height: 90rem; font: 500 38rem Juneau }
 .actions .orange { width: 434rem }
