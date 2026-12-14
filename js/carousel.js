@@ -23,6 +23,7 @@ export class Carousel {
       img.src = banner.src;
       img.alt = banner.label;
       img.draggable = false;
+      if (banner.inset) img.style.setProperty("--inset", banner.inset);
       card.append(img);
       card.addEventListener('click', event => {
         if (event.detail && this.swiped) return;
@@ -75,10 +76,9 @@ export class Carousel {
 
   position(card, offset) {
     const distance = Math.abs(offset);
-    card.style.setProperty('--x', `${offset * this.config.spacing}cqw`);
-    card.style.setProperty('--y', `${distance === 0 ? 0 : 1.1}cqw`);
-    card.style.setProperty('--angle', `${offset * 5}deg`);
-    card.style.setProperty('--scale', distance === 0 ? 1 : .94);
+    card.style.setProperty("--x", offset * this.config.spacing);
+    card.style.setProperty("--y", distance === 0 ? 0 : -16.3);
+    card.style.setProperty('--angle', `${offset * -2}deg`);
     card.style.setProperty('--opacity', distance > 1 ? 0 : 1);
     card.style.setProperty('--z', 3 - distance);
   }
