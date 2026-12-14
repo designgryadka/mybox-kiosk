@@ -99,35 +99,25 @@
 /* Wok detail sheet, anchored to the lower edge of the kiosk. */
 #dish.wok-modal {
   inset: 44rem 0 0;
-  width: 1040rem;
+  width: 1041rem;
   height: 1876rem;
   background: white;
-  border-radius: 56rem 56rem 0 0;
+  border-radius: 60rem 60rem 40rem 40rem;
   overflow: hidden;
 }
-#dish.wok-modal::backdrop { background: rgb(0 0 0 / 60%) }
+#dish.wok-modal::backdrop { background: rgb(0 0 0 / 40%) }
 .wok-modal .dish-top,
 #dish.wok-modal footer .stepper,
 .wok-modal .confirm span { display: none }
-.wok-modal .dish-scroll { height: 100% }
-.wok-photo { display: block; width: 100%; aspect-ratio: 1; border-radius: 26rem }
-.wok-content .dish-body {
-  position: relative;
-  margin-top: -64rem;
-  background: white;
-  border-radius: 44rem 44rem 0 0;
-  padding: 40rem 40rem 194rem;
+.wok-modal .dish-scroll { height: 100%; padding-top: 24rem }
+.wok-photo {
+  display: block;
+  width: calc(100% - 48rem);
+  margin: 0 auto;
+  aspect-ratio: 1;
+  border-radius: 36rem;
 }
-#dish:not(.wok-modal) .wok-close { display: none }
-#dish .wok-close {
-  position: absolute;
-  top: 24rem;
-  right: 24rem;
-  width: 80rem;
-  height: 80rem;
-  background: black url("../assets/cart/close.svg") center / 40rem no-repeat;
-  box-shadow: var(--shadow);
-}
+.wok-content .dish-body { padding: 40rem 24rem 194rem }
 .wok-content .facts { font-size: 22rem; gap: 16rem }
 .wok-content .facts span { font-size: 20rem; margin-right: -8rem }
 .wok-content p { font: 400 28rem/33rem Juneau }

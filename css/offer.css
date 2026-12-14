@@ -7,15 +7,15 @@
 }
 .offer {
   position: fixed;
-  inset: calc(139 * var(--u)) 0 0;
+  inset: calc(140 * var(--u)) 0 calc(20 * var(--u));
   margin: auto;
   width: calc(1040 * var(--u));
-  height: calc(1741 * var(--u));
+  height: calc(1760 * var(--u));
   max-width: none;
   max-height: none;
   border: none;
   padding: 0;
-  border-radius: calc(56 * var(--u));
+  border-radius: calc(60 * var(--u));
   overflow: hidden;
   color: inherit;
   background: white;
@@ -23,6 +23,7 @@
 .offer::backdrop { background: rgb(0 0 0 / 60%) }
 .offer-scroll {
   height: 100%;
+  padding-top: calc(24 * var(--u));
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
@@ -39,12 +40,14 @@
   box-shadow: 0 1px calc(5 * var(--u)) #00000017, 0 0 calc(66 * var(--u)) #4d4d4d1a;
 }
 .offer form button:active { transform: scale(.96) }
-.offer-hero { display: block; width: 100%; aspect-ratio: 1 }
+.offer-hero {
+  display: block;
+  width: calc(100% - 48 * var(--u));
+  margin: 0 auto;
+  aspect-ratio: 1;
+  border-radius: calc(44 * var(--u));
+}
 .offer-body {
-  position: relative;
-  margin-top: calc(-44 * var(--u));
-  border-radius: calc(44 * var(--u)) calc(44 * var(--u)) 0 0;
-  background: white;
   padding: calc(40 * var(--u));
 }
 .offer h1,.offer p { margin: 0 }
