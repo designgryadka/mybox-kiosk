@@ -6,18 +6,31 @@
   <title>MYBOX — КСО</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/offer.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-  <main class="kiosk">
+  <main class="kiosk home">
+    <video class="background" autoplay muted loop playsinline
+      src="assets/home/tom-yam.mp4" aria-hidden="true"></video>
     <header>
-      <img class="brand" src="assets/images/Logo.svg" alt="MYBOX">
-      <div class="progress" id="progress"></div>
+      <img class="brand" src="assets/home/logo.svg" alt="MYBOX">
       <button class="language" type="button" aria-label="Язык">
-        <img src="assets/images/country.svg" alt="">RU
+        <img src="assets/home/country.svg" alt="">RU
       </button>
     </header>
     <section class="carousel" id="carousel" aria-label="Акции"></section>
-    <section class="order" aria-label="Как будете заказывать?">
+    <template id="soup">
+      <span class="pitch">
+        <strong>Согрейте себя зимой</strong>
+        <span>Суп Том Ям с курицей и креветками</span>
+        <small>570 ₽</small>
+      </span>
+    </template>
+    <div class="progress" id="progress"></div>
+    <button class="menu-trigger" aria-haspopup="dialog" aria-controls="order">Открыть меню</button>
+    <p id="status" role="status"></p>
+    <dialog class="order" id="order" aria-label="Как будете заказывать?">
+      <form method="dialog"><button aria-label="Закрыть">×</button></form>
       <div class="choices">
         <button data-order="takeaway">
           <img src="assets/images/takeaway.png" alt="">
@@ -28,8 +41,7 @@
           <span>Выдать на подносе</span>
         </button>
       </div>
-      <p id="status" role="status"></p>
-    </section>
+    </dialog>
     <dialog class="offer" id="birthday" aria-labelledby="birthday-title">
       <form method="dialog">
         <button aria-label="Закрыть акцию" autofocus></button>

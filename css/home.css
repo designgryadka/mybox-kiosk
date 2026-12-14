@@ -1,0 +1,67 @@
+@font-face {
+  font-family: Juneau;
+  font-weight: 350;
+  src: url("../assets/fonts/Juneau-Semilight.ttf") format("truetype");
+  font-display: swap;
+}
+html { font-size: min(calc(100vw / 1080), calc(100dvh / 1920)) }
+.home { background: #490300 url("../assets/home/poster.png") center -7rem / 100% 2043rem no-repeat; color: white }
+/* Align the tabletop with the poster and blend the missing top edge. */
+.background {
+  position: absolute;
+  top: 110rem;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(transparent, black 130rem);
+  pointer-events: none;
+}
+.home header { background: none }
+.home header::before {
+  content: "";
+  position: absolute;
+  inset: -7rem -8rem auto -14rem;
+  height: 305rem;
+  filter: blur(7.5rem);
+  background: linear-gradient(#0008 20%, #0005 60%, transparent);
+}
+.home .brand { mask: url("../assets/home/mask.svg") center / contain no-repeat }
+.home .language { width: 138rem; padding-left: 56rem; box-shadow: inset 0 0 1rem #fff9 }
+.home .language img { left: -24rem }
+.home .carousel { height: 100% }
+.home .card:not(.feature) { top: 325rem }
+.home .feature { top: 0; width: 100%; height: 100%; background: transparent; box-shadow: none; border-radius: 0 }
+.pitch {
+  position: absolute;
+  top: 1508rem;
+  left: 64rem;
+  display: grid;
+  gap: 12rem;
+  text-align: left;
+  font: 350 30rem Juneau;
+}
+.pitch strong { font: 500 44rem Juneau; margin-bottom: 12rem }
+.pitch small { font-size: 20rem }
+.home .progress { left: 64rem; top: 1794rem; transform: none; gap: 8rem; padding: 12rem 0 }
+.home .segment { width: 8rem; height: 8rem; background: #ffffff80; overflow: visible }
+.home .segment::before { content: ""; position: absolute; inset: -32rem -4rem }
+.home .segment.active { width: 56rem; background: white }
+.home .fill { background: white; border-radius: inherit }
+.menu-trigger {
+  position: absolute;
+  left: 323rem;
+  bottom: 64rem;
+  width: 434rem;
+  height: 90rem;
+  padding-right: 4rem;
+  border-radius: 100rem;
+  background: linear-gradient(#ffd8bd, #fda475 5.55%, #fc7b50 23%, #fb5e29 61%, #fa6705 92%);
+  box-shadow: inset 0 .645rem .645rem #ffffff40, inset 0 2.741rem 2.741rem #ffffff40;
+  font: 500 38rem Juneau;
+}
+.menu-trigger:active { filter: brightness(.87) }
+.home #status { position: absolute; top: 90rem; right: 32rem; z-index: 5; pointer-events: none }
+.order { padding: 96rem 40rem 48rem; max-width: none; border: none; border-radius: 48rem }
+.order::backdrop { background: #0009 }
+.order form button { position: absolute; right: 24rem; top: 16rem; width: 64rem; height: 64rem; border-radius: 50%; font: 40rem Arial }
+.order .choices { font: 500 36rem Juneau }
+.home .offer { color: #09090b }

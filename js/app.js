@@ -1,8 +1,13 @@
 import {config} from './config.js';
 import {Carousel} from './carousel.js';
 
-new Carousel(document.querySelector('#carousel'), document.querySelector('#progress'), config);
+const carousel = new Carousel(document.querySelector('#carousel'), document.querySelector('#progress'), config);
 
+const order = document.querySelector('#order');
+document.querySelector('.menu-trigger').onclick = () => carousel.showOffer(order);
+order.addEventListener('click', event => {
+  if (event.target === order) order.close();
+});
 const status = document.querySelector('#status');
 document.querySelectorAll('[data-order]').forEach(button => {
   let release;
@@ -20,6 +25,7 @@ document.querySelectorAll('[data-order]').forEach(button => {
     if (event.buttons) button.classList.remove('pressed');
   });
   button.addEventListener('click', () => {
+    order.close();
     window.location.assign("catalog.html");
   });
 });
