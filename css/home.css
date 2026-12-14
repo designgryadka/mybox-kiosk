@@ -78,3 +78,23 @@ html { font-size: min(calc(100vw / 1080), calc(100dvh / 1920)) }
 .order form button { position: absolute; right: 24rem; top: 16rem; width: 64rem; height: 64rem; border-radius: 50%; font: 40rem Arial }
 .order .choices { font: 500 36rem Juneau }
 .home .offer { color: #09090b }
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-trigger::before,
+  .menu-trigger::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 2rem white, 0 0 10rem 2rem #ffffff70;
+    opacity: 0;
+    pointer-events: none;
+    animation: menu-wave 4.8s linear infinite;
+  }
+  .menu-trigger::after { animation-delay: -2.4s }
+}
+@keyframes menu-wave {
+  0% { inset: 0; opacity: 0; animation-timing-function: ease-out }
+  14% { opacity: .18; animation-timing-function: ease-in-out }
+  100% { inset: -50rem; opacity: 0 }
+}
