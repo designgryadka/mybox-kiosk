@@ -109,6 +109,16 @@
 .wok-modal .dish-top,
 #dish.wok-modal footer .stepper,
 .wok-modal .confirm span { display: none }
+#dish .wok-close {
+  position: absolute;
+  z-index: 2;
+  top: 24rem;
+  right: 24rem;
+  width: 80rem;
+  height: 80rem;
+  background: black url("../assets/cart/close.svg") center / 42rem no-repeat;
+  box-shadow: 0 1.385rem 5.538rem #00000017, 0 0 66.462rem #4d4d4d1a;
+}
 .wok-modal .dish-scroll { height: 100%; padding-top: 24rem }
 .wok-photo {
   display: block;

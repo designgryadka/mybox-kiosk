@@ -46,6 +46,8 @@ export function openDish(item, onSave) {
   const content = wok ? wokContent : rollContent;
   dish.classList.toggle('wok-modal', wok);
   dish.setAttribute('aria-labelledby', wok ? 'wok-title' : 'dish-title');
+  dish.querySelector('.back').hidden = wok;
+  dish.querySelector('.wok-close').hidden = !wok;
   rollContent.hidden = wok;
   wokContent.hidden = !wok;
   const counts = item.extras?.slice() ?? extras.map(() => 0);
@@ -86,7 +88,7 @@ export function openDish(item, onSave) {
   gallery.scrollLeft = 0;
 }
 
-dish.querySelector('.back').onclick = () => dish.close();
+for (const button of dish.querySelectorAll('.back, .wok-close')) button.onclick = () => dish.close();
 gallery.onclick = event => {
   const slide = event.target.closest('.gallery > div');
   if (!slide) return;
