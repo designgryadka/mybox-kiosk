@@ -138,12 +138,13 @@ article:not(.selected) :is(.minus,output) { display: none }
   font-size: 22rem;
   background: #ffffffce;
 }
-.open-dish.spicy::before {
-  content: '';
-  display: inline-block;
-  width: 22rem;
-  height: 22rem;
-  background: center / contain no-repeat url("../assets/dish/pepper.svg");
+article .open-dish {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 h3 { margin: 8rem 0 4rem; font-size: 24rem; line-height: 26rem }
 article small,article p { display: block; color: #71717b; font: 400 16rem/18rem Juneau,sans-serif }

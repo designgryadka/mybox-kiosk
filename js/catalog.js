@@ -61,7 +61,6 @@ function makeProduct(name) {
   card.querySelector('small').textContent = product.portion;
   card.querySelector('p').textContent = product.description;
   card.querySelector('strong').textContent = money(product.price);
-  if (product.spicy) open.classList.add('spicy');
   if (product.badge) card.querySelector('.photo').dataset.badge = product.badge;
   if (product.unavailable) {
     open.disabled = true;
