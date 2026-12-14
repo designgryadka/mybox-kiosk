@@ -4,13 +4,13 @@ export const config = Object.freeze({
   swipeThreshold: 35,
   motion: {
     easing: 'cubic-bezier(.42, 0, .58, 1)',
-    spacing: 975,
+    spacing: 902,
     sideScale: 0.94,
     drop: 22,
     tilt: 2
   },
   banners: [
-    { src: 'assets/images/Banner-2.png', label: 'С днём рождения MYBOX', inset: 48 },
+    { src: 'assets/images/Banner-2.png', label: 'С днём рождения MYBOX', inset: 44.47 },
     { src: 'assets/images/Banner-3.png', label: 'Фруктовая мотивация' },
     { src: 'assets/images/Banner-4.png', label: 'Тубус-ролл — ешь без палочек' },
     { src: 'assets/images/Banner-1.png', label: 'Два ролла в подарок' }
