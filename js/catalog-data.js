@@ -13,17 +13,26 @@ export const sections = [
   { title: 'Запеченные роллы', items: ['nori', 'baked', 'hits', 'shrimp', 'tuna'] }
 ];
 
+// Numeric icons are zero-based cells in the 3×3 category grid.
 export const categories = [
   ['Фирменные\nроллы', 'signature', 0],
-  ['Запеченные\nроллы', 'baked-category', 2],
   ['Роллы\nв тубусе', 'tube'],
-  ['Лапша вок', 'wok'],
+  ['Роллы на\nкаждый день', 0],
+  ['Горячие\nроллы', 1, 1],
+  ['Запеченные\nроллы', 'baked-category', 2],
+  ['Классические\nроллы', 2],
+  ['Суши', 3],
   ['Сеты', 'sets'],
   ['Поке\nи салаты', 'poke'],
-  ['Суп', 'soup'],
+  ['Лапша вок', 'wok'],
+  ['Горячие\nблюда', 4],
+  ['Закуски', 5],
+  ['Супы', 'soup'],
   ['Онигири', 'onigiri'],
+  ['Десерты', 6],
   ['Напитки', 'bottle'],
-  ['Напитки', 'drinks']
+  ['Соусы', 7],
+  ['Дополнительно', 8]
 ];
 
 export const initialBasket = {

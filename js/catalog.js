@@ -104,8 +104,13 @@ search.addEventListener('input', filter);
 categories.forEach(([title, name, target], i) => {
   const button = document.createElement('button');
   const icon = document.createElement('span');
-  icon.className = name;
-  icon.append(image(name));
+  if (typeof name === 'number') {
+    icon.className = 'category-cell';
+    icon.style.backgroundPosition = `${name % 3 * 50}% ${Math.floor(name / 3) * 50}%`;
+  } else {
+    icon.className = name;
+    icon.append(image(name));
+  }
   button.append(icon, title);
   button.setAttribute('aria-pressed', String(i === 0));
   button.onclick = () => {
