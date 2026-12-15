@@ -55,3 +55,5 @@ export const extras = [
 ];
 export const extraPrice = 90;
 export const exclusions = ['Белый лук', 'Сладкий перец', 'Кунжут', 'Соус тереяки'];
+
+export const noodleNames = {egg: 'Яичная лапша', glass: 'Стеклянная лапша', buckwheat: 'Гречневая лапша'};

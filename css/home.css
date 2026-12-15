@@ -73,12 +73,6 @@ html { font-size: min(calc(100vw / 1080), calc(100dvh / 1920)) }
 }
 .menu-trigger:active { filter: brightness(.87) }
 .home #status { position: absolute; top: 90rem; right: 32rem; z-index: 5; pointer-events: none }
-.order { padding: 96rem 40rem 48rem; max-width: none; border: none; border-radius: 48rem }
-.order::backdrop { background: #0009 }
-.order form button { position: absolute; right: 24rem; top: 16rem; width: 64rem; height: 64rem; border-radius: 50%; font: 40rem Arial }
-.order .choices { font: 500 36rem Juneau }
-.home .offer { color: #09090b }
-
 @media (prefers-reduced-motion: no-preference) {
   .menu-trigger::before,
   .menu-trigger::after {

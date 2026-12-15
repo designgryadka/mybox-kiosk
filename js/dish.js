@@ -100,30 +100,10 @@ export function openDish(item, onSave) {
     content.querySelector('.roll-options').hidden = !!product.noodles;
     if (product.noodles) {
       for (const radio of content.querySelectorAll('input')) radio.checked = radio.value === (item.noodle ?? 'egg');
-      content.querySelector('.exclusions').replaceChildren(...exclusions.map(label => {
-        const button = document.createElement('button');
-        button.textContent = label;
-        button.setAttribute('aria-pressed', String(item.removed?.includes(label) ?? false));
-        button.onclick = () => button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
-        return button;
-      }));
     }
   } else {
     const list = ingredients[item.name] ?? [];
     content.querySelector('.ingredients').textContent = list.length ? list.join(', ') + ' (неполный состав)' : 'Данные не указаны';
-    const exclude = content.querySelector('.exclusions');
-    exclude.parentElement.hidden = list.length < 2;
-    exclude.replaceChildren(...list.slice(1).map(label => {
-      const button = document.createElement('button');
-      button.textContent = label;
-      button.setAttribute('aria-pressed', String(removed.has(label)));
-      button.onclick = () => {
-        if (!removed.delete(label)) removed.add(label);
-        button.setAttribute('aria-pressed', String(removed.has(label)));
-      };
-      return button;
-    }));
-    content.querySelector('.accompaniments').replaceChildren(...accompaniments.map(side => sideTile(side, accessories, refresh)));
     if (!gallery.childElementCount) {
       gallery.append(document.querySelector('#dish-photos').content.cloneNode(true));
     }
@@ -132,6 +112,21 @@ export function openDish(item, onSave) {
     badges[0].hidden = product.badge !== 'NEW';
     badges[1].hidden = product.badge !== 'ХИТ';
   }
+  const removable = product.noodles ? exclusions : (ingredients[item.name] ?? []).slice(1);
+  const exclude = content.querySelector('.exclusions');
+  exclude.parentElement.hidden = !removable.length;
+  exclude.replaceChildren(...removable.map(label => {
+    const button = document.createElement('button');
+    button.textContent = label;
+    button.setAttribute('aria-pressed', String(removed.has(label)));
+    button.onclick = () => {
+      if (!removed.delete(label)) removed.add(label);
+      button.setAttribute('aria-pressed', String(removed.has(label)));
+    };
+    return button;
+  }));
+  const sides = content.querySelector('.accompaniments');
+  sides.replaceChildren(...accompaniments.map(side => sideTile(side, accessories, refresh)));
   if (!product.noodles) {
     content.querySelector('.extras').replaceChildren(...extras.map((entry, i) => option(entry, i, counts, refresh)));
   }
@@ -144,22 +139,24 @@ export function openDish(item, onSave) {
   if (product.noodles) {
     const calories = document.createElement('span');
     calories.textContent = '254.8 ккал';
-    content.querySelector('.facts').append(calories);
+    const icon = new Image();
+    icon.src = 'assets/dish/info.svg';
+    icon.alt = '';
+    content.querySelector('.facts').append(calories, icon);
   }
   refresh();
   stepper(dish.querySelector('footer .stepper'), quantity, 1, value => { quantity = value; refresh(); });
   confirm.onclick = () => {
     if (product.noodles) {
       item.noodle = content.querySelector('input:checked').value;
-      item.removed = Array.from(content.querySelectorAll('.exclusions [aria-pressed=true]'), el => el.textContent);
     }
-    if (!wok) Object.assign(item, {accessories, removed: [...removed]});
-    Object.assign(item, {count: quantity, extras: counts});
+    Object.assign(item, {count: quantity, extras: counts, accessories, removed: [...removed]});
     onSave();
     dish.close();
   };
   dish.showModal();
   content.scrollTop = 0;
+  sides.scrollLeft = 0;
   gallery.scrollLeft = 0;
   if (!wok) content.querySelector('.extras').scrollLeft = 0;
 }

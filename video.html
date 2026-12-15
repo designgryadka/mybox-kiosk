@@ -17,29 +17,16 @@
         <img src="assets/home/country.svg" alt="">RU
       </button>
     </header>
-    <button class="feature" aria-controls="order" aria-haspopup="dialog">
+    <button class="feature" data-order>
       <span class="pitch">
         <strong>Согрейте себя зимой</strong>
         <span>Суп Том Ям с курицей и креветками</span>
         <small>570 ₽</small>
       </span>
     </button>
-    <button class="menu-trigger" aria-haspopup="dialog" aria-controls="order">Открыть меню</button>
+    <button class="menu-trigger" data-order>Открыть меню</button>
     <p id="status" role="status"></p>
-    <dialog class="order" id="order" aria-label="Как будете заказывать?">
-      <form method="dialog"><button aria-label="Закрыть">×</button></form>
-      <div class="choices">
-        <button data-order="takeaway">
-          <img src="assets/images/takeaway.png" alt="">
-          <span>Заказать с собой</span>
-        </button>
-        <button data-order="dine-in">
-          <img src="assets/images/tray.png" alt="">
-          <span>Выдать на подносе</span>
-        </button>
-      </div>
-    </dialog>
   </main>
-  <script type="module" src="js/video.js"></script>
+  <script type="module" src="js/order.js"></script>
 </body>
 </html>

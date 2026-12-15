@@ -73,3 +73,14 @@
 .v2 .sauces img { width: 127.35%; top: -14.36%; left: -13.68% }
 .v2 #dish.wok-modal { border-radius: 60rem 60rem 0 0 }
 .v2 .wok-content .extras { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+
+.v2 .wok-content .dish-body { grid-template-columns: minmax(0, 1fr) }
+.v2 .wok-content .exclusions { flex-wrap: wrap }
+.v2 .wok-content .accompaniments {
+  grid-template-columns: repeat(4, 246rem);
+  overflow-x: auto;
+  margin: 0 -24rem;
+  padding: 0 24rem;
+  scrollbar-width: none;
+}
+.v2 .wok-content .facts img { margin-left: 2rem; width: 16rem }
