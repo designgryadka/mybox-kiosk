@@ -8,8 +8,9 @@ export const product = {
 };
 
 export const sections = [
-  { title: 'Фирменные роллы', items: ['californiaShrimp', 'californiaClassic', 'spicyTartar', 'tea', 'berries'] },
-  { title: 'Горячие роллы', items: ['tempuraShrimp', 'tempuraChicken', 'tempuraEel', 'tempuraSalmon', 'hits'] },
+  { title: 'Фирменные роллы', items: ['californiaShrimp', 'californiaClassic', 'spicyTartar'] },
+  { title: 'Роллы в тубусе', items: ['tubePhilly', 'tubeCalifornia', 'tubeChicken'] },
+  { title: 'Горячие роллы', items: ['tempuraShrimp', 'tempuraChicken', 'tempuraEel', 'tempuraSalmon', 'berries'] },
   { title: 'Запеченные роллы', items: [
     'chickenBacon', 'boldBacon', 'passionateTuna', 'tenderShrimp', 'smokySalmon', 'cheeseMango',
     'tsypa', 'kyoto', 'samurai', 'hotPhilly', 'crabPhilly', 'nagato'
@@ -19,10 +20,10 @@ export const sections = [
 // Numeric icons are zero-based cells in the 3×3 category grid.
 export const categories = [
   ['Фирменные\nроллы', 'signature', 0],
-  ['Роллы\nв тубусе', 'tube'],
+  ['Роллы\nв тубусе', 'tube', 1],
   ['Роллы на\nкаждый день', 0],
-  ['Горячие\nроллы', 1, 1],
-  ['Запеченные\nроллы', 'baked-category', 2],
+  ['Горячие\nроллы', 1, 2],
+  ['Запеченные\nроллы', 'baked-category', 3],
   ['Классические\nроллы', 2],
   ['Суши', 3],
   ['Сеты', 'sets'],

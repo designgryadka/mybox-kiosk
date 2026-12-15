@@ -89,18 +89,12 @@ nav img { position: absolute; width: 100%; left: 0; top: 0 }
 section { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 32rem 16rem }
 section:not([hidden]) ~ section { margin-top: 64rem }
 h2 { grid-column: 1/-1; font-size: 44rem }
-.tea { min-height: 350rem }
 .promo { position: relative; overflow: hidden; border-radius: 24rem; color: white }
 .promo img { position: absolute; width: 100%; height: 100%; object-fit: cover }
-.promo span { position: absolute; text-shadow: 0 1rem 3rem #0007 }
-.tea img { height: 121.52%; top: -0.99% }
-.tea span { left: 16rem; bottom: 24rem; font-size: 18rem; line-height: 21rem }
 .berries { grid-column: span 2 }
-.hits { grid-column: span 2 }
-.hits span { top: 24rem; left: 24rem; font-size: 28rem }
 article { display: flex; flex-direction: column; min-width: 0; position: relative }
 .photo { position: relative; aspect-ratio: 1 }
-.photo > img { width: 100%; height: 100%; display: block; border-radius: 36rem; object-fit: cover }
+.photo > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: 36rem; object-fit: cover }
 .counter {
   position: absolute;
   bottom: 12rem;

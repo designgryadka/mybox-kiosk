@@ -81,13 +81,7 @@ function promo(name) {
   const tile = document.createElement('div');
   tile.className = 'promo ' + name;
   tile.append(image(name));
-  const title = name === 'hits' ? 'Главные хиты' : 'Освежающие новинки';
-  if (name === 'berries') tile.firstChild.alt = title;
-  else {
-    const label = document.createElement('span');
-    label.textContent = title;
-    tile.append(label);
-  }
+  tile.firstChild.alt = 'Освежающие новинки';
   return tile;
 }
 
@@ -97,7 +91,7 @@ for (const {title, items} of sections) {
   heading.textContent = title;
   section.append(heading);
   for (const name of items) {
-    section.append(['tea', 'berries', 'hits'].includes(name) ? promo(name) : makeProduct(name));
+    section.append(name === 'berries' ? promo(name) : makeProduct(name));
   }
   menu.append(section);
   groups.push(section);
