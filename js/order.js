@@ -1,3 +1,5 @@
+import {catalogUrl} from './version.js';
+
 const status = document.querySelector('#status');
 document.querySelectorAll('[data-order]').forEach(button => {
   let release;
@@ -16,7 +18,7 @@ document.querySelectorAll('[data-order]').forEach(button => {
   });
   button.addEventListener('click', () => {
     button.closest('dialog')?.close();
-    window.location.assign("catalog.html");
+    window.location.assign(catalogUrl);
   });
 });
 document.querySelector('.language').addEventListener('click', () => {

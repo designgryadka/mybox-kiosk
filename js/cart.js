@@ -1,5 +1,6 @@
 import {readCart, saveCart, meal, totals, sides, keys, unitPrice} from './cart-data.js';
 
+import {isV2, catalogUrl} from './version.js';
 const cart = readCart();
 const find = selector => document.querySelector(selector);
 const clone = selector => find(selector).content.firstElementChild.cloneNode(true);
@@ -7,6 +8,18 @@ const money = n => `${n} ₽`;
 const promo = find('.code');
 const field = find('#code');
 const notice = find('.notice');
+
+function leaveCart() {
+  const sheet = window.frameElement?.closest('dialog');
+  if (sheet) sheet.close();
+  else location.assign(catalogUrl);
+}
+if (isV2) {
+  document.body.classList.add('sheet-cart');
+  find('.close-cart').hidden = false;
+  find('.close-cart').onclick = leaveCart;
+  find('.cart footer').append(find('.clear'));
+}
 
 function countLabel(n) {
   if (n % 100 >= 11 && n % 100 <= 14) return 'товаров';
@@ -93,7 +106,7 @@ notice.onclose = () => {
   }
 };
 find('.checkout').onclick = () => {
-  if (!totals(cart).count) location.assign('catalog.html');
+  if (!totals(cart).count) leaveCart();
   else showNotice('Оформление заказа пока недоступно в прототипе');
 };
 find('.cart footer a').onclick = event => {

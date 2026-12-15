@@ -1,0 +1,75 @@
+.v2 main.catalog { background: linear-gradient(#f0f0f0, #e3e3e5 320rem) }
+.v2 .catalog > a { top: 15rem; left: 24rem; width: 140rem }
+.v2 .catalog .brand { width: 136rem; top: 14rem }
+.v2 .catalog .language { top: 17rem }
+.v2 #search, .v2 nav button + button::before, .v2 .basket > img { display: none }
+.v2 nav {
+  top: 114rem;
+  height: 194rem;
+  width: 100%;
+  display: flex;
+  padding: 0 32rem;
+  gap: 21rem;
+  overflow: auto hidden;
+  mask-image: linear-gradient(to left, transparent, black 125rem);
+}
+.v2 nav button {
+  flex: 0 0 144rem;
+  padding: 0;
+  margin: 0;
+  color: #09090b;
+  font-weight: 500;
+  gap: 10rem;
+  background: transparent;
+  box-shadow: none;
+}
+.v2 nav span {
+  width: 120rem;
+  height: 120rem;
+  margin: 0;
+  border-radius: 50%;
+  background-color: white;
+  mask-image: none;
+}
+.v2 nav span:not(.category-cell) { border: 12rem solid white }
+.v2 nav .tube { border-right: none }
+.v2 .tube img { width: 125%; top: -18%; right: -12% }
+.v2 .menu {
+  top: 314rem;
+  width: 100%;
+  border-radius: 60rem 60rem 0 0;
+  padding: 32rem 32rem 194rem;
+  background: #f8f9fa;
+  box-shadow: none;
+}
+.v2 .menu h2 { font-size: 40rem; line-height: 38rem }
+.v2 section:not([hidden]) ~ section { margin-top: 60rem }
+.v2 .photo > img { border-radius: 28rem }
+.v2 .counter { bottom: 12rem; right: 12rem; height: 72rem; border-radius: 50rem }
+.v2 .counter button { width: 72rem; height: 72rem; background-size: 40rem }
+.v2 article p, .v2 article small { font: 400 18rem/24rem Juneau }
+.v2 article p { color: #3f3f46; text-wrap: wrap }
+.v2 main > footer { justify-content: center; padding-bottom: 56rem; background: linear-gradient(transparent, #f4f4f5); backdrop-filter: none; pointer-events: none }
+.v2 .basket { width: 596rem; height: 100rem; font-size: 38rem }
+.v2 .thumbnails img { width: 60rem; height: 60rem; border-radius: 50%; border: 3rem solid white; object-fit: cover; box-shadow: none }
+.v2 .thumbnails img + img { margin-right: -16rem }
+.v2 .thumbnails:empty { display: none }
+.v2 .wok-photo { object-fit: cover }
+.wok-options { display: grid; gap: 40rem }
+#cart-sheet {
+  padding: 0;
+  border: none;
+  margin: auto;
+  width: 1080rem;
+  height: 1920rem;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  border-radius: 0;
+  overflow: hidden;
+}
+#cart-sheet::backdrop { background: #0006 }
+#cart-sheet iframe { display: block; width: 100%; height: 100%; border: none }
+.v2 .sauces img { width: 127.35%; top: -14.36%; left: -13.68% }
+.v2 #dish.wok-modal { border-radius: 60rem 60rem 0 0 }
+.v2 .wok-content .extras { grid-template-columns: repeat(3, minmax(0, 1fr)) }

@@ -1,3 +1,4 @@
+import {cartKey as storageKey} from './version.js';
 import { rolls } from './rolls.js';
 import { product, extraPrice } from './catalog-data.js';
 
@@ -11,7 +12,6 @@ export const meals = {
 
 export const sides = {wasabi: 'Васаби', ginger: 'Имбирь', soy: 'Соевый соус', sticks: 'Палочки'};
 export const keys = ['1234567890', 'QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
-const storageKey = 'mybox.cart.v1';
 
 export function readCart() {
   return JSON.parse(sessionStorage.getItem(storageKey)) ?? {

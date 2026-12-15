@@ -1,3 +1,5 @@
+import {isV2} from './version.js';
+
 // Legacy sample used by the prefilled basket.
 export const product = {
   name: 'Ролл Грин манго',
@@ -17,6 +19,8 @@ export const sections = [
   ] }
 ];
 
+if (isV2) sections.push({title: 'Лапша вок', items: ['wokChicken']});
+
 // Numeric icons are zero-based cells in the 3×3 category grid.
 export const categories = [
   ['Фирменные\nроллы', 'signature', 0],
@@ -28,16 +32,22 @@ export const categories = [
   ['Суши', 3],
   ['Сеты', 'sets'],
   ['Поке\nи салаты', 'poke'],
-  ['Лапша вок', 'wok'],
+  ['Лапша вок', 'wok', isV2 ? 4 : undefined],
   ['Горячие\nблюда', 4],
   ['Закуски', 5],
   ['Супы', 'soup'],
   ['Онигири', 'onigiri'],
   ['Десерты', 6],
   ['Напитки', 'bottle'],
-  ['Соусы', 7],
+  ['Соусы', isV2 ? 'sauces' : 7],
   ['Дополнительно', 8]
 ];
+
+if (isV2) {
+  const priority = ['baked-category', 'signature', 'tube', 'wok', 'sets', 'sauces', 'poke'];
+  const rank = key => priority.includes(key) ? priority.indexOf(key) : priority.length;
+  categories.sort((a, b) => rank(a[1]) - rank(b[1]));
+}
 
 export const extras = [
   ['chicken', 'Курица'], ['cheese', 'Сыр'], ['shrimp', 'Креветки'],

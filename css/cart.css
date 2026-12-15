@@ -121,3 +121,24 @@ button:disabled { opacity: .28 }
 .notice { font-size: 34rem; padding: 40rem; background: white }
 .notice form { margin-top: 40rem }
 .notice button { width: 275rem; height: 90rem; font: 500 38rem Juneau }
+
+/* Version 2 opens over the catalog. */
+.sheet-cart { background: transparent }
+.sheet-cart .cart { width: 1040rem; height: 1876rem; margin-top: 44rem; aspect-ratio: auto; border-radius: 60rem 60rem 0 0 }
+.sheet-cart .bar, .sheet-cart footer a { display: none }
+.sheet-cart .order-scroll { height: 100%; padding-top: 24rem }
+.sheet-cart .heading { min-height: 80rem; padding-right: 94rem; margin-bottom: 30rem }
+.sheet-cart .heading h1 { font-size: 54rem }
+.close-cart {
+  position: absolute;
+  right: 24rem;
+  top: 24rem;
+  z-index: 2;
+  width: 80rem;
+  height: 80rem;
+  border-radius: 50%;
+  background: black url("../assets/cart/close.svg") center / 42rem no-repeat;
+  box-shadow: var(--shadow);
+}
+.sheet-cart .clear { position: absolute; right: 28rem; width: 90rem; height: 90rem }
+.sheet-cart .checkout { width: 434rem }

@@ -3,11 +3,18 @@ import { readCart, saveCart, totals, meal } from './cart-data.js';
 import { openDish } from './dish.js';
 import { categories, sections } from './catalog-data.js';
 
+import {isV2, homeUrl} from './version.js';
+document.querySelector('main > a').href = homeUrl;
+if (isV2) {
+  document.body.classList.add('v2');
+  document.querySelector('.basket').prepend(document.querySelector('.thumbnails'));
+}
+
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('nav');
 const search = document.querySelector('#search');
 let cart = readCart();
-const path = name => `assets/catalog/webp/${name}.webp`;
+const path = name => name === 'sauces' ? 'assets/catalog/sauces.png' : `assets/catalog/webp/${name}.webp`;
 const money = price => `${price} ₽`;
 const cards = [];
 const groups = [];
@@ -21,7 +28,7 @@ function image(name) {
 }
 
 function updateBasket() {
-  const previews = Object.keys(cart.lines).slice(0, 5).reverse().map(id => {
+  const previews = Object.keys(cart.lines).slice(0, isV2 ? 3 : 5).reverse().map(id => {
     const img = new Image();
     img.src = meal(id).photo;
     img.alt = '';
@@ -132,7 +139,7 @@ categories.forEach(([title, name, target], i) => {
     icon.append(image(name));
   }
   button.append(icon, title);
-  button.setAttribute('aria-pressed', String(i === 0));
+  button.setAttribute('aria-pressed', String(target === 0));
   button.onclick = () => {
     if (search.value) {
       search.value = '';
@@ -147,7 +154,20 @@ categories.forEach(([title, name, target], i) => {
   nav.append(button);
 });
 
-document.querySelector('.basket').onclick = () => location.assign('cart.html');
+const sheet = document.querySelector('#cart-sheet');
+document.querySelector('.basket').onclick = () => {
+  if (!isV2) return location.assign('cart.html');
+  const frame = document.createElement('iframe');
+  frame.title = 'Корзина';
+  frame.src = 'cart.html?v=2';
+  sheet.replaceChildren(frame);
+  sheet.showModal();
+};
+sheet.onclose = () => {
+  sheet.replaceChildren();
+  cart = readCart();
+  updateBasket();
+};
 window.addEventListener('pageshow', event => {
   if (event.persisted) {
     cart = readCart();

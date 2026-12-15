@@ -4,10 +4,15 @@ function roll(name, grams, price, photo, description, options = {}) {
 }
 
 export const rolls = {
+  wokChicken: {
+    name: 'Вок Курица в терияки-соусе', price: 570, portion: '104 шт / 2409 г',
+    description: 'Нежная курочка в сладко-солёном терияки с овощами — любимая классика в азиатском стиле.',
+    photo: 'assets/dish/wok.webp', noodles: true
+  },
   californiaShrimp: roll('Ролл Калифорния с креветкой', 200, 490, 'californiaShrimp',
     'Калифорния со сладковатой креветкой и хрустящим огурцом – выбор очевиден!'),
   californiaClassic: roll('Ролл Калифорния классическая', 210, 410, 'californiaClassic',
-    'Лёгкий ролл с нежным краб-миксом и икрой масаго', { modal: true }),
+    'Лёгкий ролл с нежным краб-миксом и икрой масаго'),
   spicyTartar: roll('Тартар-ролл с лососем острый', 240, 655, 'spicyTartar',
     'Острый привет для смелых! Лосось, масаго и соус Шрирача врываются в…', { spicy: true }),
 
