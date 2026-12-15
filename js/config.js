@@ -6,7 +6,7 @@ export const config = Object.freeze({
     easing: 'cubic-bezier(.42, 0, .58, 1)',
     spacing: 902,
     sideScale: 0.94,
-    drop: 22,
+    drop: -96,
     tilt: 2
   },
   banners: [

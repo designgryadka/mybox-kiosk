@@ -1,3 +1,4 @@
+import {accompaniments, ingredients} from './dish-options.js';
 import {isV2} from './version.js';
 import { rolls } from './rolls.js';
 import { unitPrice } from './cart-data.js';
@@ -38,8 +39,36 @@ function option([id, label], i, counts, refresh) {
     controls.hidden = !value;
     tile.classList.toggle('chosen', value > 0);
   }
+  if (!isV2) {
+    function toggle(value) {
+      render(value);
+      controls.hidden = true;
+      pick.setAttribute('aria-pressed', String(!!value));
+      price.textContent = value ? 'Убрать' : '+' + extraPrice + ' ₽';
+    }
+    toggle(counts[i]);
+    pick.onclick = () => toggle(counts[i] ? 0 : 1);
+    return tile;
+  }
   render(counts[i]);
   pick.onclick = stepper(controls, counts[i], 0, render);
+  return tile;
+}
+
+function sideTile({id, name, price}, values, refresh) {
+  const tile = document.querySelector('#accompaniment').content.firstElementChild.cloneNode(true);
+  tile.querySelector('img').src = 'assets/dish/' + id + '.png';
+  tile.querySelector('span').textContent = name;
+  tile.querySelector('strong').textContent = price + ' ₽';
+  const controls = tile.querySelector('.stepper');
+  controls.firstElementChild.ariaLabel = 'Убрать: ' + name;
+  controls.lastElementChild.ariaLabel = 'Добавить: ' + name;
+  controls.classList.toggle('empty', !values[id]);
+  stepper(controls, values[id] ?? 0, 0, value => {
+    values[id] = value;
+    controls.classList.toggle('empty', !value);
+    refresh();
+  });
   return tile;
 }
 
@@ -56,9 +85,12 @@ export function openDish(item, onSave) {
   rollContent.hidden = wok;
   wokContent.hidden = !wok;
   const counts = item.extras?.slice() ?? extras.map(() => 0);
+  const accessories = {...item.accessories};
+  const removed = new Set(item.removed);
+  dish.classList.toggle('in-cart', !!item.count);
   let quantity = wok ? (item.count ?? 0) + 1 : item.count || 1;
   function refresh() {
-    confirm.querySelector('output').value = (wok ? 1 : quantity) * unitPrice(item.name, {extras: counts}) + ' ₽';
+    confirm.querySelector('output').value = (wok ? 1 : quantity) * unitPrice(item.name, {extras: counts, accessories}) + ' ₽';
   }
   if (wok) {
     if (!content.childElementCount) {
@@ -77,6 +109,21 @@ export function openDish(item, onSave) {
       }));
     }
   } else {
+    const list = ingredients[item.name] ?? [];
+    content.querySelector('.ingredients').textContent = list.length ? list.join(', ') + ' (неполный состав)' : 'Данные не указаны';
+    const exclude = content.querySelector('.exclusions');
+    exclude.parentElement.hidden = list.length < 2;
+    exclude.replaceChildren(...list.slice(1).map(label => {
+      const button = document.createElement('button');
+      button.textContent = label;
+      button.setAttribute('aria-pressed', String(removed.has(label)));
+      button.onclick = () => {
+        if (!removed.delete(label)) removed.add(label);
+        button.setAttribute('aria-pressed', String(removed.has(label)));
+      };
+      return button;
+    }));
+    content.querySelector('.accompaniments').replaceChildren(...accompaniments.map(side => sideTile(side, accessories, refresh)));
     if (!gallery.childElementCount) {
       gallery.append(document.querySelector('#dish-photos').content.cloneNode(true));
     }
@@ -106,6 +153,7 @@ export function openDish(item, onSave) {
       item.noodle = content.querySelector('input:checked').value;
       item.removed = Array.from(content.querySelectorAll('.exclusions [aria-pressed=true]'), el => el.textContent);
     }
+    if (!wok) Object.assign(item, {accessories, removed: [...removed]});
     Object.assign(item, {count: quantity, extras: counts});
     onSave();
     dish.close();
@@ -113,6 +161,7 @@ export function openDish(item, onSave) {
   dish.showModal();
   content.scrollTop = 0;
   gallery.scrollLeft = 0;
+  if (!wok) content.querySelector('.extras').scrollLeft = 0;
 }
 
 for (const button of dish.querySelectorAll('.back, .wok-close')) button.onclick = () => dish.close();

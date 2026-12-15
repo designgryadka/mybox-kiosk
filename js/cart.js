@@ -1,3 +1,5 @@
+import {accompaniments} from './dish-options.js';
+import {extras} from './catalog-data.js';
 import {readCart, saveCart, meal, totals, sides, keys, unitPrice} from './cart-data.js';
 
 import {isV2, catalogUrl} from './version.js';
@@ -67,7 +69,18 @@ function render() {
     const dish = meal(id);
     row.querySelector('img').src = dish.photo;
     row.querySelector('h3').textContent = dish.name;
-    row.querySelector('small').textContent = dish.portion;
+    const details = [dish.portion];
+    if (!isV2) {
+      for (const {id, name} of accompaniments) {
+        const amount = line.accessories?.[id];
+        if (amount) details.push(name + ' × ' + amount);
+      }
+      line.extras?.forEach((amount, i) => {
+        if (amount) details.push(extras[i][1] + ' × ' + amount);
+      });
+      if (line.removed?.length) details.push('Убрать: ' + line.removed.join(', '));
+    }
+    row.querySelector('small').textContent = details.join(' · ');
     row.querySelector('strong').textContent = money(unitPrice(id, line));
     if (dish.previous > unitPrice(id, line)) row.querySelector('del').textContent = money(dish.previous);
     controls(row, dish.name, line.count, count => {

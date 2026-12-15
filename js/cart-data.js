@@ -1,3 +1,4 @@
+import {accompaniments} from './dish-options.js';
 import {cartKey as storageKey} from './version.js';
 import { rolls } from './rolls.js';
 import { product, extraPrice } from './catalog-data.js';
@@ -34,7 +35,8 @@ export function meal(id) {
 }
 
 export function unitPrice(id, line) {
-  return meal(id).price + (line.extras ?? []).reduce((price, count) => price + count * extraPrice, 0);
+  const sidesPrice = accompaniments.reduce((sum, side) => sum + side.price * (line.accessories?.[side.id] ?? 0), 0);
+  return meal(id).price + sidesPrice + (line.extras ?? []).reduce((price, count) => price + count * extraPrice, 0);
 }
 
 export function totals(cart) {

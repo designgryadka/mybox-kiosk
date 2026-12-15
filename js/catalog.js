@@ -47,8 +47,8 @@ function updateBasket() {
 function changeLine(name, item) {
   if (!item.count) delete cart.lines[name];
   else {
-    const {count, extras, noodle, removed} = item;
-    cart.lines[name] = {count, extras, noodle, removed: [...(removed ?? [])]};
+    const {count, extras, accessories, noodle, removed} = item;
+    cart.lines[name] = {count, extras, accessories, noodle, removed: [...(removed ?? [])]};
   }
   saveCart(cart);
   updateBasket();

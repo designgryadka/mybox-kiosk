@@ -41,9 +41,23 @@
           <div class="facts"></div>
           <p></p>
         </div>
+        <dl>
+          <dt>Состав</dt>
+          <dd class="ingredients"></dd>
+          <dt>Аллергены</dt>
+          <dd>Данные не указаны</dd>
+        </dl>
+        <div>
+          <h2>Приборы и соусы</h2>
+          <div class="accompaniments"></div>
+        </div>
         <div>
           <h2>Добавить по вкусу</h2>
           <div class="extras"></div>
+        </div>
+        <div>
+          <h2>Убрать ингредиенты</h2>
+          <div class="exclusions"></div>
         </div>
       </div>
     </div>
@@ -101,6 +115,20 @@
         </div>
         <div><img src="assets/dish/nori.webp" alt="Ролл с креветкой"></div>
         <div><img src="assets/dish/tuna.webp" alt="Суши с тунцом"></div>
+  </template>
+  <template id="accompaniment">
+    <div>
+      <div class="photo">
+        <img alt="">
+        <div class="stepper">
+          <button data-step="-1"></button>
+          <output></output>
+          <button data-step="1"></button>
+        </div>
+      </div>
+      <span></span>
+      <strong></strong>
+    </div>
   </template>
   <template id="extra">
     <div class="extra">
