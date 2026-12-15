@@ -1,0 +1,7 @@
+{
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/v1", "destination": "/index.html" },
+    { "source": "/v2", "destination": "/video.html" }
+  ]
+}
