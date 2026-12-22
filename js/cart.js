@@ -2,7 +2,7 @@ import {accompaniments} from './dish-options.js';
 import {extras, noodleNames} from './catalog-data.js';
 import {readCart, saveCart, meal, totals, sides, keys, unitPrice} from './cart-data.js';
 
-import {version, useModalCart, catalogUrl} from './version.js';
+import {version, useModalCart, useBonusStep, catalogUrl, bonusUrl} from './version.js';
 document.body.classList.add('v' + version);
 const cart = readCart();
 const find = selector => document.querySelector(selector);
@@ -120,6 +120,7 @@ notice.onclose = () => {
 };
 find('.checkout').onclick = () => {
   if (!totals(cart).count) leaveCart();
+  else if (useBonusStep) location.assign(bonusUrl);
   else showNotice('Оформление заказа пока недоступно в прототипе');
 };
 find('.cart footer a').href = catalogUrl;
