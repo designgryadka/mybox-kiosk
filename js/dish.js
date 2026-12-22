@@ -1,5 +1,5 @@
 import {accompaniments, ingredients} from './dish-options.js';
-import {useModalDish} from './version.js';
+import {useModalDish, useProductCard} from './version.js';
 import { rolls } from './rolls.js';
 import { unitPrice } from './cart-data.js';
 import { extras, extraPrice, exclusions } from './catalog-data.js';
@@ -88,18 +88,32 @@ export function openDish(item, onSave) {
   const accessories = {...item.accessories};
   const removed = new Set(item.removed);
   dish.classList.toggle('in-cart', !!item.count);
-  let quantity = wok ? (item.count ?? 0) + 1 : item.count || 1;
+  const showsTotal = !wok || useProductCard;
+  let quantity = showsTotal ? item.count || 1 : (item.count ?? 0) + 1;
+  function save(count) {
+    if (product.noodles) {
+      item.noodle = content.querySelector('input:checked').value;
+    }
+    Object.assign(item, {count, extras: counts, accessories, removed: [...removed]});
+    onSave();
+  }
   function refresh() {
-    confirm.querySelector('output').value = (wok ? 1 : quantity) * unitPrice(item.name, {extras: counts, accessories}) + ' ₽';
+    confirm.querySelector('output').value = (showsTotal ? quantity : 1) * unitPrice(item.name, {extras: counts, accessories}) + ' ₽';
+    // The V3 card has no separate confirmation once the dish is in the cart.
+    if (useProductCard && item.count) save(quantity);
   }
   if (wok) {
     if (!content.childElementCount) {
-      content.append(document.querySelector('#wok-details').content.cloneNode(true));
+      content.append(document.querySelector(useProductCard ? '#product-details' : '#wok-details').content.cloneNode(true));
     }
+    if (useProductCard) content.querySelector('.food-info').hidden = !product.noodles;
     content.querySelector('.wok-options').hidden = !product.noodles;
-    content.querySelector('.roll-options').hidden = !!product.noodles;
+    content.querySelector('.roll-options').hidden = !!product.noodles && !useProductCard;
     if (product.noodles) {
-      for (const radio of content.querySelectorAll('input')) radio.checked = radio.value === (item.noodle ?? 'egg');
+      for (const radio of content.querySelectorAll('input')) {
+        radio.checked = radio.value === (item.noodle ?? 'egg');
+        radio.onchange = refresh;
+      }
     }
   } else {
     const list = ingredients[item.name] ?? [];
@@ -122,41 +136,58 @@ export function openDish(item, onSave) {
     button.onclick = () => {
       if (!removed.delete(label)) removed.add(label);
       button.setAttribute('aria-pressed', String(removed.has(label)));
+      refresh();
     };
     return button;
   }));
   const sides = content.querySelector('.accompaniments');
-  sides.replaceChildren(...accompaniments.map(side => sideTile(side, accessories, refresh)));
-  if (!product.noodles) {
-    content.querySelector('.extras').replaceChildren(...extras.map((entry, i) => option(entry, i, counts, refresh)));
+  sides?.replaceChildren(...accompaniments.map(side => sideTile(side, accessories, refresh)));
+  if (!product.noodles || useProductCard) {
+    const tiles = extras.map((entry, i) => option(entry, i, counts, refresh));
+    // The V3 layout shows the last two extras in reverse order. Saved counts keep the shared order.
+    if (useProductCard) tiles.push(tiles.splice(-2, 1)[0]);
+    content.querySelector('.extras').replaceChildren(...tiles);
   }
   const photo = content.querySelector('.gallery img, .wok-photo');
-  photo.src = product.photo;
+  photo.src = useProductCard && product.cardPhoto || product.photo;
   photo.alt = product.name;
   content.querySelector('h1').textContent = product.name;
   content.querySelector('.facts').textContent = product.portion;
   content.querySelector('.dish-body p').textContent = product.description;
   if (product.noodles) {
     const calories = document.createElement('span');
-    calories.textContent = '254.8 ккал';
+    calories.textContent = product.calories;
     const icon = new Image();
     icon.src = 'assets/dish/info.svg';
     icon.alt = '';
     content.querySelector('.facts').append(calories, icon);
   }
   refresh();
-  stepper(dish.querySelector('footer .stepper'), quantity, 1, value => { quantity = value; refresh(); });
-  confirm.onclick = () => {
-    if (product.noodles) {
-      item.noodle = content.querySelector('input:checked').value;
+  const footerStepper = dish.querySelector('footer .stepper');
+  function changeQuantity(value) {
+    quantity = value;
+    if (!value) {
+      // Stepping below one takes the dish out of the cart and brings back the price button.
+      save(0);
+      dish.classList.remove('in-cart');
+      quantity = 1;
+      stepper(footerStepper, quantity, 0, changeQuantity);
     }
-    Object.assign(item, {count: quantity, extras: counts, accessories, removed: [...removed]});
-    onSave();
+    refresh();
+  }
+  stepper(footerStepper, quantity, useProductCard ? 0 : 1, changeQuantity);
+  confirm.onclick = () => {
+    if (useProductCard && !item.count) {
+      save(quantity);
+      dish.classList.add('in-cart');
+      return;
+    }
+    save(quantity);
     dish.close();
   };
   dish.showModal();
   content.scrollTop = 0;
-  sides.scrollLeft = 0;
+  if (sides) sides.scrollLeft = 0;
   gallery.scrollLeft = 0;
   if (!wok) content.querySelector('.extras').scrollLeft = 0;
 }
