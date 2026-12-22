@@ -5,6 +5,7 @@ import {bindBack} from './back-link.js';
 import {balance, customerEmail, customerName, reward} from './loyalty.js';
 import {confirmBySms} from './sms-code.js';
 import {editMail} from './mail-dialog.js';
+import {formatPhone} from './phone.js';
 
 const find = selector => document.querySelector(selector);
 const form = find('form');
@@ -38,6 +39,7 @@ function render() {
   const known = Boolean(cart.phone);
   find('.checkout-page').classList.toggle('guest', !known);
   find('.customer').hidden = !known;
+  if (known) find('.customer-phone b').textContent = formatPhone(cart.phone);
   find('.login').hidden = known;
   find('.spend').hidden = !known;
   find('.spend').ariaChecked = Boolean(cart.spendBonus);
@@ -81,7 +83,9 @@ find('.spend').onclick = async () => {
   find('.spend').ariaChecked = cart.spendBonus;
   saveCart(cart);
 };
-find('.login button').onclick = () => location.assign(loginUrl);
+for (const button of document.querySelectorAll('.login button, .customer-phone button')) {
+  button.onclick = () => location.assign(loginUrl);
+}
 find('.to-menu').onclick = () => location.assign(catalogUrl);
 find('.pay').onclick = () => location.assign(paymentUrl);
 bindBack(find('footer a'), cartUrl);

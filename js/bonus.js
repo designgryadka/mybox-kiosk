@@ -12,7 +12,9 @@ const find = selector => document.querySelector(selector);
 const phone = createPhoneField(find('.phone'));
 const login = new URLSearchParams(location.search).has('login');
 const erase = createKeypad(find('.keypad'), press);
-let digits = '';
+// Opened from the checkout, the page starts with the number to correct, if there is one.
+const known = login && readCart().phone || '';
+let digits = known;
 
 if (!totals(readCart()).count) location.replace(catalogUrl);
 
@@ -30,13 +32,15 @@ function press(key) {
   draw();
 }
 
-// Only signing in from the checkout needs the code, the first step goes without it.
+// Only a new number from the checkout needs the code, the first step goes without it.
 async function confirm() {
-  if (!login || await confirmBySms()) proceed(digits);
+  if (!login || digits === known || await confirmBySms()) proceed(digits);
 }
 
 function proceed(phone) {
   const cart = readCart();
+  // The code for spending was sent to the previous number.
+  if (cart.phone !== phone) delete cart.spendBonus;
   cart.phone = phone;
   saveCart(cart);
   location.assign(checkoutUrl);
@@ -49,7 +53,7 @@ addEventListener('keydown', event => {
 // A page restored from history must not show the number typed earlier.
 addEventListener('pageshow', event => {
   if (!event.persisted) return;
-  digits = '';
+  digits = known;
   draw();
 });
 
@@ -59,7 +63,7 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   find('.coin').load();
 }
 find('.reward').textContent = reward + ' M¥';
-find('.skip').onclick = () => proceed('');
+find('.skip').onclick = () => proceed(known);
 find('.confirm').onclick = confirm;
 if (login) find('footer a').ariaLabel = 'Назад к оформлению';
 bindBack(find('footer a'), login ? checkoutUrl : cartUrl);
