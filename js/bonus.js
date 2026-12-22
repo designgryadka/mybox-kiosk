@@ -1,26 +1,24 @@
 import {readCart, saveCart, totals} from './cart-data.js';
 import {cartUrl, catalogUrl, checkoutUrl} from './version.js';
 import {bindBack} from './back-link.js';
-import {phoneLength, splitPhone} from './phone.js';
+import {phoneLength} from './phone.js';
+import {createPhoneField} from './phone-field.js';
 
 // Demo amount from the design until the accrual rule is known.
 const reward = 458;
-const prompt = 'Для этого введи свой номер телефона';
 
 const find = selector => document.querySelector(selector);
-const hint = find('.bonus-title p');
-const field = find('.phone');
+const phone = createPhoneField(find('.phone'));
 let digits = '';
 
 if (!totals(readCart()).count) location.replace(catalogUrl);
 
+const complete = () => digits.length === phoneLength;
+
 function draw() {
-  const {typed, rest} = splitPhone(digits);
-  field.querySelector('b').textContent = typed;
-  field.querySelector('span').textContent = rest;
-  field.ariaLabel = 'Номер телефона: +7 ' + digits;
-  hint.textContent = prompt;
-  hint.classList.remove('error');
+  phone.show(digits);
+  find('.erase').disabled = !digits;
+  find('.bonus').classList.toggle('ready', complete());
 }
 
 function press(key) {
@@ -34,12 +32,6 @@ function proceed(phone) {
   cart.phone = phone;
   saveCart(cart);
   location.assign(checkoutUrl);
-}
-
-function confirm() {
-  if (digits.length === phoneLength) return proceed(digits);
-  hint.textContent = 'Введи номер полностью или нажми «Пропустить»';
-  hint.classList.add('error');
 }
 
 for (const key of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'Backspace']) {
@@ -57,7 +49,7 @@ for (const key of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'Backsp
 
 addEventListener('keydown', event => {
   if (/^\d$/.test(event.key) || event.key === 'Backspace') press(event.key);
-  else if (event.key === 'Enter' && event.target === document.body) confirm();
+  else if (event.key === 'Enter' && event.target === document.body && complete()) proceed(digits);
 });
 // A page restored from history must not show the number typed earlier.
 addEventListener('pageshow', event => {
@@ -68,6 +60,6 @@ addEventListener('pageshow', event => {
 
 find('.reward').textContent = reward + ' M¥';
 find('.skip').onclick = () => proceed('');
-find('.confirm').onclick = confirm;
+find('.confirm').onclick = () => proceed(digits);
 bindBack(find('footer a'), cartUrl);
 draw();
