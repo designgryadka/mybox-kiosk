@@ -1,14 +1,14 @@
+import './home-link.js';
 import {accompaniments} from './dish-options.js';
 import {extras, noodleNames} from './catalog-data.js';
-import {readCart, saveCart, meal, totals, sides, unitPrice} from './cart-data.js';
+import {readCart, saveCart, meal, totals, sides, unitPrice, rubles} from './cart-data.js';
 import {createKeyboard, letters} from './keyboard.js';
 
 import {version, useModalCart, useBonusStep, catalogUrl, bonusUrl, checkoutUrl} from './version.js';
 document.body.classList.add('v' + version);
-const cart = readCart();
+let cart = readCart();
 const find = selector => document.querySelector(selector);
 const clone = selector => find(selector).content.firstElementChild.cloneNode(true);
-const money = n => `${n} ₽`;
 const promo = find('.code');
 const field = find('#code');
 const notice = find('.notice');
@@ -33,9 +33,9 @@ function countLabel(n) {
 
 function refresh() {
   const {count, price} = totals(cart);
-  find('h1').textContent = count ? `${count} ${countLabel(count)} на ${money(price)}` : 'Корзина пуста';
+  find('h1').textContent = count ? `${count} ${countLabel(count)} на ${rubles(price)}` : 'Корзина пуста';
   find('.clear').disabled = !count;
-  find('.checkout').textContent = count ? 'Оформить ' + money(price) : 'В каталог';
+  find('.checkout').textContent = count ? 'Оформить ' + rubles(price) : 'В каталог';
   find('.promo-open span').textContent = cart.promo ? 'Промокод: ' + cart.promo : 'Ввести промокод';
   saveCart(cart);
 }
@@ -82,8 +82,8 @@ function render() {
     });
     if (line.removed?.length) details.push('Убрать: ' + line.removed.join(', '));
     row.querySelector('small').textContent = details.join(' · ');
-    row.querySelector('strong').textContent = money(unitPrice(id, line));
-    if (dish.previous > unitPrice(id, line)) row.querySelector('del').textContent = money(dish.previous);
+    row.querySelector('strong').textContent = rubles(unitPrice(id, line));
+    if (dish.previous > unitPrice(id, line)) row.querySelector('del').textContent = rubles(dish.previous);
     controls(row, dish.name, line.count, count => {
       if (count) line.count = count;
       else {
@@ -148,7 +148,7 @@ promo.querySelector('form').onsubmit = event => {
 createKeyboard(find('.keyboard'), field, letters);
 window.addEventListener('pageshow', event => {
   if (event.persisted) {
-    Object.assign(cart, readCart());
+    cart = readCart();
     render();
   }
 });

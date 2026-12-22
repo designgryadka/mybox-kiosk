@@ -14,13 +14,15 @@
   <main class="kiosk catalog cart checkout-page">
     <div class="checkout-scroll" tabindex="0" aria-label="Оформление заказа">
       <div class="scene" aria-hidden="true">
+        <canvas class="snow-back"></canvas>
         <img class="mascot-left" src="assets/checkout/card-white.webp" alt="">
         <img class="mascot" src="assets/checkout/cat-orange.webp" alt="">
         <img class="mascot-right" src="assets/checkout/card-black.webp" alt="">
+        <canvas class="snow-front"></canvas>
         <p>выбери маскота</p>
       </div>
       <div class="bar">
-        <img src="assets/home/logo.svg" alt="MYBOX">
+        <a class="home-link" aria-label="На первый экран"><img src="assets/home/logo.svg" alt="MYBOX"></a>
         <div class="language"><img src="assets/images/country.svg" alt="">RU</div>
       </div>
       <div class="customer" hidden>
@@ -74,5 +76,6 @@
     </form>
   </dialog>
   <script type="module" src="js/checkout.js"></script>
+  <script type="module" src="js/snow.js"></script>
 </body>
 </html>

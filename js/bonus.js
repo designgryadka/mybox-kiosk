@@ -1,3 +1,4 @@
+import './home-link.js';
 import {readCart, saveCart, totals} from './cart-data.js';
 import {cartUrl, catalogUrl, checkoutUrl} from './version.js';
 import {bindBack} from './back-link.js';

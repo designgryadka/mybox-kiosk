@@ -6,7 +6,10 @@
 }
 .cart { background: white }
 .bar { height: 120rem; padding: 32rem }
-.bar > img { width: 137rem }
+.home-link { position: relative; display: block; width: 137rem }
+.home-link img { display: block; width: 100% }
+/* Larger touch area around the logo. */
+.home-link::after { content: ""; position: absolute; inset: -24rem }
 .cart .language { top: 25rem; right: 32rem }
 .order-scroll {
   height: calc(100% - 120rem);
