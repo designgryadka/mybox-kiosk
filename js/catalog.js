@@ -1,10 +1,11 @@
 import {mountPromotions} from './promotions.js';
+import {mountCatalogScroll} from './catalog-scroll.js';
 import { rolls } from './rolls.js';
 import { readCart, saveCart, totals, meal } from './cart-data.js';
 import { openDish } from './dish.js';
 import { categories, sections, cardOffers } from './catalog-data.js';
 
-import {version, usePromoHeader, useModalDish, useModalCart, cartUrl, homeUrl} from './version.js';
+import {version, usePromoHeader, useModalDish, useModalCart, useCollapsingPromo, cartUrl, homeUrl} from './version.js';
 document.querySelector('main > a').href = homeUrl;
 document.body.classList.add('v' + version);
 document.body.classList.toggle('modal-products', useModalDish);
@@ -23,6 +24,7 @@ if (useModalCart) {
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('nav');
 const search = document.querySelector('#search');
+if (useCollapsingPromo) mountCatalogScroll(document.querySelector('main.catalog'), menu);
 let cart = readCart();
 const path = name => name === 'sauces' ? 'assets/catalog/sauces.png' : `assets/catalog/webp/${name}.webp`;
 const money = price => `${price} ₽`;
