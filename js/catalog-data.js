@@ -57,3 +57,18 @@ export const extraPrice = 90;
 export const exclusions = ['Белый лук', 'Сладкий перец', 'Кунжут', 'Соус тереяки'];
 
 export const noodleNames = {egg: 'Яичная лапша', glass: 'Стеклянная лапша', buckwheat: 'Гречневая лапша'};
+
+// V2 demo offers. The catalog price is already the amount charged.
+export const cardOffers = {
+  californiaShrimp: {isNew: true, sale: true},
+  spicyTartar: {sale: true},
+  tubePhilly: {isNew: true},
+  tubeChicken: {sale: true},
+  tempuraChicken: {sale: true},
+  tempuraSalmon: {isNew: true},
+  chickenBacon: {sale: true},
+  cheeseMango: {isNew: true, sale: true},
+  kyoto: {sale: true},
+  hotPhilly: {isNew: true},
+  nagato: {sale: true}
+};

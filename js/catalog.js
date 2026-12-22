@@ -1,7 +1,7 @@
 import { rolls } from './rolls.js';
 import { readCart, saveCart, totals, meal } from './cart-data.js';
 import { openDish } from './dish.js';
-import { categories, sections } from './catalog-data.js';
+import { categories, sections, cardOffers } from './catalog-data.js';
 
 import {isV2, homeUrl} from './version.js';
 document.querySelector('main > a').href = homeUrl;
@@ -54,6 +54,22 @@ function changeLine(name, item) {
   updateBasket();
 }
 
+function applyCardOffer(card, name, product) {
+  const {isNew, sale} = cardOffers[name] ?? {};
+  card.querySelector('strong').replaceWith(document.querySelector('#card-price').content.cloneNode(true));
+  const tags = document.querySelector('#card-tags').content.firstElementChild.cloneNode(true);
+  if (!isNew && product.badge !== 'NEW') tags.querySelector('.tag-new').remove();
+  if (sale) {
+    const previous = card.querySelector('del');
+    previous.textContent = money(Math.round(product.price / 0.9));
+    previous.hidden = false;
+  } else {
+    tags.querySelector('.tag-sale').remove();
+    tags.querySelector('.tag-value').remove();
+  }
+  if (tags.childElementCount) card.querySelector('.photo').append(tags);
+}
+
 function makeProduct(name) {
   const card = template.content.firstElementChild.cloneNode(true);
   cards.push({name, card});
@@ -66,9 +82,14 @@ function makeProduct(name) {
     openDish(item, () => changeLine(name, item));
   };
   card.querySelector('small').textContent = product.portion;
-  card.querySelector('p').textContent = product.description;
+  if (isV2) {
+    card.querySelector('p').remove();
+    applyCardOffer(card, name, product);
+  } else {
+    card.querySelector('p').textContent = product.description;
+    if (product.badge) card.querySelector('.photo').dataset.badge = product.badge;
+  }
   card.querySelector('strong').textContent = money(product.price);
-  if (product.badge) card.querySelector('.photo').dataset.badge = product.badge;
   if (product.unavailable) {
     open.disabled = true;
     card.querySelector('.counter').remove();
