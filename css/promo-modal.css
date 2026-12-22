@@ -1,0 +1,30 @@
+/* V3 promo code modal. Figma 398:20388. V1 and V2 keep the version without the illustration. */
+body:not(.v3) .code .ticket { display: none }
+.v3 .code {
+  inset: 640rem 0 20rem;
+  height: 1260rem;
+  border-radius: 72rem;
+  background: linear-gradient(white 595rem, #f4f4f5 595rem);
+}
+.v3 .code form { padding-top: 48rem }
+.v3 .code .ticket { display: block; width: 336rem; height: 227rem; margin: 0 auto 56rem }
+.v3 .code h2 { line-height: 66rem }
+.v3 .code .cross { width: 80.3rem; height: 80.3rem; background-size: 41.54rem }
+.v3 .code input {
+  width: 673rem;
+  height: 107rem;
+  margin: 20rem auto 106rem;
+  font-size: 43.07rem;
+  border-width: 1.35rem;
+  background: white;
+  box-shadow: 0 1.35rem 5.4rem #00000017, 0 0 64.6rem #4d4d4d1f;
+}
+/* Chrome puts the caret of an empty centred field in the middle of the placeholder,
+   so the caret in front of the text is drawn as a background. */
+.v3 .code input:placeholder-shown { caret-color: transparent; text-indent: 15rem }
+.v3 .code input:placeholder-shown:focus {
+  background: white linear-gradient(#ff6900, #ff6900) 172rem 35rem / 3.5rem 41rem no-repeat;
+  animation: promo-caret 1.06s step-end infinite;
+}
+@keyframes promo-caret { 50% { background-size: 0 0 } }
+.v3 .code .orange { box-shadow: inset 0 .645rem .645rem #ffffff40, inset 0 2.74rem 2.74rem #ffffff40 }

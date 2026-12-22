@@ -2,7 +2,8 @@ import {accompaniments} from './dish-options.js';
 import {extras, noodleNames} from './catalog-data.js';
 import {readCart, saveCart, meal, totals, sides, keys, unitPrice} from './cart-data.js';
 
-import {useModalCart, catalogUrl} from './version.js';
+import {version, useModalCart, catalogUrl} from './version.js';
+document.body.classList.add('v' + version);
 const cart = readCart();
 const find = selector => document.querySelector(selector);
 const clone = selector => find(selector).content.firstElementChild.cloneNode(true);
