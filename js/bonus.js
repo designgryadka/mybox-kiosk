@@ -3,12 +3,14 @@ import {cartUrl, catalogUrl, checkoutUrl} from './version.js';
 import {bindBack} from './back-link.js';
 import {phoneLength} from './phone.js';
 import {createPhoneField} from './phone-field.js';
-
-// Demo amount from the design until the accrual rule is known.
-const reward = 458;
+import {reward} from './loyalty.js';
+import {createKeypad} from './keypad.js';
+import {confirmBySms} from './sms-code.js';
 
 const find = selector => document.querySelector(selector);
 const phone = createPhoneField(find('.phone'));
+const login = new URLSearchParams(location.search).has('login');
+const erase = createKeypad(find('.keypad'), press);
 let digits = '';
 
 if (!totals(readCart()).count) location.replace(catalogUrl);
@@ -17,7 +19,7 @@ const complete = () => digits.length === phoneLength;
 
 function draw() {
   phone.show(digits);
-  find('.erase').disabled = !digits;
+  erase.disabled = !digits;
   find('.bonus').classList.toggle('ready', complete());
 }
 
@@ -27,6 +29,11 @@ function press(key) {
   draw();
 }
 
+// Only signing in from the checkout needs the code, the first step goes without it.
+async function confirm() {
+  if (!login || await confirmBySms()) proceed(digits);
+}
+
 function proceed(phone) {
   const cart = readCart();
   cart.phone = phone;
@@ -34,22 +41,9 @@ function proceed(phone) {
   location.assign(checkoutUrl);
 }
 
-for (const key of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'Backspace']) {
-  const button = document.createElement(key ? 'button' : 'i');
-  if (key === 'Backspace') {
-    button.className = 'erase';
-    button.ariaLabel = 'Удалить цифру';
-  } else button.textContent = key;
-  if (key) {
-    button.type = 'button';
-    button.onclick = () => press(key);
-  }
-  find('.keypad').append(button);
-}
-
 addEventListener('keydown', event => {
   if (/^\d$/.test(event.key) || event.key === 'Backspace') press(event.key);
-  else if (event.key === 'Enter' && event.target === document.body && complete()) proceed(digits);
+  else if (event.key === 'Enter' && event.target === document.body && complete()) confirm();
 });
 // A page restored from history must not show the number typed earlier.
 addEventListener('pageshow', event => {
@@ -65,6 +59,7 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 find('.reward').textContent = reward + ' M¥';
 find('.skip').onclick = () => proceed('');
-find('.confirm').onclick = () => proceed(digits);
-bindBack(find('footer a'), cartUrl);
+find('.confirm').onclick = confirm;
+if (login) find('footer a').ariaLabel = 'Назад к оформлению';
+bindBack(find('footer a'), login ? checkoutUrl : cartUrl);
 draw();
