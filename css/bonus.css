@@ -13,7 +13,8 @@
 .bonus .bar, .checkout-page .bar { padding: 37rem 28rem }
 .bonus .bar > img, .checkout-page .bar > img { width: 137rem }
 .bonus .language, .checkout-page .language { top: 24rem; right: 23rem; width: 122rem }
-.coin { position: absolute; left: 380rem; top: 180rem; width: 327rem; height: 270rem; mix-blend-mode: multiply }
+/* The video has a white background, multiply blends it into the page. */
+.coin { position: absolute; left: 380rem; top: 148rem; width: 327rem; height: 327rem; mix-blend-mode: multiply }
 .bonus-title { position: absolute; top: 453.5rem; width: 100%; text-align: center }
 .bonus-title h1 { margin: 0; font: 500 64rem/76rem Juneau }
 .reward { color: #ff6900 }

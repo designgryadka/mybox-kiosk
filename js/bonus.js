@@ -58,6 +58,11 @@ addEventListener('pageshow', event => {
   draw();
 });
 
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // Reloading brings back the poster if playback has already begun.
+  find('.coin').autoplay = false;
+  find('.coin').load();
+}
 find('.reward').textContent = reward + ' M¥';
 find('.skip').onclick = () => proceed('');
 find('.confirm').onclick = () => proceed(digits);
