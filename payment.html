@@ -15,12 +15,16 @@
       <a class="home-link" aria-label="На первый экран"><img src="assets/images/Logo.svg" alt="MYBOX"></a>
       <div class="language"><img src="assets/images/country.svg" alt="">RU</div>
     </div>
-    <div class="amount"><h1></h1><p></p></div>
-    <img class="method" alt="">
-    <footer>
-      <a aria-label="Назад к оформлению"></a>
-      <button type="button" class="change orange">Изменить способ оплаты</button>
-    </footer>
+    <div class="photos" aria-hidden="true"></div>
+    <div class="payment-card">
+      <p>Сумма к оплате:</p>
+      <h1></h1>
+      <video class="terminal" muted loop playsinline aria-hidden="true" hidden
+        src="assets/payment/terminal.webm" poster="assets/payment/terminal.webp" preload="none"></video>
+      <img class="qr" src="assets/payment/qr.webp" alt="Qr-код для оплаты" hidden>
+      <p class="hint"></p>
+    </div>
+    <footer><button type="button" class="change tonal">Изменить способ оплаты</button></footer>
   </main>
   <script type="module" src="js/payment.js"></script>
 </body>
