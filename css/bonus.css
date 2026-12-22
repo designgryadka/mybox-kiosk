@@ -1,0 +1,97 @@
+/* V3 loyalty step between the cart and the checkout. Figma 406:20108 and 408:20189. */
+.bonus { background: white url("../assets/bonus/background.webp") 0 24rem / 1080rem 1896rem no-repeat }
+/* Covers the bubble in the background illustration, as in the design. */
+.bonus::before {
+  content: "";
+  position: absolute;
+  left: 369rem;
+  top: 1139rem;
+  width: 238rem;
+  height: 157rem;
+  background: linear-gradient(#ffe1c7, #ffddbd);
+}
+.bonus .bar, .checkout-page .bar { padding: 37rem 28rem }
+.bonus .bar > img, .checkout-page .bar > img { width: 137rem }
+.bonus .language, .checkout-page .language { top: 24rem; right: 23rem; width: 122rem }
+/* The video has a white background, multiply blends it into the page. */
+.coin { position: absolute; left: 380rem; top: 148rem; width: 327rem; height: 327rem; mix-blend-mode: multiply }
+.bonus-title { position: absolute; top: 453.5rem; width: 100%; text-align: center }
+.bonus-title h1 { margin: 0; font: 500 64rem/76rem Juneau }
+.reward { color: #ff6900 }
+.bonus-title p { margin-top: 8rem; font: 400 32rem/38rem Juneau; color: #71717b }
+.phone { position: absolute; left: 0; top: 655.5rem; width: 100%; height: 76rem; font: 400 64rem/76rem Juneau; color: #9f9fa9 }
+/* Plain centred text that gives every glyph its place, kerning included. */
+.phone-ruler { position: absolute; width: 100%; text-align: center; white-space: pre; visibility: hidden }
+.glyph {
+  position: absolute;
+  left: 0;
+  width: 0;
+  display: grid;
+  justify-content: center;
+  transition: transform var(--glide), color 200ms;
+}
+.glyph.typed { color: black }
+.glyph span { grid-area: 1/1; justify-self: center; white-space: pre }
+.bonus { --glide: 360ms cubic-bezier(.22, .75, .24, 1) }
+.keypad {
+  position: absolute;
+  left: 219.36rem;
+  top: 787.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, 179.55rem);
+  gap: 40rem 52rem;
+}
+.keypad > * {
+  height: 179.55rem;
+  border-radius: 50%;
+  background: #fff6;
+  box-shadow: inset -1rem 1rem 1rem #fff9, inset 1rem -1rem 1rem #fff9;
+  font: 500 72rem/1 Inter, sans-serif;
+}
+.keypad > i { opacity: .35; background: #ffffff42 }
+.keypad .erase { display: grid; place-items: center }
+.keypad .erase::before {
+  content: "";
+  width: 74.6rem;
+  height: 72rem;
+  background: #09090b;
+  mask: url("../assets/cart/erase.svg") center / 100% 100% no-repeat;
+  transition: background 200ms;
+}
+.keypad .erase:disabled { opacity: 1; cursor: default }
+.keypad .erase:disabled::before { background: #adadad }
+.catalog .keypad button:enabled:active { opacity: 1; background-color: white }
+.skip {
+  height: 90rem;
+  border-radius: 999rem;
+  font: 500 38rem/1 Juneau;
+  background: radial-gradient(100% 100% at 50% 0, #f2f5f7, white);
+  box-shadow: inset 0 2.98rem 2.41rem white, 0 2rem 3rem #0000000a, 0 1rem 4rem #00000012, 0 0 48rem #4d4d4d1a;
+}
+.bonus footer { height: 154rem; mask-image: linear-gradient(transparent, black 20%) }
+.cart.bonus footer a, .cart.checkout-page footer a { left: 32rem }
+.bonus footer button { position: absolute; top: 32rem; width: 439rem; padding-right: 4rem }
+.bonus .skip { left: 320rem; z-index: 1; transition: transform var(--glide) }
+.bonus.ready .skip { transform: translateX(-174rem) }
+.bonus .confirm {
+  left: 609rem;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(72rem);
+  transition: transform var(--glide), opacity 240ms, visibility 240ms;
+}
+.bonus.ready .confirm { visibility: visible; opacity: 1; transform: none }
+.bonus .confirm { box-shadow: inset 0 .645rem .645rem #ffffff40, inset 0 2.741rem 2.741rem #ffffff40 }
+@media (prefers-reduced-motion: reduce) {
+  .glyph, .keypad .erase::before, .bonus footer button { transition: none !important }
+}
+
+/* Interim checkout page, the full design is Figma 398:20859. */
+.checkout-page h1 { margin: 60rem 40rem 48rem; font: 500 56rem/1 Juneau }
+.checkout-page .summary { display: block; margin: 0 40rem; font: 400 32rem/38rem Juneau }
+.checkout-page .summary div { display: flex; justify-content: space-between; padding: 24rem 0 }
+.checkout-page .summary div:last-child { border-top: 2rem dashed #d4d4d8; margin-top: 12rem; padding-top: 36rem; font-size: 40rem }
+.checkout-page dd { margin: 0; font-weight: 500 }
+.checkout-page div:last-child dd { font-weight: 700 }
+.checkout-page p { margin: 56rem 40rem; font: 400 28rem/34rem Juneau; color: #71717b }
+.checkout-page .to-menu { width: 440rem }
