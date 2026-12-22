@@ -69,3 +69,6 @@
 .v3 #dish.in-cart .confirm span { display: inline }
 .v3 #dish .confirm { box-shadow: inset 0 .645rem .645rem #ffffff40, inset 0 2.741rem 2.741rem #ffffff40 }
 .v3 #dish.in-cart .confirm { width: auto; padding: 0 36rem 0 32rem }
+
+/* Dish title on the catalog tile. Figma 16:2250. */
+.v3 article h3 { font-weight: 400 }
