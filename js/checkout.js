@@ -1,7 +1,9 @@
 import {readCart, saveCart, totals, rubles} from './cart-data.js';
-import {bonusUrl, cartUrl, catalogUrl, paymentUrl} from './version.js';
+import {cartUrl, catalogUrl, loginUrl, paymentUrl} from './version.js';
 import {bindBack} from './back-link.js';
-import {balance, customerName, reward} from './loyalty.js';
+import {balance, customerEmail, customerName, reward} from './loyalty.js';
+import {confirmBySms} from './sms-code.js';
+import {editMail} from './mail-dialog.js';
 
 const find = selector => document.querySelector(selector);
 const form = find('form');
@@ -9,6 +11,9 @@ const form = find('form');
 const defaults = {service: 'tray', payment: 'card', receipt: 'paper'};
 
 let cart;
+
+// An address typed by hand wins over the one from the account.
+const email = () => cart.email ?? (cart.phone ? customerEmail : '');
 
 function totalRow(name, value, currency = '') {
   const row = document.createElement('div');
@@ -37,6 +42,8 @@ function render() {
   find('.spend').ariaChecked = Boolean(cart.spendBonus);
   for (const [name, value] of Object.entries(defaults)) form.elements[name].value = cart[name] ?? value;
 
+  find('.receipts span').textContent = email() || 'Электронный чек';
+
   const rows = [
     totalRow('Позиций в заказе', count),
     totalRow(known ? 'Майбексы за заказ' : 'Вы бы могли заработать майбексов', reward, 'M¥')
@@ -55,13 +62,25 @@ form.onchange = event => {
   cart[event.target.name] = event.target.value;
   saveCart(cart);
 };
-// The phone confirmation dialog will open here, its design is not ready yet.
-find('.spend').onclick = () => {
+// Without an address the first tap asks for it, later taps on the chosen tag edit it.
+find('.receipts [value=electronic]').onclick = event => {
+  if (email() && cart.receipt !== 'electronic') return;
+  event.preventDefault();
+  editMail(email(), address => {
+    cart.email = address;
+    cart.receipt = 'electronic';
+    saveCart(cart);
+    render();
+  });
+};
+// Spending has to be confirmed with a code, switching it off does not.
+find('.spend').onclick = async () => {
+  if (!cart.spendBonus && !await confirmBySms()) return;
   cart.spendBonus = !cart.spendBonus;
   find('.spend').ariaChecked = cart.spendBonus;
   saveCart(cart);
 };
-find('.login button').onclick = () => location.assign(bonusUrl);
+find('.login button').onclick = () => location.assign(loginUrl);
 find('.to-menu').onclick = () => location.assign(catalogUrl);
 find('.pay').onclick = () => location.assign(paymentUrl);
 bindBack(find('footer a'), cartUrl);

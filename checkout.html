@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/catalog.css">
   <link rel="stylesheet" href="css/cart.css">
   <link rel="stylesheet" href="css/checkout.css">
+  <link rel="stylesheet" href="css/number-step.css">
 </head>
 <body>
   <main class="kiosk catalog cart checkout-page">
@@ -50,7 +51,7 @@
         </button>
         <fieldset class="receipts" aria-label="Чек">
           <label><input type="radio" name="receipt" value="paper">Бумажный чек с заказом</label>
-          <label><input type="radio" name="receipt" value="electronic">Электронный чек</label>
+          <label><input type="radio" name="receipt" value="electronic"><span>Электронный чек</span></label>
         </fieldset>
       </form>
       <dl class="totals"></dl>
@@ -61,6 +62,17 @@
       <button type="button" class="pay orange"></button>
     </footer>
   </main>
+  <dialog class="catalog code mail" aria-labelledby="mail-title">
+    <form novalidate>
+      <button type="button" class="cross" aria-label="Закрыть ввод почты"></button>
+      <img src="assets/checkout/mail.webp" alt="">
+      <h2 id="mail-title">Введите почту</h2>
+      <p role="status">На неё придёт электронный чек</p>
+      <input inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="начните вводить" aria-label="Электронная почта">
+      <div class="keyboard"></div>
+      <div class="actions"><button class="orange">Сохранить</button></div>
+    </form>
+  </dialog>
   <script type="module" src="js/checkout.js"></script>
 </body>
 </html>

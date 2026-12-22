@@ -93,13 +93,16 @@
 .spend small { display: block; margin-top: 8rem; font: 400 28rem/33rem Juneau; opacity: .6 }
 .checkout-page .receipts { display: flex; gap: 20rem; margin-top: 50rem }
 .receipts label {
+  flex: none;
   height: 80rem;
-  padding: 24rem 28rem;
+  padding: 16rem 28rem;
   border-radius: 999rem;
-  font: 400 32rem/32rem Juneau;
+  font: 400 32rem/48rem Juneau;
   background: #00000012;
   box-shadow: inset 0 1.355rem 1.355rem #ffffff40, inset 0 5.76rem 5.76rem #ffffff40;
 }
+.receipts label:last-child { flex: 0 1 auto; min-width: 0 }
+.receipts span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
 .receipts label:has(:checked) { background: black; color: white }
 
 .totals {
@@ -142,6 +145,18 @@
   box-shadow: inset 0 .645rem .645rem #ffffff40, inset 0 2.741rem 2.741rem #ffffff40;
 }
 .guest .pay { width: 587rem }
+/* Window for the electronic receipt address. Figma 398:21089.
+   Taller than in the design by one row of keys: an address needs @ and a dot. */
+.mail { inset: 453rem 0 20rem; height: 1447rem; border-radius: 72rem; background: linear-gradient(white 676rem, #f4f4f5 676rem) }
+.mail form { padding-top: 344rem }
+.mail img { position: absolute; left: 327rem; top: 50rem; width: 386rem }
+.mail h2 { line-height: 66rem }
+.mail p { margin-top: 8rem; font: 400 32rem/38rem Juneau; color: #71717b }
+.mail input { width: 674rem; height: 106rem; margin: 31rem auto 118rem; padding: 0 40rem; font-size: 43rem }
+.mail.wrong p { color: #e7000b }
+.mail.wrong input { border-color: #e7000b }
+.mail .keyboard > div:nth-child(4) { width: 816rem }
+.mail .keyboard > div:last-child { width: 377rem }
 @media (prefers-reduced-motion: reduce) {
   .spend i, .spend i::before { transition: none }
 }

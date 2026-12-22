@@ -19,7 +19,7 @@
 .heading,.line,.adjust,.sides,.promo-open,.actions,.keyboard > div { display: flex; align-items: center }
 .heading { justify-content: space-between; margin-bottom: 24rem }
 .heading h1,.code h2 { margin: 0; font: 500 56rem/1 Juneau }
-.clear,.adjust,.promo-open,.code input,.cross,.cart footer a {
+.clear,.adjust,.promo-open,.code input,.cross,.cart footer a,.cart footer .back {
   border-radius: 999rem;
   background: radial-gradient(ellipse at top,#f6f6f6,white);
   box-shadow: var(--shadow);
@@ -68,7 +68,7 @@ button:disabled { opacity: .28 }
 .promo-open img { width: 24rem }
 .promo-open img:last-child { width: 155rem; height: 103rem; object-fit: cover; margin-left: auto }
 .cart footer { z-index: 1; justify-content: center }
-.cart footer a { position: absolute; left: 24rem; width: 90rem; height: 90rem; background: black url("../assets/dish/back.svg") center / 42rem no-repeat }
+.cart footer a,.cart footer .back { position: absolute; left: 24rem; width: 90rem; height: 90rem; background: black url("../assets/dish/back.svg") center / 42rem no-repeat }
 .catalog .orange { border-radius: 999rem; background: var(--orange); height: 90rem; color: white; font: 500 38rem/1 Juneau }
 .checkout { width: 481rem }
 .tonal {
