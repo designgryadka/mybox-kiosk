@@ -1,4 +1,5 @@
 import {createKeypad} from './keypad.js';
+import {homeUrl} from './version.js';
 
 const length = 4;
 // Leaves the last digit on screen for a moment before the window closes.
@@ -10,7 +11,7 @@ dialog.setAttribute('aria-labelledby', 'sms-title');
 dialog.tabIndex = -1;
 dialog.innerHTML = `
   <div class="bar">
-    <img src="assets/images/Logo.svg" alt="MYBOX">
+    <a class="home-link" href="${homeUrl}" aria-label="На первый экран"><img src="assets/images/Logo.svg" alt="MYBOX"></a>
     <div class="language"><img src="assets/images/country.svg" alt="">RU</div>
   </div>
   <div class="sms-title">

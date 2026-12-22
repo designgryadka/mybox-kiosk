@@ -1,6 +1,6 @@
 import {mountPromotions} from './promotions.js';
 import { rolls } from './rolls.js';
-import { readCart, saveCart, totals, meal } from './cart-data.js';
+import { readCart, saveCart, totals, meal, rubles } from './cart-data.js';
 import { openDish } from './dish.js';
 import { categories, sections, cardOffers } from './catalog-data.js';
 
@@ -25,7 +25,6 @@ const nav = document.querySelector('nav');
 const search = document.querySelector('#search');
 let cart = readCart();
 const path = name => name === 'sauces' ? 'assets/catalog/sauces.png' : `assets/catalog/webp/${name}.webp`;
-const money = price => `${price} ₽`;
 const cards = [];
 const groups = [];
 const template = document.querySelector('#product');
@@ -45,7 +44,7 @@ function updateBasket() {
     return img;
   });
   document.querySelector('.thumbnails').replaceChildren(...previews);
-  document.querySelector('.basket output').textContent = money(totals(cart).price);
+  document.querySelector('.basket output').textContent = rubles(totals(cart).price);
   for (const {card, name} of cards) {
     const count = cart.lines[name]?.count ?? 0;
     if (rolls[name].unavailable) continue;
@@ -71,7 +70,7 @@ function applyCardOffer(card, name, product) {
   if (!isNew && product.badge !== 'NEW') tags.querySelector('.tag-new').remove();
   if (sale) {
     const previous = card.querySelector('del');
-    previous.textContent = money(Math.round(product.price / 0.9));
+    previous.textContent = rubles(Math.round(product.price / 0.9));
     previous.hidden = false;
   } else {
     tags.querySelector('.tag-sale').remove();
@@ -99,7 +98,7 @@ function makeProduct(name) {
     card.querySelector('p').textContent = product.description;
     if (product.badge) card.querySelector('.photo').dataset.badge = product.badge;
   }
-  card.querySelector('strong').textContent = money(product.price);
+  card.querySelector('strong').textContent = rubles(product.price);
   if (product.unavailable) {
     open.disabled = true;
     card.querySelector('.counter').remove();
