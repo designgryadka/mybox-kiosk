@@ -1,7 +1,7 @@
 import {accompaniments, ingredients} from './dish-options.js';
 import {useModalDish, useProductCard} from './version.js';
 import { rolls } from './rolls.js';
-import { unitPrice } from './cart-data.js';
+import { unitPrice, rubles } from './cart-data.js';
 import { extras, extraPrice, exclusions } from './catalog-data.js';
 
 const dish = document.querySelector('#dish');
@@ -29,7 +29,7 @@ function option([id, label], i, counts, refresh) {
   const pick = tile.querySelector('.pick');
   pick.querySelector('img').src = `assets/dish/${id}.webp`;
   const price = document.createElement('b');
-  price.textContent = `+${extraPrice} ₽`;
+  price.textContent = '+' + rubles(extraPrice);
   pick.querySelector('span').append(label, price);
   controls.querySelector('[data-step="-1"]').ariaLabel = 'Убрать: ' + label;
   controls.querySelector('[data-step="1"]').ariaLabel = 'Добавить: ' + label;
@@ -44,7 +44,7 @@ function option([id, label], i, counts, refresh) {
       render(value);
       controls.hidden = true;
       pick.setAttribute('aria-pressed', String(!!value));
-      price.textContent = value ? 'Убрать' : '+' + extraPrice + ' ₽';
+      price.textContent = value ? 'Убрать' : '+' + rubles(extraPrice);
     }
     toggle(counts[i]);
     pick.onclick = () => toggle(counts[i] ? 0 : 1);
@@ -59,7 +59,7 @@ function sideTile({id, name, price}, values, refresh) {
   const tile = document.querySelector('#accompaniment').content.firstElementChild.cloneNode(true);
   tile.querySelector('img').src = 'assets/dish/' + id + '.png';
   tile.querySelector('span').textContent = name;
-  tile.querySelector('strong').textContent = price + ' ₽';
+  tile.querySelector('strong').textContent = rubles(price);
   const controls = tile.querySelector('.stepper');
   controls.firstElementChild.ariaLabel = 'Убрать: ' + name;
   controls.lastElementChild.ariaLabel = 'Добавить: ' + name;
@@ -98,7 +98,7 @@ export function openDish(item, onSave) {
     onSave();
   }
   function refresh() {
-    confirm.querySelector('output').value = (showsTotal ? quantity : 1) * unitPrice(item.name, {extras: counts, accessories}) + ' ₽';
+    confirm.querySelector('output').value = rubles((showsTotal ? quantity : 1) * unitPrice(item.name, {extras: counts, accessories}));
     // The V3 card has no separate confirmation once the dish is in the cart.
     if (useProductCard && item.count) save(quantity);
   }

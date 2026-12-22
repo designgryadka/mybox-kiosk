@@ -25,6 +25,16 @@ export function saveCart(cart) {
   sessionStorage.setItem(storageKey, JSON.stringify(cart));
 }
 
+// Drops the phone number with everything that belongs to its owner. The dishes stay.
+export function forgetCustomer() {
+  const cart = readCart();
+  for (const key of ['phone', 'spendBonus', 'email', 'receipt']) delete cart[key];
+  saveCart(cart);
+}
+
+// Refreshing any page signs the customer out, moving between pages does not.
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') forgetCustomer();
+
 export function meal(id) {
   if (rolls[id]) return rolls[id];
   const item = meals[id];

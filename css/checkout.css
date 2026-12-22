@@ -21,7 +21,7 @@
 .guest .mascot-right { left: 890rem }
 .scene p { position: absolute; top: 114rem; width: 100%; text-align: center; font: 500 24rem/29rem Juneau; color: #9f9fa9 }
 .checkout-page .bar { position: relative; height: 595rem; padding: 39rem 28rem }
-.checkout-page .bar > img { mask: url("../assets/home/mask.svg") center / contain no-repeat }
+.checkout-page .home-link img { mask: url("../assets/home/mask.svg") center / contain no-repeat }
 .checkout-page .language { top: 24rem; right: 23rem; width: 122rem; padding-left: 48rem; overflow: hidden; color: white; box-shadow: inset 0 0 1rem #fffa }
 .checkout-page .language img { left: -28rem }
 
