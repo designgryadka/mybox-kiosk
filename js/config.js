@@ -16,3 +16,5 @@ export const config = Object.freeze({
     { src: 'assets/images/Banner-1.png', label: 'Два ролла в подарок' }
   ]
 });
+
+export const homeSlideDuration = 5042; // One complete Tom Yam video loop, in ms.

@@ -5,28 +5,52 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>MYBOX — КСО</title>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/slide-progress.css">
   <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
   <main class="kiosk home">
-    <video class="background" autoplay muted loop playsinline
-      src="assets/home/tom-yam.mp4" aria-hidden="true"></video>
     <header>
       <a class="home-switch" href="./" aria-label="MYBOX — показать карусель"><img class="brand" src="assets/home/logo.svg" alt="MYBOX"></a>
+      <div class="promo-dots" role="group" aria-label="Выбор слайда">
+        <button class="promo-dot" aria-label="Том Ям"><span></span></button>
+        <button class="promo-dot" aria-label="Филадельфия"><span></span></button>
+        <button class="promo-dot" aria-label="Вок"><span></span></button>
+      </div>
       <button class="language" type="button" aria-label="Язык">
         <img src="assets/home/country.svg" alt="">RU
       </button>
     </header>
-    <button class="feature" data-order>
-      <span class="pitch">
-        <strong>Согрейте себя зимой</strong>
-        <span>Суп Том Ям с курицей и креветками</span>
-        <small>570 ₽</small>
+    <button class="home-slides" data-order>
+      <span class="feature soup-slide">
+        <video class="background" autoplay muted loop playsinline
+          src="assets/home/tom-yam.mp4" aria-hidden="true"></video>
+        <span class="pitch">
+          <strong>Согрейте себя зимой</strong>
+          <span>Суп Том Ям с курицей и креветками</span>
+          <small>570 ₽</small>
+        </span>
+      </span>
+      <span class="feature salmon-slide" hidden>
+        <img src="assets/home/salmon.webp" alt="" draggable="false">
+        <span class="pitch">
+          <strong>Свежий лосось<br>в каждом кусочке</strong>
+          <span>«Филадельфия» со сливочным сыром и хрустящим огурцом</span>
+          <small>595 ₽</small>
+        </span>
+      </span>
+      <span class="feature wok-slide" hidden>
+        <img src="assets/home/wok.webp" alt="" draggable="false">
+        <span class="pitch">
+          <strong>Вок Курица<br>в терияки-соусе</strong>
+          <span>Нежная курочка в сладко-солёном терияки с овощами</span>
+          <small>430 ₽</small>
+        </span>
       </span>
     </button>
     <button class="menu-trigger" data-order>Открыть меню</button>
     <p id="status" role="status"></p>
   </main>
-  <script type="module" src="js/order.js"></script>
+  <script type="module" src="js/home.js"></script>
 </body>
 </html>
