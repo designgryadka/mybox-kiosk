@@ -1,3 +1,5 @@
+import {useProductCard} from './version.js';
+
 function roll(name, grams, price, photo, description, options = {}) {
   return { name, portion: `8 шт / ${grams} г`, price, description,
     photo: `assets/catalog/webp/${photo}.webp`, ...options };
@@ -7,7 +9,9 @@ export const rolls = {
   wokChicken: {
     name: 'Вок Курица в терияки-соусе', price: 570, portion: '104 шт / 2409 г',
     description: 'Нежная курочка в сладко-солёном терияки с овощами — любимая классика в азиатском стиле.',
-    photo: 'assets/dish/wok.webp', noodles: true
+    photo: 'assets/dish/wok.webp', noodles: true,
+    calories: '254.8 ккал',
+    ...(useProductCard && {portion: '1 шт / 317 г', calories: '199.56ккал', cardPhoto: 'assets/dish/wok-card.webp'})
   },
   californiaShrimp: roll('Ролл Калифорния с креветкой', 200, 490, 'californiaShrimp',
     'Калифорния со сладковатой креветкой и хрустящим огурцом – выбор очевиден!'),

@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/dish.css">
   <link rel="stylesheet" href="css/slide-progress.css">
   <link rel="stylesheet" href="css/catalog-v2.css">
+  <link rel="stylesheet" href="css/product-card.css">
 </head>
 <body>
   <main class="kiosk catalog">
@@ -110,6 +111,40 @@
         <h2>Приборы и соусы</h2>
         <div class="accompaniments"></div>
       </div>
+    </div>
+  </template>
+  <template id="product-details">
+    <img class="wok-photo" alt="">
+    <div class="dish-body">
+      <div>
+        <h1 id="wok-title"></h1>
+        <div class="facts"></div>
+        <p></p>
+      </div>
+      <div class="wok-options">
+        <div>
+          <h2 id="noodle-title">Выбрать лапшу</h2>
+          <div class="noodles" role="radiogroup" aria-labelledby="noodle-title">
+            <label><input type="radio" name="noodle" value="egg" checked><img src="assets/dish/egg.webp" alt="">Яичная<small>180 г</small></label>
+            <label><input type="radio" name="noodle" value="glass"><img src="assets/dish/glass.webp" alt="">Стеклянная<small>180 г</small></label>
+            <label><input type="radio" name="noodle" value="buckwheat"><img src="assets/dish/buckwheat.webp" alt="">Гречневая<small>180 г</small></label>
+          </div>
+        </div>
+      </div>
+      <div class="roll-options">
+        <h2>Добавки по вкусу</h2>
+        <div class="extras"></div>
+      </div>
+      <div>
+        <h2>Убрать ингредиенты</h2>
+        <div class="exclusions"></div>
+      </div>
+      <dl class="food-info">
+        <dt>Состав</dt>
+        <dd>вода, соус рыбный, соус Терияки, кабачок, капуста пекинская, мука пшеничная, морковь, курица, соль, лук репчатый, фасоль стручковая, кунжут белый, чеснок, имбирь</dd>
+        <dt>Аллергены</dt>
+        <dd>злаки, содержащие глютен, и продукты их переработки, соя</dd>
+      </dl>
     </div>
   </template>
   <template id="dish-photos">

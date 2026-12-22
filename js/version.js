@@ -6,6 +6,8 @@ export const version = location.pathname === '/v3' || requested === '3' ? 3
 
 export const usePromoHeader = version !== 1;
 export const useModalDish = version !== 1;
+// V3 product card: stays open after adding and edits the cart line in place.
+export const useProductCard = version === 3;
 export const useHorizontalMenu = version === 2;
 export const useModalCart = version === 2;
 
