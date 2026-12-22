@@ -8,6 +8,8 @@ export const usePromoHeader = version !== 1;
 export const useModalDish = version !== 1;
 // V3 product card: stays open after adding and edits the cart line in place.
 export const useProductCard = version === 3;
+// V3 catalog: the promo header collapses on scroll and a back-to-top button appears.
+export const useCollapsingPromo = version === 3;
 export const useHorizontalMenu = version === 2;
 export const useModalCart = version === 2;
 // V3 offers loyalty points between the cart and the checkout page.
