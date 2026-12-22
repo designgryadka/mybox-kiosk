@@ -1,3 +1,4 @@
+import {mountPromotions} from './promotions.js';
 import { rolls } from './rolls.js';
 import { readCart, saveCart, totals, meal } from './cart-data.js';
 import { openDish } from './dish.js';
@@ -7,6 +8,11 @@ import {isV2, homeUrl} from './version.js';
 document.querySelector('main > a').href = homeUrl;
 if (isV2) {
   document.body.classList.add('v2');
+  const catalog = document.querySelector('main.catalog');
+  catalog.querySelector('.brand').src = 'assets/home/logo.svg';
+  catalog.querySelector('.language img').src = 'assets/home/country.svg';
+  catalog.querySelector('#search').placeholder = 'Найти блюдо';
+  mountPromotions(catalog);
   document.querySelector('.basket').prepend(document.querySelector('.thumbnails'));
 }
 
