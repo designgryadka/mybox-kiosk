@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MYBOX — Майбексы</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/catalog.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/bonus.css">
+</head>
+<body>
+  <main class="kiosk catalog cart bonus">
+    <div class="bar">
+      <img src="assets/images/Logo.svg" alt="MYBOX">
+      <div class="language"><img src="assets/images/country.svg" alt="">RU</div>
+    </div>
+    <img class="coin" src="assets/bonus/coin.webp" alt="">
+    <div class="bonus-title">
+      <h1>Получи <span class="reward"></span></h1>
+      <p aria-live="polite"></p>
+    </div>
+    <div class="phone" role="status">+7 <b></b><span></span></div>
+    <div class="keypad"></div>
+    <footer>
+      <a aria-label="Назад в корзину"></a>
+      <button type="button" class="skip">Пропустить</button>
+      <button type="button" class="confirm orange">Подтвердить</button>
+    </footer>
+  </main>
+  <script type="module" src="js/bonus.js"></script>
+</body>
+</html>
