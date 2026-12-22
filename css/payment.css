@@ -1,0 +1,10 @@
+/* V3 payment. Figma 320:40687 by card and 330:41218 by QR code. */
+.payment .bar { padding: 37rem 28rem }
+.payment .language { top: 24rem; right: 23rem; width: 122rem }
+.amount { position: absolute; top: 300rem; width: 100%; text-align: center }
+.amount h1 { margin: 0; font: 500 160rem/191rem Juneau; color: #ff6900 }
+.amount p { margin-top: -12rem; font: 400 32rem/38rem Juneau; color: #71717b }
+.method { position: absolute; left: 53rem; top: 637rem; width: 973rem }
+.method.qr { left: 221rem; top: 737rem; width: 638rem }
+.payment footer { height: 138rem; padding: 24rem; background: none; backdrop-filter: none; mask-image: none }
+.payment .change { width: 587rem; margin-left: auto; box-shadow: inset 0 .645rem .645rem #ffffff40, inset 0 2.741rem 2.741rem #ffffff40 }

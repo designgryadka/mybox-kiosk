@@ -7,22 +7,72 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/catalog.css">
   <link rel="stylesheet" href="css/cart.css">
-  <link rel="stylesheet" href="css/bonus.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <link rel="stylesheet" href="css/number-step.css">
 </head>
 <body>
   <main class="kiosk catalog cart checkout-page">
-    <div class="bar">
-      <img src="assets/images/Logo.svg" alt="MYBOX">
-      <div class="language"><img src="assets/images/country.svg" alt="">RU</div>
+    <div class="checkout-scroll" tabindex="0" aria-label="Оформление заказа">
+      <div class="scene" aria-hidden="true">
+        <img class="mascot-left" src="assets/checkout/card-white.webp" alt="">
+        <img class="mascot" src="assets/checkout/cat-orange.webp" alt="">
+        <img class="mascot-right" src="assets/checkout/card-black.webp" alt="">
+        <p>выбери маскота</p>
+      </div>
+      <div class="bar">
+        <img src="assets/home/logo.svg" alt="MYBOX">
+        <div class="language"><img src="assets/images/country.svg" alt="">RU</div>
+      </div>
+      <div class="customer" hidden>
+        <h1></h1>
+        <p><span></span> ты получишь за этот заказ</p>
+      </div>
+      <div class="login" hidden>
+        <div>
+          <h2>Авторизуйтесь</h2>
+          <p>Чтобы копить баллы и оплачивать часть покупки!</p>
+        </div>
+        <button type="button" class="tonal">Войти</button>
+      </div>
+      <form>
+        <fieldset class="tiles">
+          <legend>Оформление заказа</legend>
+          <label class="tray"><input type="radio" name="service" value="tray"><img src="assets/checkout/tray.webp" alt="">Выдать на подносе</label>
+          <label class="takeaway"><input type="radio" name="service" value="takeaway"><img src="assets/checkout/takeaway.webp" alt="">Взять с собой</label>
+        </fieldset>
+        <fieldset class="tiles">
+          <legend>Способ оплаты</legend>
+          <label class="qr"><input type="radio" name="payment" value="qr"><img src="assets/checkout/qr.webp" alt="">Qr-код</label>
+          <label class="card-payment"><input type="radio" name="payment" value="card"><img src="assets/checkout/card.webp" alt="">Банковская карта</label>
+        </fieldset>
+        <button type="button" class="spend" role="switch" hidden>
+          <i></i>
+          <span><b></b><small>Вы можете оплатить бонусами часть заказа</small></span>
+        </button>
+        <fieldset class="receipts" aria-label="Чек">
+          <label><input type="radio" name="receipt" value="paper">Бумажный чек с заказом</label>
+          <label><input type="radio" name="receipt" value="electronic"><span>Электронный чек</span></label>
+        </fieldset>
+      </form>
+      <dl class="totals"></dl>
     </div>
-    <h1>Оформление заказа</h1>
-    <dl class="summary"></dl>
-    <p>Выбор выдачи и оплата появятся на следующем шаге прототипа</p>
     <footer>
       <a aria-label="Назад в корзину"></a>
-      <button type="button" class="to-menu skip">В меню</button>
+      <button type="button" class="to-menu tonal">В меню</button>
+      <button type="button" class="pay orange"></button>
     </footer>
   </main>
+  <dialog class="catalog code mail" aria-labelledby="mail-title">
+    <form novalidate>
+      <button type="button" class="cross" aria-label="Закрыть ввод почты"></button>
+      <img src="assets/checkout/mail.webp" alt="">
+      <h2 id="mail-title">Введите почту</h2>
+      <p role="status">На неё придёт электронный чек</p>
+      <input inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="начните вводить" aria-label="Электронная почта">
+      <div class="keyboard"></div>
+      <div class="actions"><button class="orange">Сохранить</button></div>
+    </form>
+  </dialog>
   <script type="module" src="js/checkout.js"></script>
 </body>
 </html>

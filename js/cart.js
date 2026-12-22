@@ -1,8 +1,9 @@
 import {accompaniments} from './dish-options.js';
 import {extras, noodleNames} from './catalog-data.js';
-import {readCart, saveCart, meal, totals, sides, keys, unitPrice} from './cart-data.js';
+import {readCart, saveCart, meal, totals, sides, unitPrice} from './cart-data.js';
+import {createKeyboard, letters} from './keyboard.js';
 
-import {useModalCart, useBonusStep, catalogUrl, bonusUrl} from './version.js';
+import {useModalCart, useBonusStep, catalogUrl, bonusUrl, checkoutUrl} from './version.js';
 const cart = readCart();
 const find = selector => document.querySelector(selector);
 const clone = selector => find(selector).content.firstElementChild.cloneNode(true);
@@ -119,7 +120,7 @@ notice.onclose = () => {
 };
 find('.checkout').onclick = () => {
   if (!totals(cart).count) leaveCart();
-  else if (useBonusStep) location.assign(bonusUrl);
+  else if (useBonusStep) location.assign(cart.phone ? checkoutUrl : bonusUrl);
   else showNotice('Оформление заказа пока недоступно в прототипе');
 };
 find('.cart footer a').href = catalogUrl;
@@ -143,27 +144,7 @@ promo.querySelector('form').onsubmit = event => {
   promo.close();
 };
 
-for (const [index, letters] of keys.entries()) {
-  const row = document.createElement('div');
-  for (const letter of letters + (index === keys.length - 1 ? '⌫' : '')) {
-    const key = document.createElement('button');
-    key.type = 'button';
-    const erase = letter === '⌫';
-    if (erase) {
-      key.ariaLabel = 'Удалить символ';
-      key.className = 'erase';
-    } else key.textContent = letter;
-    key.onclick = () => {
-      const start = field.selectionStart;
-      const end = field.selectionEnd;
-      const from = erase && start === end ? Math.max(0, start - 1) : start;
-      field.setRangeText(erase ? '' : letter, from, end, 'end');
-      field.focus();
-    };
-    row.append(key);
-  }
-  find('.keyboard').append(row);
-}
+createKeyboard(find('.keyboard'), field, letters);
 window.addEventListener('pageshow', event => {
   if (event.persisted) {
     Object.assign(cart, readCart());
