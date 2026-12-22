@@ -1,32 +1,88 @@
-import {readCart, totals} from './cart-data.js';
-import {cartUrl, catalogUrl} from './version.js';
+import {readCart, saveCart, totals, rubles} from './cart-data.js';
+import {cartUrl, catalogUrl, loginUrl, paymentUrl} from './version.js';
 import {bindBack} from './back-link.js';
-import {hiddenPhone} from './phone.js';
+import {balance, customerEmail, customerName, reward} from './loyalty.js';
+import {confirmBySms} from './sms-code.js';
+import {editMail} from './mail-dialog.js';
 
 const find = selector => document.querySelector(selector);
+const form = find('form');
+// Preselected so that a guest can pay without extra taps.
+const defaults = {service: 'tray', payment: 'card', receipt: 'paper'};
 
-function render() {
-  const cart = readCart();
-  const {count, price} = totals(cart);
-  if (!count) location.replace(catalogUrl);
-  const rows = [
-    ['Позиций в заказе', count],
-    ['Майбексы', cart.phone ? 'на номер ' + hiddenPhone(cart.phone) : 'без начисления']
-  ];
-  if (cart.promo) rows.push(['Промокод', cart.promo]);
-  rows.push(['Итого', price + ' ₽']);
-  find('.summary').replaceChildren(...rows.map(([name, value]) => {
-    const row = document.createElement('div');
-    const term = document.createElement('dt');
-    const detail = document.createElement('dd');
-    term.textContent = name;
-    detail.textContent = value;
-    row.append(term, detail);
-    return row;
-  }));
+let cart;
+
+// An address typed by hand wins over the one from the account.
+const email = () => cart.email ?? (cart.phone ? customerEmail : '');
+
+function totalRow(name, value, currency = '') {
+  const row = document.createElement('div');
+  const term = document.createElement('dt');
+  const detail = document.createElement('dd');
+  term.textContent = name;
+  detail.textContent = value;
+  if (currency) {
+    const unit = document.createElement('span');
+    unit.textContent = currency;
+    detail.append(' ', unit);
+  }
+  row.append(term, detail);
+  return row;
 }
 
-addEventListener('pageshow', event => { if (event.persisted) render(); });
-bindBack(find('footer a'), cartUrl);
+function render() {
+  cart = readCart();
+  const {count, price} = totals(cart);
+  if (!count) return location.replace(catalogUrl);
+  const known = Boolean(cart.phone);
+  find('.checkout-page').classList.toggle('guest', !known);
+  find('.customer').hidden = !known;
+  find('.login').hidden = known;
+  find('.spend').hidden = !known;
+  find('.spend').ariaChecked = Boolean(cart.spendBonus);
+  for (const [name, value] of Object.entries(defaults)) form.elements[name].value = cart[name] ?? value;
+
+  find('.receipts span').textContent = email() || 'Электронный чек';
+
+  const rows = [
+    totalRow('Позиций в заказе', count),
+    totalRow(known ? 'Майбексы за заказ' : 'Вы бы могли заработать майбексов', reward, 'M¥')
+  ];
+  if (cart.promo) rows.push(totalRow('Промокод', cart.promo));
+  rows.push(totalRow('Итого', rubles(price)));
+  find('.totals').replaceChildren(...rows);
+  find('.pay').textContent = 'Оплатить ' + rubles(price);
+}
+
+find('.customer h1').textContent = customerName;
+find('.customer span').textContent = `+${reward} M¥`;
+find('.spend b').textContent = `Списать ${balance} майбексов`;
+
+form.onchange = event => {
+  cart[event.target.name] = event.target.value;
+  saveCart(cart);
+};
+// Without an address the first tap asks for it, later taps on the chosen tag edit it.
+find('.receipts [value=electronic]').onclick = event => {
+  if (email() && cart.receipt !== 'electronic') return;
+  event.preventDefault();
+  editMail(email(), address => {
+    cart.email = address;
+    cart.receipt = 'electronic';
+    saveCart(cart);
+    render();
+  });
+};
+// Spending has to be confirmed with a code, switching it off does not.
+find('.spend').onclick = async () => {
+  if (!cart.spendBonus && !await confirmBySms()) return;
+  cart.spendBonus = !cart.spendBonus;
+  find('.spend').ariaChecked = cart.spendBonus;
+  saveCart(cart);
+};
+find('.login button').onclick = () => location.assign(loginUrl);
 find('.to-menu').onclick = () => location.assign(catalogUrl);
+find('.pay').onclick = () => location.assign(paymentUrl);
+bindBack(find('footer a'), cartUrl);
+addEventListener('pageshow', event => { if (event.persisted) render(); });
 render();

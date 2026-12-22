@@ -12,7 +12,6 @@ export const meals = {
 };
 
 export const sides = {wasabi: 'Васаби', ginger: 'Имбирь', soy: 'Соевый соус', sticks: 'Палочки'};
-export const keys = ['1234567890', 'QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
 
 export function readCart() {
   return JSON.parse(sessionStorage.getItem(storageKey)) ?? {
@@ -47,3 +46,5 @@ export function totals(cart) {
   }
   return {count, price};
 }
+
+export const rubles = amount => amount.toLocaleString('ru-RU') + ' ₽';
