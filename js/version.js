@@ -1,6 +1,16 @@
-// The video landing page and its child pages share the second flow.
-export const isV2 = location.pathname === '/v2' || location.pathname.endsWith('/video.html') ||
-  new URLSearchParams(location.search).get('v') === '2';
-export const catalogUrl = isV2 ? 'catalog.html?v=2' : 'catalog.html';
-export const homeUrl = isV2 ? 'video.html' : 'index.html';
-export const cartKey = isV2 ? 'mybox.cart.v2' : 'mybox.cart.v1';
+// All three entry points reuse the same catalog and basket pages.
+const requested = new URLSearchParams(location.search).get('v');
+const video = location.pathname.endsWith('/video.html');
+export const version = location.pathname === '/v3' || requested === '3' ? 3
+  : location.pathname === '/v2' || video || requested === '2' ? 2 : 1;
+
+export const usePromoHeader = version !== 1;
+export const useModalDish = version !== 1;
+export const useHorizontalMenu = version === 2;
+export const useModalCart = version === 2;
+
+const query = version === 1 ? '' : '?v=' + version;
+export const catalogUrl = 'catalog.html' + query;
+export const cartUrl = 'cart.html' + query;
+export const homeUrl = version === 3 ? '/v3' : version === 2 ? 'video.html' : 'index.html';
+export const cartKey = 'mybox.cart.v' + version;

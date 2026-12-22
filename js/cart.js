@@ -2,7 +2,7 @@ import {accompaniments} from './dish-options.js';
 import {extras, noodleNames} from './catalog-data.js';
 import {readCart, saveCart, meal, totals, sides, keys, unitPrice} from './cart-data.js';
 
-import {isV2, catalogUrl} from './version.js';
+import {useModalCart, catalogUrl} from './version.js';
 const cart = readCart();
 const find = selector => document.querySelector(selector);
 const clone = selector => find(selector).content.firstElementChild.cloneNode(true);
@@ -16,7 +16,7 @@ function leaveCart() {
   if (sheet) sheet.close();
   else location.assign(catalogUrl);
 }
-if (isV2) {
+if (useModalCart) {
   document.body.classList.add('sheet-cart');
   find('.close-cart').hidden = false;
   find('.close-cart').onclick = leaveCart;
@@ -121,8 +121,9 @@ find('.checkout').onclick = () => {
   if (!totals(cart).count) leaveCart();
   else showNotice('Оформление заказа пока недоступно в прототипе');
 };
+find('.cart footer a').href = catalogUrl;
 find('.cart footer a').onclick = event => {
-  if (document.referrer === new URL('catalog.html', location.href).href) {
+  if (document.referrer === new URL(catalogUrl, location.href).href) {
     event.preventDefault();
     history.back();
   }

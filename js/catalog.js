@@ -4,15 +4,19 @@ import { readCart, saveCart, totals, meal } from './cart-data.js';
 import { openDish } from './dish.js';
 import { categories, sections, cardOffers } from './catalog-data.js';
 
-import {isV2, homeUrl} from './version.js';
+import {version, usePromoHeader, useModalDish, useModalCart, cartUrl, homeUrl} from './version.js';
 document.querySelector('main > a').href = homeUrl;
-if (isV2) {
-  document.body.classList.add('v2');
+document.body.classList.add('v' + version);
+document.body.classList.toggle('modal-products', useModalDish);
+if (usePromoHeader) {
+  document.body.classList.add('promo-header');
   const catalog = document.querySelector('main.catalog');
   catalog.querySelector('.brand').src = 'assets/home/logo.svg';
   catalog.querySelector('.language img').src = 'assets/home/country.svg';
   catalog.querySelector('#search').placeholder = 'Найти блюдо';
   mountPromotions(catalog);
+}
+if (useModalCart) {
   document.querySelector('.basket').prepend(document.querySelector('.thumbnails'));
 }
 
@@ -34,7 +38,7 @@ function image(name) {
 }
 
 function updateBasket() {
-  const previews = Object.keys(cart.lines).slice(0, isV2 ? 3 : 5).reverse().map(id => {
+  const previews = Object.keys(cart.lines).slice(0, useModalCart ? 3 : 5).reverse().map(id => {
     const img = new Image();
     img.src = meal(id).photo;
     img.alt = '';
@@ -88,7 +92,7 @@ function makeProduct(name) {
     openDish(item, () => changeLine(name, item));
   };
   card.querySelector('small').textContent = product.portion;
-  if (isV2) {
+  if (useModalDish) {
     card.querySelector('p').remove();
     applyCardOffer(card, name, product);
   } else {
@@ -183,10 +187,10 @@ categories.forEach(([title, name, target], i) => {
 
 const sheet = document.querySelector('#cart-sheet');
 document.querySelector('.basket').onclick = () => {
-  if (!isV2) return location.assign('cart.html');
+  if (!useModalCart) return location.assign(cartUrl);
   const frame = document.createElement('iframe');
   frame.title = 'Корзина';
-  frame.src = 'cart.html?v=2';
+  frame.src = cartUrl;
   sheet.replaceChildren(frame);
   sheet.showModal();
 };

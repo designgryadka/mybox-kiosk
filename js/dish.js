@@ -1,5 +1,5 @@
 import {accompaniments, ingredients} from './dish-options.js';
-import {isV2} from './version.js';
+import {useModalDish} from './version.js';
 import { rolls } from './rolls.js';
 import { unitPrice } from './cart-data.js';
 import { extras, extraPrice, exclusions } from './catalog-data.js';
@@ -39,7 +39,7 @@ function option([id, label], i, counts, refresh) {
     controls.hidden = !value;
     tile.classList.toggle('chosen', value > 0);
   }
-  if (!isV2) {
+  if (!useModalDish) {
     function toggle(value) {
       render(value);
       controls.hidden = true;
@@ -74,7 +74,7 @@ function sideTile({id, name, price}, values, refresh) {
 
 export function openDish(item, onSave) {
   const product = rolls[item.name];
-  const wok = isV2;
+  const wok = useModalDish;
   const rollContent = dish.querySelector('.roll-content');
   const wokContent = dish.querySelector('.wok-content');
   const content = wok ? wokContent : rollContent;
