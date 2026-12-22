@@ -3,9 +3,7 @@ import {cartUrl, catalogUrl, checkoutUrl} from './version.js';
 import {bindBack} from './back-link.js';
 import {phoneLength} from './phone.js';
 import {createPhoneField} from './phone-field.js';
-
-// Demo amount from the design until the accrual rule is known.
-const reward = 458;
+import {reward} from './loyalty.js';
 
 const find = selector => document.querySelector(selector);
 const phone = createPhoneField(find('.phone'));

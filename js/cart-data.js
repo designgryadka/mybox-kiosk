@@ -47,3 +47,5 @@ export function totals(cart) {
   }
   return {count, price};
 }
+
+export const rubles = amount => amount.toLocaleString('ru-RU') + ' ₽';

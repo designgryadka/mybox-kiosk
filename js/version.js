@@ -18,5 +18,6 @@ export const catalogUrl = 'catalog.html' + query;
 export const cartUrl = 'cart.html' + query;
 export const bonusUrl = 'bonus.html' + query;
 export const checkoutUrl = 'checkout.html' + query;
+export const paymentUrl = 'payment.html' + query;
 export const homeUrl = version === 3 ? '/v3' : version === 2 ? 'video.html' : 'index.html';
 export const cartKey = 'mybox.cart.v' + version;
