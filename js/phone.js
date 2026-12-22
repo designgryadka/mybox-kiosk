@@ -12,5 +12,4 @@ export function fillMask(digits) {
   });
 }
 
-// The kiosk screen is public, so only the last four digits are shown.
-export const hiddenPhone = digits => `+7 ••• •••-${digits.slice(6, 8)}-${digits.slice(8)}`;
+export const formatPhone = digits => '+7 ' + fillMask(digits).map(({char}) => char).join('');
