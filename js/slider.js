@@ -1,6 +1,13 @@
 import {config} from './config.js';
 
-export function startSlider(root, slides, dots, duration = config.dwell) {
+// A transition animates both slides and returns the animation after which the previous one is hidden.
+function push(previous, slide, direction) {
+  const motion = {duration: 450, easing: 'ease-in-out'};
+  slide.animate({transform: ['translateX(' + direction * 100 + '%)', 'none']}, motion);
+  return previous.animate({transform: ['none', 'translateX(' + -direction * 100 + '%)']}, {...motion, fill: 'forwards'});
+}
+
+export function startSlider(root, slides, dots, duration = config.dwell, transition = push) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let current = -1;
   let start;
@@ -19,14 +26,11 @@ export function startSlider(root, slides, dots, duration = config.dwell) {
       for (const layer of slides.children) layer.hidden = layer !== previous && layer !== slide;
       if (reduced.matches) previous.hidden = true;
       else {
-        const motion = {duration: 450, easing: 'ease-in-out'};
-        const exit = previous.animate({transform: ['none', 'translateX(' + -direction * 100 + '%)']},
-          {...motion, fill: 'forwards'});
+        const exit = transition(previous, slide, direction);
         exit.onfinish = () => {
           previous.hidden = true;
-          exit.cancel();
+          for (const animation of [exit, ...previous.getAnimations({subtree: true})]) animation.cancel();
         };
-        slide.animate({transform: ['translateX(' + direction * 100 + '%)', 'none']}, motion);
       }
     }
     previous?.querySelector('video')?.pause();
