@@ -1,6 +1,7 @@
 import {accompaniments} from './dish-options.js';
 import {rubles} from './cart-data.js';
 import {enableDragScroll} from './drag-scroll.js';
+import {roll} from './motion.js';
 
 function tile({name, portion, price, photo}) {
   const card = document.querySelector('#product').content.firstElementChild.cloneNode(true);
@@ -19,7 +20,9 @@ function tile({name, portion, price, photo}) {
 function sideTile({id, name, price}, values, refresh) {
   const card = tile({name, price, photo: `assets/dish/${id}.png`});
   function render() {
-    card.querySelector('output').textContent = values[id] || '';
+    const output = card.querySelector('output');
+    const count = values[id] || '';
+    roll(output, count, count > Number(output.textContent));
     card.classList.toggle('selected', values[id] > 0);
   }
   for (const [selector, delta, label] of [['.minus', -1, 'Убрать: '], ['.plus', 1, 'Добавить: ']]) {

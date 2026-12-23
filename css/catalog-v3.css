@@ -18,15 +18,19 @@
   left: 0;
   width: 100%;
   height: 395rem;
-  padding: 23.5rem 24rem 23.5rem 16rem; /* The left edge matches the category buttons, see css/terminal.css. */
-  display: flex;
-  gap: 12rem;
   overflow: auto hidden;
   overscroll-behavior: contain;
   scrollbar-width: none;
   user-select: none;
 }
 .v3 .banner-strip::-webkit-scrollbar { display: none }
+.v3 .banner-track {
+  display: flex;
+  gap: 12rem;
+  width: max-content;
+  padding: 23.5rem 24rem 23.5rem 16rem; /* The left edge matches the category buttons, see css/terminal.css. */
+  overflow: clip; /* A lagging banner must not lengthen the strip. */
+}
 .v3 .banner-strip img { flex: none; width: 280rem; height: 348rem; border-radius: 24rem; background: white; object-fit: cover }
 .v3 nav button { border-radius: 20rem }
 .v3 .thumbnails img {

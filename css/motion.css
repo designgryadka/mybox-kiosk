@@ -1,0 +1,118 @@
+/* Micro animations of V3. js/motion.js sets the class, without it (V1, V2, reduced motion) nothing here works.
+   Entrances use translate and scale, so they never clash with the transforms of the layout. */
+.motion {
+  --ease-out: cubic-bezier(.22, .75, .24, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+@keyframes rise { from { opacity: 0; translate: 0 64rem } }
+@keyframes pop-in { from { opacity: 0; scale: .6 } }
+@keyframes tap-pop { 40% { scale: 1.1 } }
+
+/* Change of pages: a short step sideways, the direction is set by js/motion.js. */
+::view-transition { background: #f4f4f5 }
+::view-transition-old(root) { animation: page-out 180ms ease-in both }
+::view-transition-new(root) { animation: page-in 320ms cubic-bezier(.22, .75, .24, 1) 60ms both }
+@keyframes page-out { to { opacity: 0; translate: calc(var(--side, 1) * -40rem) } }
+@keyframes page-in { from { opacity: 0; translate: calc(var(--side, 1) * 70rem) } }
+[data-direction=back] { --side: -1 }
+
+/* Every control answers the touch. :where keeps the transitions that the controls already have. */
+:where(.motion) :where(button, label, a, article) { transition: scale 280ms var(--spring) }
+.motion :is(button, a, label):active:not(:disabled, .home-slides, .open-dish, .pick, .promo-dot) { scale: .94; transition-duration: 80ms }
+.motion :is(article:has(.open-dish:active), .extra:has(.pick:active), .tiles label:active, .spend:active) { scale: .97; transition-duration: 80ms }
+.motion .extra { transition: scale 280ms var(--spring) }
+.motion .keypad > * { transition: background 200ms, scale 280ms var(--spring) }
+.motion .keyboard button:active { scale: .9 }
+
+/* Windows rise from below in css/styles.css, here they also leave downwards. */
+.motion dialog:not([open]) {
+  pointer-events: none;
+  transform: translateY(calc(50dvh + 50%));
+  transition: transform 300ms cubic-bezier(.5, 0, .8, .4), display 300ms allow-discrete, overlay 300ms allow-discrete;
+}
+.motion dialog:not([open])::backdrop {
+  opacity: 0;
+  transition: opacity 300ms ease-out, display 300ms allow-discrete, overlay 300ms allow-discrete;
+}
+/* The browser drops these with the open attribute, while the window is still on its way. */
+.motion .notice { position: fixed; inset: 0; height: fit-content; margin: auto }
+
+/* The content follows its window. Not the text fields, the empty one has a blinking caret animation. */
+.motion dialog[open] :is(.wok-photo, .wok-content .dish-body > *, form > :is(img, h2, p, .keyboard, .actions), .sms-title, .cells, .keypad) {
+  animation: rise 520ms var(--ease-out) 90ms backwards;
+}
+.motion dialog[open] :is(.wok-content .dish-body > :nth-child(1), form > h2) { animation-delay: 150ms }
+.motion dialog[open] :is(.wok-content .dish-body > :nth-child(n + 2), form > p, .cells) { animation-delay: 210ms }
+.motion dialog[open] :is(form > .keyboard, .keypad) { animation-delay: 260ms }
+.motion dialog[open] form > .actions { animation-delay: 310ms }
+.motion dialog[open] .wok-close, .motion dialog[open] .cross { animation: pop-in 360ms var(--spring) 320ms backwards }
+
+/* Catalog. */
+.motion .waiting { opacity: 0 }
+.motion .banner-strip img { animation: banner-in 620ms var(--ease-out) backwards }
+.motion .banner-strip.trailing img { will-change: translate }
+.motion .banner-strip img:nth-child(2) { animation-delay: 60ms }
+.motion .banner-strip img:nth-child(3) { animation-delay: 120ms }
+.motion .banner-strip img:nth-child(n + 4) { animation-delay: 180ms }
+@keyframes banner-in { from { opacity: 0; transform: translateX(120rem) } }
+.motion nav button { transition: scale 280ms var(--spring), color 200ms, background-color 200ms }
+.motion nav [aria-pressed=true] span { animation: tap-pop 380ms ease-out }
+/* The counter grows out of the plus button. */
+.motion article.selected .counter { animation: counter-open 260ms var(--ease-out) }
+@keyframes counter-open { from { clip-path: inset(0 0 0 55% round 40rem) } to { clip-path: inset(0 round 40rem) } }
+.flying { position: fixed; z-index: 5; border-radius: 36rem; object-fit: cover; pointer-events: none }
+.motion .search-keyboard { transition: translate 260ms ease-in, display 260ms allow-discrete }
+.motion .search-keyboard[hidden] { translate: 0 100% }
+.motion .search-keyboard:not([hidden]) { animation: keyboard-in 380ms var(--ease-out) }
+@keyframes keyboard-in { from { translate: 0 100% } }
+
+/* Dish card. */
+.motion #dish .confirm output { display: inline-block }
+.motion #dish.in-cart footer .stepper { animation: stepper-in 380ms var(--ease-out) }
+@keyframes stepper-in { from { opacity: 0; translate: 120rem } }
+.motion .extra .stepper { animation: pop-in 300ms var(--spring) }
+.motion .noodles label:has(:checked) img { animation: tap-pop 320ms ease-out }
+.motion .exclusions [aria-pressed=true]::after { animation: strike 260ms ease-out }
+@keyframes strike { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+
+/* Basket. */
+.motion :is(.heading, .lines .line, .order-scroll > h2, .side, .promo-open) { animation: rise 560ms var(--ease-out) backwards }
+.motion .lines .line:nth-child(1) { animation-delay: 60ms }
+.motion .lines .line:nth-child(2) { animation-delay: 120ms }
+.motion .lines .line:nth-child(3) { animation-delay: 180ms }
+.motion :is(.lines .line:nth-child(n + 4), .order-scroll > h2) { animation-delay: 240ms }
+.motion .side:nth-child(1) { animation-delay: 280ms }
+.motion .side:nth-child(2) { animation-delay: 330ms }
+.motion .side:nth-child(3) { animation-delay: 380ms }
+.motion :is(.side:nth-child(4), .promo-open) { animation-delay: 430ms }
+
+/* Phone number and the code from SMS. */
+.motion .bonus :is(.bonus-title, .phone, .keypad) { animation: rise 560ms var(--ease-out) backwards }
+.motion .bonus .phone { animation-delay: 80ms }
+.motion .bonus .keypad { animation-delay: 150ms }
+.motion .bonus footer .skip { transition: transform var(--glide), scale 280ms var(--spring) }
+.motion .bonus footer .confirm { transition: transform var(--glide), opacity 240ms, visibility 240ms, scale 280ms var(--spring) }
+.motion .cells i { transition: border-color 200ms, background 200ms }
+.motion .cells i:not(.current, :empty) { animation: cell-in 260ms var(--spring) }
+@keyframes cell-in { from { scale: .9 } }
+
+/* Checkout. */
+.motion .mascot { animation: mascot-in 800ms var(--spring) 100ms backwards }
+@keyframes mascot-in { from { opacity: 0; translate: 0 90rem } }
+.motion .checkout-page :is(.customer, .login, form > *, .totals) { animation: rise 560ms var(--ease-out) backwards }
+.motion .checkout-page form > :nth-child(1) { animation-delay: 80ms }
+.motion .checkout-page form > :nth-child(2) { animation-delay: 150ms }
+.motion .checkout-page form > :nth-child(n + 3) { animation-delay: 220ms }
+.motion .checkout-page .totals { animation-delay: 280ms }
+.motion .tiles label { transition: scale 280ms var(--spring), box-shadow 250ms }
+.motion .tiles label:has(:checked) img { animation: tap-pop 380ms ease-out }
+.motion .receipts label { transition: scale 280ms var(--spring), background-color 200ms, color 200ms }
+
+/* Payment and the screen after it. */
+.motion .payment-card, .motion .pager-card { animation: rise 640ms var(--ease-out) backwards }
+.motion .in-app { animation: rise 640ms var(--ease-out) 120ms backwards }
+
+/* First screen: the words of a slide come one after another. */
+.motion .pitch > * { animation: rise 640ms var(--ease-out) 180ms backwards }
+.motion .pitch > :nth-child(2) { animation-delay: 270ms }
+.motion .pitch > :nth-child(3) { animation-delay: 360ms }

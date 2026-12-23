@@ -9,6 +9,9 @@
   <link rel="stylesheet" href="css/cart.css">
   <link rel="stylesheet" href="css/payment.css">
   <link rel="stylesheet" href="css/footer-blur.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <!-- Builds the page before it is first shown, so the entrance does not flicker. -->
+  <script type="module" src="js/payment.js" blocking="render"></script>
 </head>
 <body>
   <main class="kiosk catalog cart payment">
@@ -29,6 +32,5 @@
     </div>
     <footer><button type="button" class="change tonal">Изменить способ оплаты</button></footer>
   </main>
-  <script type="module" src="js/payment.js"></script>
 </body>
 </html>

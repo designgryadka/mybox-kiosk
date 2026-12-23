@@ -19,6 +19,9 @@
   <link rel="stylesheet" href="css/search-keyboard.css">
   <link rel="stylesheet" href="css/terminal.css">
   <link rel="stylesheet" href="css/footer-blur.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <!-- Builds the page before it is first shown, so the entrance does not flicker. -->
+  <script type="module" src="js/catalog.js" blocking="render"></script>
 </head>
 <body>
   <main class="kiosk catalog">
@@ -231,6 +234,5 @@
       <strong></strong>
     </article>
   </template>
-  <script type="module" src="js/catalog.js"></script>
 </body>
 </html>

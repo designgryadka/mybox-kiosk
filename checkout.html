@@ -10,6 +10,9 @@
   <link rel="stylesheet" href="css/checkout.css">
   <link rel="stylesheet" href="css/number-step.css">
   <link rel="stylesheet" href="css/footer-blur.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <!-- Builds the page before it is first shown, so the entrance does not flicker. -->
+  <script type="module" src="js/checkout.js" blocking="render"></script>
 </head>
 <body>
   <main class="kiosk catalog cart checkout-page">
@@ -74,7 +77,6 @@
       <div class="actions"><button class="orange">Сохранить</button></div>
     </form>
   </dialog>
-  <script type="module" src="js/checkout.js"></script>
   <script type="module" src="js/snow.js"></script>
 </body>
 </html>

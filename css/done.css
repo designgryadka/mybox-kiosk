@@ -3,6 +3,8 @@
   --switch-at: 5s;
   --switch: 900ms cubic-bezier(.65, 0, .2, 1) var(--switch-at) both;
   --loader: 10s;
+  /* The guest has the pager and its number is in place. */
+  --ready-at: calc(var(--switch-at) + 900ms);
 }
 .pager-card {
   position: absolute;
@@ -57,6 +59,11 @@
   border-radius: 999rem;
   background: black;
   font: 500 32rem/32rem Juneau;
+  /* Hidden until then, so the session can't be ended without the pager. */
+  animation: new-order-in 450ms cubic-bezier(.22, .75, .24, 1) var(--ready-at) both;
+}
+@keyframes new-order-in {
+  from { opacity: 0; visibility: hidden; translate: 0 48rem }
 }
 .new-order::before {
   content: "";
@@ -65,7 +72,7 @@
   background: linear-gradient(to left, white, #fff9);
   opacity: .3;
   transform-origin: left;
-  animation: new-order-time var(--loader) linear both;
+  animation: new-order-time var(--loader) linear var(--ready-at) both;
 }
 .new-order span { position: relative }
 @keyframes new-order-time {
@@ -74,4 +81,5 @@
 /* The second screen still appears, without the movement on the way. */
 @media (prefers-reduced-motion: reduce) {
   .accepted, .pager-number, .pager { animation-duration: 1ms; animation-delay: var(--switch-at) }
+  .new-order { animation-duration: 1ms }
 }

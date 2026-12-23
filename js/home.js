@@ -1,3 +1,4 @@
+import './motion.js';
 import './order.js';
 import {homeSlideDuration} from './config.js';
 import {version, homeUrl} from './version.js';

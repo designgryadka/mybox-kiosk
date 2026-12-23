@@ -9,6 +9,9 @@
   <link rel="stylesheet" href="css/cart.css">
   <link rel="stylesheet" href="css/payment.css">
   <link rel="stylesheet" href="css/done.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <!-- Builds the page before it is first shown, so the entrance does not flicker. -->
+  <script type="module" src="js/done.js" blocking="render"></script>
 </head>
 <body>
   <main class="kiosk catalog cart payment done">
@@ -36,6 +39,5 @@
       <button type="button" class="new-order"><span>Новый заказ</span></button>
     </section>
   </main>
-  <script type="module" src="js/done.js"></script>
 </body>
 </html>

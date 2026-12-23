@@ -2,6 +2,7 @@ import {mountPromotions} from './promotions.js';
 import {mountBannerStrip} from './banner-strip.js';
 import {mountCatalogScroll} from './catalog-scroll.js';
 import {mountSearchKeyboard} from './search-keyboard.js';
+import {riseOnScroll, roll, bump, pop, fly} from './motion.js';
 import { rolls } from './rolls.js';
 import { readCart, saveCart, totals, meal, rubles } from './cart-data.js';
 import { openDish } from './dish.js';
@@ -35,6 +36,7 @@ if (useCollapsingPromo) mountCatalogScroll(document.querySelector('main.catalog'
 let cart = readCart();
 const path = name => name === 'sauces' ? 'assets/catalog/sauces.png' : `assets/catalog/webp/${name}.webp`;
 const cards = [];
+let shownPrice = 0;
 const groups = [];
 const template = document.querySelector('#product');
 
@@ -47,31 +49,46 @@ function image(name) {
   return img;
 }
 
-function updateBasket() {
+// The photo of a dish just added flies to the basket before its preview appears there.
+function updateBasket(flying) {
   const previews = Object.keys(cart.lines).slice(0, useModalCart ? 3 : 5).reverse().map(id => {
     const img = new Image();
     img.src = meal(id).photo;
     img.alt = '';
+    img.dataset.dish = id;
     return img;
   });
-  document.querySelector('.thumbnails').replaceChildren(...previews);
-  document.querySelector('.basket output').textContent = rubles(totals(cart).price);
+  const thumbnails = document.querySelector('.thumbnails');
+  const shown = new Set([...thumbnails.children].map(img => img.dataset.dish));
+  const total = document.querySelector('.basket output');
+  const {price} = totals(cart);
+  thumbnails.replaceChildren(...previews);
+  if (flying) {
+    const preview = previews.find(img => img.dataset.dish === flying.name);
+    const delay = fly(flying.photo, preview ?? document.querySelector('.basket'));
+    if (preview && !shown.has(flying.name)) pop(preview, delay);
+    bump(document.querySelector('.basket'), delay);
+  }
+  const text = rubles(price);
+  if (total.textContent !== text) roll(total, text, price > shownPrice);
+  shownPrice = price;
   for (const {card, name} of cards) {
     if (!isAvailable(name)) continue;
     const count = cart.lines[name]?.count ?? 0;
-    card.querySelector('output').textContent = count || '';
+    const output = card.querySelector('output');
+    roll(output, count || '', count > Number(output.textContent));
     card.classList.toggle('selected', count > 0);
   }
 }
 
-function changeLine(name, item) {
+function changeLine(name, item, photo) {
   if (!item.count) delete cart.lines[name];
   else {
     const {count, extras, accessories, noodle, removed} = item;
     cart.lines[name] = {count, extras, accessories, noodle, removed: [...(removed ?? [])]};
   }
   saveCart(cart);
-  updateBasket();
+  updateBasket(photo && {name, photo});
 }
 
 function applyCardOffer(card, name, product) {
@@ -122,7 +139,8 @@ function makeProduct(name) {
   for (const delta of [-1, 1]) {
     card.querySelector(delta > 0 ? '.plus' : '.minus').onclick = () => {
       const line = cart.lines[name] ?? {count: 0};
-      changeLine(name, {...line, count: Math.max(0, line.count + delta)});
+      changeLine(name, {...line, count: Math.max(0, line.count + delta)},
+        delta > 0 && card.querySelector('.photo > img'));
     };
   }
   return card;
@@ -147,6 +165,8 @@ for (const {title, items} of sections) {
   menu.append(section);
   groups.push(section);
 }
+
+riseOnScroll(menu, menu.querySelectorAll('h2, article, .promo'));
 
 const empty = document.createElement('p');
 menu.append(empty);

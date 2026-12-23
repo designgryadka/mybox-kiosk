@@ -1,4 +1,5 @@
 import {createKeyboard, letters} from './keyboard.js';
+import {shake} from './motion.js';
 
 const dialog = document.querySelector('.mail');
 const field = dialog.querySelector('input');
@@ -17,7 +18,10 @@ dialog.querySelector('.cross').onclick = () => dialog.close();
 dialog.querySelector('form').onsubmit = event => {
   event.preventDefault();
   const email = field.value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(email)) return showHint('Проверь адрес, например name@mail.ru', true);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(email)) {
+    shake(field);
+    return showHint('Проверь адрес, например name@mail.ru', true);
+  }
   save(email);
   dialog.close();
 };

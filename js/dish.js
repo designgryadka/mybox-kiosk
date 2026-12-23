@@ -3,6 +3,7 @@ import {useModalDish, useProductCard} from './version.js';
 import { rolls } from './rolls.js';
 import {renderSet} from './set-card.js';
 import { unitPrice, rubles } from './cart-data.js';
+import {roll} from './motion.js';
 import { extras, extraPrice, exclusions } from './catalog-data.js';
 
 const dish = document.querySelector('#dish');
@@ -16,8 +17,9 @@ function stepper(element, initial, min, onChange) {
   output.value = value;
   for (const button of element.querySelectorAll('[data-step]')) {
     button.onclick = () => {
-      value = Math.max(min, value + Number(button.dataset.step));
-      output.value = value;
+      const next = Math.max(min, value + Number(button.dataset.step));
+      roll(output, next, next > value);
+      value = next;
       onChange(value);
     };
   }

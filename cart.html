@@ -10,6 +10,9 @@
   <link rel="stylesheet" href="css/cart.css">
   <link rel="stylesheet" href="css/promo-modal.css">
   <link rel="stylesheet" href="css/footer-blur.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <!-- Builds the page before it is first shown, so the entrance does not flicker. -->
+  <script type="module" src="js/cart.js" blocking="render"></script>
 </head>
 <body>
   <main class="kiosk catalog cart">
@@ -74,6 +77,5 @@
       <button type="button"></button><output></output><button type="button"></button>
     </div>
   </template>
-  <script type="module" src="js/cart.js"></script>
 </body>
 </html>

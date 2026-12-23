@@ -1,3 +1,4 @@
+import './motion.js';
 import './home-link.js';
 import {homeUrl} from './version.js';
 import {resetOrder} from './cart-data.js';
@@ -7,4 +8,10 @@ resetOrder();
 
 // The change of texts, the pager and the loader are timed in css/done.css.
 // The filled loader does not leave the page, only the tap does.
-document.querySelector('.new-order').onclick = () => location.assign(homeUrl);
+const newOrder = document.querySelector('.new-order');
+newOrder.onclick = () => location.assign(homeUrl);
+
+// The logo leads to a new order too, so it waits for the pager together with the button.
+const logo = document.querySelector('.home-link');
+logo.inert = true;
+newOrder.addEventListener('animationstart', () => { logo.inert = false; }, {once: true});
