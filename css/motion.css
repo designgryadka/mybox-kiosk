@@ -38,22 +38,22 @@
 .motion .notice { position: fixed; inset: 0; height: fit-content; margin: auto }
 
 /* The content follows its window. Not the text fields, the empty one has a blinking caret animation. */
-.motion dialog[open] :is(.wok-photo, .wok-content .dish-body > *, form > :is(img, h2, p, .keyboard, .actions), .sms-title, .cells, .keypad) {
+.motion dialog[open] :is(.wok-photo, .wok-content .dish-body > *, .offer-hero, .offer-body > *, form > :is(img, h2, p, .keyboard, .actions), .sms-title, .cells, .keypad) {
   animation: rise 520ms var(--ease-out) 90ms backwards;
 }
 .motion dialog[open] :is(.wok-content .dish-body > :nth-child(1), form > h2) { animation-delay: 150ms }
-.motion dialog[open] :is(.wok-content .dish-body > :nth-child(n + 2), form > p, .cells) { animation-delay: 210ms }
+.motion dialog[open] :is(.wok-content .dish-body > :nth-child(n + 2), .offer-body > *, form > p, .cells) { animation-delay: 210ms }
 .motion dialog[open] :is(form > .keyboard, .keypad) { animation-delay: 260ms }
 .motion dialog[open] form > .actions { animation-delay: 310ms }
-.motion dialog[open] .wok-close, .motion dialog[open] .cross { animation: pop-in 360ms var(--spring) 320ms backwards }
+.motion dialog[open] .wok-close, .motion dialog[open] .cross, .motion .offer[open] form button { animation: pop-in 360ms var(--spring) 320ms backwards }
 
 /* Catalog. */
 .motion .waiting { opacity: 0 }
-.motion .banner-strip img { animation: banner-in 620ms var(--ease-out) backwards }
-.motion .banner-strip.trailing img { will-change: translate }
-.motion .banner-strip img:nth-child(2) { animation-delay: 60ms }
-.motion .banner-strip img:nth-child(3) { animation-delay: 120ms }
-.motion .banner-strip img:nth-child(n + 4) { animation-delay: 180ms }
+.motion .banner-strip button { animation: banner-in 620ms var(--ease-out) backwards }
+.motion .banner-strip.trailing button { will-change: translate }
+.motion .banner-strip button:nth-child(2) { animation-delay: 60ms }
+.motion .banner-strip button:nth-child(3) { animation-delay: 120ms }
+.motion .banner-strip button:nth-child(n + 4) { animation-delay: 180ms }
 @keyframes banner-in { from { opacity: 0; transform: translateX(120rem) } }
 .motion nav button { transition: scale 280ms var(--spring), color 200ms, background-color 200ms }
 .motion nav [aria-pressed=true] span { animation: tap-pop 380ms ease-out }

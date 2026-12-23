@@ -1,4 +1,4 @@
-const banner = (name, alt) => ({src: `assets/catalog/banners/${name}.webp`, alt});
+const banner = (name, alt) => ({name, src: `assets/catalog/banners/${name}.webp`, alt});
 
 // Shown from left to right. A picture fills a 280 × 348 card, position moves the crop of a wider one.
 export const banners = [
