@@ -1,6 +1,6 @@
 /* V3 catalog. Figma 218:13963, navigation item 218:14004, basket previews 218:14052. */
-/* The dishes and the categories start 20 px below --promo-height, 453 px as in Figma. */
-.v3 main.catalog { --promo-height: 433rem; background: #f4f4f5 }
+/* The dishes and the categories start 20 px below --promo-height, at 483 px: the banners are 30 px higher than in Figma. */
+.v3 main.catalog { --promo-height: 463rem; background: #f4f4f5 }
 
 /* Header 352:52607. */
 .v3 main.catalog > a { top: 24rem; width: 144rem; height: 64rem }
@@ -11,13 +11,13 @@
 /* The left padding balances the clear button, so the text is centered in the field. */
 .v3 #search { left: 225rem; padding: 0 48rem 0 92rem; border: none; background-position: 20rem center; font: 400 24rem Juneau }
 
-/* Banner cards 218:14534. */
+/* Banner cards 218:14534, enlarged from 256 × 318 so that the fourth one is cut by the screen edge. */
 .v3 .banner-strip {
   position: absolute;
   top: 88rem;
   left: 0;
   width: 100%;
-  height: 365rem;
+  height: 395rem;
   padding: 23.5rem 24rem 23.5rem 16rem; /* The left edge matches the category buttons, see css/terminal.css. */
   display: flex;
   gap: 12rem;
@@ -27,7 +27,7 @@
   user-select: none;
 }
 .v3 .banner-strip::-webkit-scrollbar { display: none }
-.v3 .banner-strip img { flex: none; width: 256rem; height: 318rem; border-radius: 24rem; background: white; object-fit: cover }
+.v3 .banner-strip img { flex: none; width: 280rem; height: 348rem; border-radius: 24rem; background: white; object-fit: cover }
 .v3 nav button { border-radius: 20rem }
 .v3 .thumbnails img {
   border-radius: 16rem;
