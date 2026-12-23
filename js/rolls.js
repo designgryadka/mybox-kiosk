@@ -1,4 +1,5 @@
 import {useProductCard} from './version.js';
+import {sets} from './sets.js';
 
 function roll(name, grams, price, photo, description, options = {}) {
   return { name, portion: `8 шт / ${grams} г`, price, description,
@@ -59,5 +60,7 @@ export const rolls = {
   crabPhilly: roll('Ролл Филадельфия с лососем и крабом острый', 242, 510, 'crabPhilly',
     'Такая же любимая Филадельфия, но с краб-миксом, запечённая под сырной шапочкой …', { badge: 'ХИТ' }),
   nagato: roll('Ролл Нагато острый', 235, 495, 'nagato',
-    'Яркий сытный ролл с икрой масаго, лососем и такуаном. Его вкус никого не оставит…', { spicy: true })
+    'Яркий сытный ролл с икрой масаго, лососем и такуаном. Его вкус никого не оставит…', { spicy: true }),
+
+  ...sets
 };

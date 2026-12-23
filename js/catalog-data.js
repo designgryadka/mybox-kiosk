@@ -1,4 +1,5 @@
-import {useModalDish, useHorizontalMenu} from './version.js';
+import {useModalDish, useHorizontalMenu, useSets} from './version.js';
+import {sets} from './sets.js';
 
 // Legacy sample used by the prefilled basket.
 export const product = {
@@ -19,7 +20,10 @@ export const sections = [
   ] }
 ];
 
-if (useModalDish) sections.push({title: 'Лапша вок', items: ['wokChicken']});
+// Returns the index the category button scrolls to.
+const addSection = section => sections.push(section) - 1;
+const setsSection = useSets ? addSection({title: 'Сеты', items: Object.keys(sets)}) : undefined;
+const wokSection = useModalDish ? addSection({title: 'Лапша вок', items: ['wokChicken']}) : undefined;
 
 // Numeric icons are zero-based cells in the 3×3 category grid.
 export const categories = [
@@ -30,9 +34,9 @@ export const categories = [
   ['Запеченные\nроллы', 'baked-category', 3],
   ['Классические\nроллы', 2],
   ['Суши', 3],
-  ['Сеты', 'sets'],
+  ['Сеты', 'sets', setsSection],
   ['Поке\nи салаты', 'poke'],
-  ['Лапша вок', 'wok', useModalDish ? 4 : undefined],
+  ['Лапша вок', 'wok', wokSection],
   ['Горячие\nблюда', 4],
   ['Закуски', 5],
   ['Супы', 'soup'],
@@ -70,5 +74,10 @@ export const cardOffers = {
   cheeseMango: {isNew: true, sale: true},
   kyoto: {sale: true},
   hotPhilly: {isNew: true},
-  nagato: {sale: true}
+  nagato: {sale: true},
+  // The site shows the benefit of these sets without an old price.
+  setFireParty: {value: 15},
+  setHotSamurai: {value: 15},
+  setHeartyHit: {value: 15},
+  setFanAsian: {value: 15}
 };
