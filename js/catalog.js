@@ -1,11 +1,12 @@
 import {mountPromotions} from './promotions.js';
 import {mountCatalogScroll} from './catalog-scroll.js';
+import {mountSearchKeyboard} from './search-keyboard.js';
 import { rolls } from './rolls.js';
 import { readCart, saveCart, totals, meal, rubles } from './cart-data.js';
 import { openDish } from './dish.js';
 import { categories, sections, cardOffers } from './catalog-data.js';
 
-import {version, usePromoHeader, useModalDish, useModalCart, useCollapsingPromo, cartUrl, homeUrl} from './version.js';
+import {version, usePromoHeader, useModalDish, useModalCart, useCollapsingPromo, useSearchKeyboard, cartUrl, homeUrl} from './version.js';
 document.querySelector('main > a').href = homeUrl;
 document.body.classList.add('v' + version);
 document.body.classList.toggle('modal-products', useModalDish);
@@ -161,6 +162,7 @@ function filter() {
   menu.scrollTop = 0;
 }
 search.addEventListener('input', filter);
+if (useSearchKeyboard) mountSearchKeyboard(document.querySelector('main.catalog'), search);
 
 categories.forEach(([title, name, target], i) => {
   const button = document.createElement('button');
