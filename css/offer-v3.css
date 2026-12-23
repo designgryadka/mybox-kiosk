@@ -1,0 +1,19 @@
+/* Window of a V3 catalog banner. Figma 199:14725, the shared look is in css/offer.css.
+   The height follows the text, up to the height of the dish card. The text is 24, not 22, for the terminal. */
+.v3 .offer {
+  --u: 1rem;
+  inset: auto 0 20rem;
+  margin: 0 auto;
+  height: fit-content;
+  max-height: 1880rem;
+  color: #09090b;
+}
+.v3 .offer[open] { display: flex }
+.v3 .offer-scroll { flex: 1; height: auto }
+.v3 .offer form button { height: 80rem }
+.v3 .offer h1 { line-height: 40rem }
+.v3 .offer .offer-date { font: 500 24rem/32rem Juneau, sans-serif }
+.v3 .offer-copy { gap: 14rem; font-size: 24rem; line-height: 30rem }
+.v3 .offer-copy p { text-wrap: pretty; white-space: pre-line }
+.v3 .offer-copy b { font-weight: 500 }
+.v3 .offer-link { display: block; width: 320rem; height: 320rem; margin: 40rem auto 0 }

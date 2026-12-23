@@ -31,7 +31,8 @@
   padding: 23.5rem 24rem 23.5rem 16rem; /* The left edge matches the category buttons, see css/terminal.css. */
   overflow: clip; /* A lagging banner must not lengthen the strip. */
 }
-.v3 .banner-strip img { flex: none; width: 280rem; height: 348rem; border-radius: 24rem; background: white; object-fit: cover }
+.v3 .banner-strip button { flex: none; width: 280rem; height: 348rem; padding: 0; border-radius: 24rem; overflow: hidden; background: white; -webkit-tap-highlight-color: transparent }
+.v3 .banner-strip img { display: block; width: 100%; height: 100%; object-fit: cover }
 .v3 nav button { border-radius: 20rem }
 .v3 .thumbnails img {
   border-radius: 16rem;
