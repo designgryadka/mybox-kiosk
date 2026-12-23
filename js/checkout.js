@@ -45,11 +45,11 @@ function render() {
   find('.spend').ariaChecked = Boolean(cart.spendBonus);
   for (const [name, value] of Object.entries(defaults)) form.elements[name].value = cart[name] ?? value;
 
-  find('.receipts span').textContent = email() || 'Электронный чек';
+  find('.receipts span').textContent = email() || 'Чек на e-mail';
 
   const rows = [
     totalRow('Позиций в заказе', count),
-    totalRow(known ? 'Майбексы за заказ' : 'Вы бы могли заработать майбексов', reward, 'M¥')
+    totalRow(known ? 'Майбаксы за заказ' : 'Ты можешь заработать майбаксов', reward, 'M¥')
   ];
   if (cart.promo) rows.push(totalRow('Промокод', cart.promo));
   rows.push(totalRow('Итого', rubles(price)));
@@ -59,7 +59,7 @@ function render() {
 
 find('.customer h1').textContent = customerName;
 find('.customer span').textContent = `+${reward} M¥`;
-find('.spend b').textContent = `Списать ${balance} майбексов`;
+find('.spend b').textContent = `Списать ${balance} майбаксов`;
 
 form.onchange = event => {
   cart[event.target.name] = event.target.value;

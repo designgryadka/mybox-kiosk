@@ -33,14 +33,14 @@ function showPhotos() {
 function showCard() {
   const terminal = find('.terminal');
   terminal.hidden = false;
-  find('.hint').textContent = 'Приложите карту к терминалу\nдля оплаты';
+  find('.hint').textContent = 'Приложи карту к терминалу\nдля оплаты';
   // Without playback the poster stays on the screen.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) terminal.play().catch(() => {});
 }
 
 function showQr() {
   find('.qr').hidden = false;
-  find('.hint').textContent = 'Отсканируйте камерой телефона\nQr-код';
+  find('.hint').textContent = 'Отсканируй камерой телефона\nQr-код';
 }
 
 find('.payment-card h1').textContent = rubles(price).replace(/\s₽/, '₽');

@@ -15,7 +15,7 @@ dialog.innerHTML = `
     <div class="language"><img src="assets/images/country.svg" alt="">RU</div>
   </div>
   <div class="sms-title">
-    <h2 id="sms-title">Введите 4-значный код подтверждения</h2>
+    <h2 id="sms-title">Введи 4-значный код подтверждения</h2>
     <p role="status"></p>
   </div>
   <div class="cells" role="img">${'<i></i>'.repeat(length)}</div>
@@ -59,7 +59,7 @@ function type(event) {
 function restart(intro) {
   clearTimeout(timer);
   code = '';
-  find('p').textContent = intro + ' вам смс-сообщением на номер, привязанный к аккаунту';
+  find('p').textContent = intro + ' тебе смс-сообщением на номер, привязанный к аккаунту';
   draw();
 }
 
