@@ -67,7 +67,7 @@ function changeLine(name, item) {
 }
 
 function applyCardOffer(card, name, product) {
-  const {isNew, sale} = cardOffers[name] ?? {};
+  const {isNew, sale, value} = cardOffers[name] ?? {};
   card.querySelector('strong').replaceWith(document.querySelector('#card-price').content.cloneNode(true));
   const tags = document.querySelector('#card-tags').content.firstElementChild.cloneNode(true);
   if (!isNew && product.badge !== 'NEW') tags.querySelector('.tag-new').remove();
@@ -75,10 +75,12 @@ function applyCardOffer(card, name, product) {
     const previous = card.querySelector('del');
     previous.textContent = rubles(Math.round(product.price / 0.9));
     previous.hidden = false;
-  } else {
-    tags.querySelector('.tag-sale').remove();
-    tags.querySelector('.tag-value').remove();
-  }
+  } else tags.querySelector('.tag-sale').remove();
+  const benefit = tags.querySelector('.tag-value');
+  if (value) {
+    benefit.src = `assets/catalog/card/value${value}.svg`;
+    benefit.alt = `Выгода ${value}%`;
+  } else if (!sale) benefit.remove();
   if (tags.childElementCount) card.querySelector('.photo').append(tags);
 }
 

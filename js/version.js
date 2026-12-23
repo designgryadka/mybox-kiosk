@@ -16,6 +16,8 @@ export const useHorizontalMenu = version === 2;
 export const useModalCart = version === 2;
 // V3 offers loyalty points between the cart and the checkout page.
 export const useBonusStep = version === 3;
+// Only the V3 catalog has the sets.
+export const useSets = version === 3;
 
 const query = version === 1 ? '' : '?v=' + version;
 export const catalogUrl = 'catalog.html' + query;

@@ -1,4 +1,5 @@
 import {useProductCard} from './version.js';
+import {sets} from './sets.js';
 
 function roll(name, grams, price, photo, description, options = {}) {
   return { name, portion: `8 шт / ${grams} г`, price, description,
@@ -11,7 +12,9 @@ export const rolls = {
     description: 'Нежная курочка в сладко-солёном терияки с овощами — любимая классика в азиатском стиле.',
     photo: 'assets/dish/wok.webp', noodles: true,
     calories: '254.8 ккал',
-    ...(useProductCard && {portion: '1 шт / 317 г', calories: '199.56ккал', cardPhoto: 'assets/dish/wok-card.webp'})
+    ...(useProductCard && {portion: '1 шт / 317 г', calories: '199.56ккал', cardPhoto: 'assets/dish/wok-card.webp',
+      ingredients: 'вода, соус рыбный, соус Терияки, кабачок, капуста пекинская, мука пшеничная, морковь, курица, соль, лук репчатый, фасоль стручковая, кунжут белый, чеснок, имбирь',
+      allergens: 'злаки, содержащие глютен, и продукты их переработки, соя'})
   },
   californiaShrimp: roll('Ролл Калифорния с креветкой', 200, 490, 'californiaShrimp',
     'Калифорния со сладковатой креветкой и хрустящим огурцом – выбор очевиден!'),
@@ -59,5 +62,7 @@ export const rolls = {
   crabPhilly: roll('Ролл Филадельфия с лососем и крабом острый', 242, 510, 'crabPhilly',
     'Такая же любимая Филадельфия, но с краб-миксом, запечённая под сырной шапочкой …', { badge: 'ХИТ' }),
   nagato: roll('Ролл Нагато острый', 235, 495, 'nagato',
-    'Яркий сытный ролл с икрой масаго, лососем и такуаном. Его вкус никого не оставит…', { spicy: true })
+    'Яркий сытный ролл с икрой масаго, лососем и такуаном. Его вкус никого не оставит…', { spicy: true }),
+
+  ...sets
 };
