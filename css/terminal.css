@@ -9,8 +9,6 @@
 .v3 article small { font-size: 24rem; line-height: 28rem }
 .v3 article del { font-size: 24rem; line-height: 26rem }
 .v3 .unavailable { font-size: 24rem }
-/* The discount tag moves up so the wider counter does not cover it. */
-.v3 article.selected .tag-value { bottom: 104rem }
 /* The longest one-word category needs the extra width. */
 .v3 nav { padding-inline: 16rem }
 .v3 nav button { width: 173rem; font-size: 24rem; line-height: 26rem }

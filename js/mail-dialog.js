@@ -17,7 +17,7 @@ dialog.querySelector('.cross').onclick = () => dialog.close();
 dialog.querySelector('form').onsubmit = event => {
   event.preventDefault();
   const email = field.value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(email)) return showHint('Проверьте адрес, например name@mail.ru', true);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(email)) return showHint('Проверь адрес, например name@mail.ru', true);
   save(email);
   dialog.close();
 };
