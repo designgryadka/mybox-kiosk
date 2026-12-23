@@ -1,4 +1,5 @@
 import {useProductCard} from './version.js';
+import {sets} from './sets.js';
 
 function roll(name, grams, price, photo, description, options = {}) {
   return { name, portion: `8 шт / ${grams} г`, price, description,
@@ -11,7 +12,9 @@ export const rolls = {
     description: 'Нежная курочка в сладко-солёном терияки с овощами — любимая классика в азиатском стиле.',
     photo: 'assets/dish/wok.webp', noodles: true,
     calories: '254.8 ккал',
-    ...(useProductCard && {portion: '1 шт / 317 г', calories: '199.56ккал', cardPhoto: 'assets/dish/wok-card.webp'})
+    ...(useProductCard && {portion: '1 шт / 317 г', calories: '199.56ккал', cardPhoto: 'assets/dish/wok-card.webp',
+      ingredients: 'вода, соус рыбный, соус Терияки, кабачок, капуста пекинская, мука пшеничная, морковь, курица, соль, лук репчатый, фасоль стручковая, кунжут белый, чеснок, имбирь',
+      allergens: 'злаки, содержащие глютен, и продукты их переработки, соя'})
   },
   californiaShrimp: roll('Ролл Калифорния с креветкой', 200, 490, 'californiaShrimp',
     'Калифорния со сладковатой креветкой и хрустящим огурцом – выбор очевиден!'),
@@ -38,13 +41,13 @@ export const rolls = {
 
   chickenBacon: roll('Ролл Курица-бекон с васаби', 295, 540, 'chickenBacon',
     'Копчёная курица и бекон, сливочный сыр и японский омлет, плюс сладки…'),
-  boldBacon: roll('Ролл Дерзкий бекон острый', 243, 485, 'baked',
+  boldBacon: roll('Ролл Дерзкий бекон острый', 243, 485, 'boldBacon',
     'Пикантный аромат навеет мысли об искрящихся в костре углях, а сытно…', { spicy: true, badge: 'NEW', unavailable: true }),
-  passionateTuna: roll('Ролл Страстный тунец', 246, 455, 'tuna',
+  passionateTuna: roll('Ролл Страстный тунец', 246, 455, 'passionateTuna',
     'Сочетание тунца, кукурузы и хрустящего салата айсберг, но в…', { badge: 'NEW', unavailable: true }),
-  tenderShrimp: roll('Ролл Нежная креветка', 243, 575, 'shrimp',
+  tenderShrimp: roll('Ролл Нежная креветка', 243, 575, 'tenderShrimp',
     'Утопающая в сливочности соуса и сыров запеченная креветка – это…', { badge: 'NEW', unavailable: true }),
-  smokySalmon: roll('Ролл Дымный лосось', 246, 615, 'salmon',
+  smokySalmon: roll('Ролл Дымный лосось', 246, 615, 'smokySalmon',
     'Золотистый, слегка похрустывающий ролл. Под шапочкой мы спрятали сливочный…', { badge: 'NEW', unavailable: true }),
   cheeseMango: roll('Ролл Сырный лосось в соусе манго', 280, 580, 'cheeseMango',
     'Копчёный лосось, краб-микс и сливочный сыр в обнимку с манговым соусом и икрой…'),
@@ -59,5 +62,7 @@ export const rolls = {
   crabPhilly: roll('Ролл Филадельфия с лососем и крабом острый', 242, 510, 'crabPhilly',
     'Такая же любимая Филадельфия, но с краб-миксом, запечённая под сырной шапочкой …', { badge: 'ХИТ' }),
   nagato: roll('Ролл Нагато острый', 235, 495, 'nagato',
-    'Яркий сытный ролл с икрой масаго, лососем и такуаном. Его вкус никого не оставит…', { spicy: true })
+    'Яркий сытный ролл с икрой масаго, лососем и такуаном. Его вкус никого не оставит…', { spicy: true }),
+
+  ...sets
 };

@@ -9,10 +9,20 @@
   box-shadow: 2rem 0 4rem #0000000f, 7rem 0 7rem #0000000d, 16rem 0 10rem #00000008, 29rem 0 12rem #00000003;
 }
 
+/* Cards two columns wide, the photo is as high as in the usual card next to it. */
+.v3 article.wide { grid-column: span 2 }
+.v3 article.wide .photo { aspect-ratio: 546 / 331 }
+/* Search results may leave a gap before a wide card, the next card fills it. */
+.v3 section { grid-auto-flow: dense }
+
 /* js/catalog-scroll.js sets data-promo on the first scroll, so nothing animates on load. */
-.v3 .promotions { background: #fa5703 }
+.v3 .promotions { background: #fa5703; border-radius: 0 0 44rem 44rem }
 .v3 .promo-slides { bottom: auto; height: var(--promo-full) }
-.v3 .promo-slide img { height: calc(var(--promo-full) - 5rem) }
+/* Three layers of a banner: background, food, text. js/promo-transition.js moves them. */
+.v3 .promo-slides { isolation: isolate }
+.v3 .promo-slide img { position: absolute; top: 5rem; left: 0; height: calc(var(--promo-full) - 5rem) }
+.v3 .promo-slide img:first-child { top: 0; height: 100%; object-fit: fill }
+.v3 .promo-slide img:nth-child(2) { transform-origin: 0 100% }
 .v3 main[data-promo=compact] { --promo-height: 112rem }
 .v3 [data-promo=compact] :is(.promo-slides, .promo-dots) { opacity: 0; visibility: hidden }
 .v3 [data-promo=compact] .promo-dot span::before { animation-play-state: paused }

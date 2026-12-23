@@ -10,10 +10,17 @@ export const useModalDish = version !== 1;
 export const useProductCard = version === 3;
 // V3 catalog: the promo header collapses on scroll and a back-to-top button appears.
 export const useCollapsingPromo = version === 3;
+// V3 banners are split into background, food and text, each layer moves on its own.
+export const useLayeredPromo = version === 3;
+// V3 search opens its own keyboard, a kiosk browser may have none.
+export const useSearchKeyboard = version === 3;
 export const useHorizontalMenu = version === 2;
 export const useModalCart = version === 2;
 // V3 offers loyalty points between the cart and the checkout page.
 export const useBonusStep = version === 3;
+// Only the V3 catalog has the sets and the cards two columns wide.
+export const useSets = version === 3;
+export const useWideCards = version === 3;
 
 const query = version === 1 ? '' : '?v=' + version;
 export const catalogUrl = 'catalog.html' + query;

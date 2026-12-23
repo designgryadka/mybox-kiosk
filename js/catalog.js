@@ -1,11 +1,12 @@
 import {mountPromotions} from './promotions.js';
 import {mountCatalogScroll} from './catalog-scroll.js';
+import {mountSearchKeyboard} from './search-keyboard.js';
 import { rolls } from './rolls.js';
 import { readCart, saveCart, totals, meal, rubles } from './cart-data.js';
 import { openDish } from './dish.js';
-import { categories, sections, cardOffers } from './catalog-data.js';
+import { categories, sections, cardOffers, wideCards, allAvailable } from './catalog-data.js';
 
-import {version, usePromoHeader, useModalDish, useModalCart, useCollapsingPromo, cartUrl, homeUrl} from './version.js';
+import {version, usePromoHeader, useModalDish, useModalCart, useCollapsingPromo, useSearchKeyboard, cartUrl, homeUrl} from './version.js';
 document.querySelector('main > a').href = homeUrl;
 document.body.classList.add('v' + version);
 document.body.classList.toggle('modal-products', useModalDish);
@@ -31,6 +32,8 @@ const cards = [];
 const groups = [];
 const template = document.querySelector('#product');
 
+const isAvailable = name => allAvailable || !rolls[name].unavailable;
+
 function image(name) {
   const img = new Image();
   img.src = path(name);
@@ -48,8 +51,8 @@ function updateBasket() {
   document.querySelector('.thumbnails').replaceChildren(...previews);
   document.querySelector('.basket output').textContent = rubles(totals(cart).price);
   for (const {card, name} of cards) {
+    if (!isAvailable(name)) continue;
     const count = cart.lines[name]?.count ?? 0;
-    if (rolls[name].unavailable) continue;
     card.querySelector('output').textContent = count || '';
     card.classList.toggle('selected', count > 0);
   }
@@ -66,7 +69,7 @@ function changeLine(name, item) {
 }
 
 function applyCardOffer(card, name, product) {
-  const {isNew, sale} = cardOffers[name] ?? {};
+  const {isNew, sale, value} = cardOffers[name] ?? {};
   card.querySelector('strong').replaceWith(document.querySelector('#card-price').content.cloneNode(true));
   const tags = document.querySelector('#card-tags').content.firstElementChild.cloneNode(true);
   if (!isNew && product.badge !== 'NEW') tags.querySelector('.tag-new').remove();
@@ -74,10 +77,12 @@ function applyCardOffer(card, name, product) {
     const previous = card.querySelector('del');
     previous.textContent = rubles(Math.round(product.price / 0.9));
     previous.hidden = false;
-  } else {
-    tags.querySelector('.tag-sale').remove();
-    tags.querySelector('.tag-value').remove();
-  }
+  } else tags.querySelector('.tag-sale').remove();
+  const benefit = tags.querySelector('.tag-value');
+  if (value) {
+    benefit.src = `assets/catalog/card/value${value}.svg`;
+    benefit.alt = `Выгода ${value}%`;
+  } else if (!sale) benefit.remove();
   if (tags.childElementCount) card.querySelector('.photo').append(tags);
 }
 
@@ -85,7 +90,8 @@ function makeProduct(name) {
   const card = template.content.firstElementChild.cloneNode(true);
   cards.push({name, card});
   const product = rolls[name];
-  card.querySelector('img').src = product.photo;
+  card.querySelector('img').src = wideCards[name] ?? product.photo;
+  card.classList.toggle('wide', name in wideCards);
   const open = card.querySelector('.open-dish');
   open.textContent = product.name;
   open.onclick = () => {
@@ -101,7 +107,7 @@ function makeProduct(name) {
     if (product.badge) card.querySelector('.photo').dataset.badge = product.badge;
   }
   card.querySelector('strong').textContent = rubles(product.price);
-  if (product.unavailable) {
+  if (!isAvailable(name)) {
     open.disabled = true;
     card.querySelector('.counter').remove();
     card.querySelector('.unavailable').hidden = false;
@@ -159,6 +165,7 @@ function filter() {
   menu.scrollTop = 0;
 }
 search.addEventListener('input', filter);
+if (useSearchKeyboard) mountSearchKeyboard(document.querySelector('main.catalog'), search);
 
 categories.forEach(([title, name, target], i) => {
   const button = document.createElement('button');

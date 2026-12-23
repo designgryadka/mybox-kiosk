@@ -8,14 +8,15 @@
   top: 1139rem;
   width: 238rem;
   height: 157rem;
-  background: linear-gradient(#ffe1c7, #ffddbd);
+  background: linear-gradient(#ffe8d5, #ffe8d4);
 }
 .number-step .bar { padding: 37rem 28rem }
-.number-step .language { top: 24rem; right: 23rem; width: 122rem }
+.number-step .language { top: 24rem; right: 23rem; width: 122rem; padding-left: 48rem }
+.number-step .language img { left: -28rem }
 .keypad {
   position: absolute;
   left: 219.36rem;
-  top: 787.5rem;
+  top: 809.5rem;
   display: grid;
   grid-template-columns: repeat(3, 179.55rem);
   gap: 40rem 52rem;
@@ -24,11 +25,12 @@
   width: 100%;
   height: 179.55rem;
   border-radius: 50%;
-  background: #fff6;
-  box-shadow: inset -1rem 1rem 1rem #fff9, inset 1rem -1rem 1rem #fff9;
+  background: #ffffffe6;
+  box-shadow: 0 4rem 7rem #2f190a14;
+  transition: background 200ms;
   font: 500 72rem/1 Inter, sans-serif;
 }
-.keypad > i { opacity: .35; background: #ffffff42 }
+.keypad > i { visibility: hidden }
 .keypad .erase { display: grid; place-items: center }
 .keypad .erase::before {
   content: "";
@@ -38,18 +40,17 @@
   mask: url("../assets/cart/erase.svg") center / 100% 100% no-repeat;
   transition: background 200ms;
 }
-.keypad .erase:disabled { opacity: 1; cursor: default }
-.keypad .erase:disabled::before { background: #adadad }
-.catalog .keypad button:enabled:active { opacity: 1; background-color: white }
-.number-step footer { height: 154rem; mask-image: linear-gradient(transparent, black 20%) }
+.keypad .erase:disabled { opacity: 1; background: #ffffff4d; cursor: default }
+.keypad .erase:disabled::before { background: #e8d7c7 }
+.number-step footer { height: 154rem }
 .cart.number-step footer :is(a,.back) { left: 32rem }
 
-/* SMS code window. Figma 412:20546. */
+/* SMS code window. Figma 424:22420 and 424:22527. */
 .sms { position: fixed; inset: 0; max-width: none; max-height: none; margin: auto; padding: 0; border-radius: 0; outline: none }
-.sms-title { position: absolute; left: 228rem; top: 219rem; width: 624rem; text-align: center }
+.sms-title { position: absolute; left: 228rem; top: 207rem; width: 624rem; text-align: center }
 .sms-title h2 { margin: 0; font: 500 64rem/76rem Juneau }
 .sms-title p { margin-top: 24rem; font: 400 32rem/38rem Juneau; color: #71717b; text-wrap: balance }
-.cells { position: absolute; left: 219rem; top: 551rem; display: flex; gap: 12rem; width: 642rem }
+.cells { position: absolute; left: 219rem; top: 539rem; display: flex; gap: 12rem; width: 642rem }
 .cells i {
   flex: 1;
   display: grid;
@@ -57,16 +58,15 @@
   height: 170rem;
   border: 2rem solid #d4d4d8;
   border-radius: 32rem;
-  background: #ffffff08;
-  font: 500 48rem/1 Juneau;
+  background: white;
+  font: 500 56rem/1 Juneau;
 }
 .cells .current { border-color: #f60; background: #fff7f0 }
 .cells .current::before { content: ""; width: 3rem; height: 43rem; border-radius: 1.5rem; background: #f60; animation: caret 1s steps(1) infinite }
 @keyframes caret { 50% { opacity: 0 } }
-.sms .keypad { top: 777.5rem }
-.sms footer { pointer-events: auto; background: none; backdrop-filter: none; mask-image: none }
+.sms footer { pointer-events: auto }
 .sms .resend { width: 440rem }
 @media (prefers-reduced-motion: reduce) {
-  .keypad .erase::before { transition: none }
+  .keypad > *, .keypad .erase::before { transition: none }
   .cells .current::before { animation: none }
 }

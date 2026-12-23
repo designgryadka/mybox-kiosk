@@ -1,0 +1,28 @@
+/* V3 footers: the page behind the buttons is blurred, without darkening. Figma 219:20373.
+   The blur grows towards the bottom edge, CSS has no progressive blur, so two masked layers add up.
+   The filters and masks stay off the footer itself: there they would fade the buttons too. */
+:is(.v3, .checkout-page, .number-step, .payment) footer {
+  isolation: isolate;
+  background: none;
+  backdrop-filter: none;
+  mask-image: none;
+}
+:is(.v3, .checkout-page, .number-step, .payment) footer::before,
+:is(.v3, .checkout-page, .number-step, .payment) footer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+:is(.v3, .checkout-page, .number-step, .payment) footer::before {
+  backdrop-filter: blur(4rem);
+  mask-image: linear-gradient(transparent, black 30%);
+}
+:is(.v3, .checkout-page, .number-step, .payment) footer::after {
+  background: #f4f4f53d;
+  backdrop-filter: blur(12rem);
+  mask-image: linear-gradient(transparent 10%, black 60%);
+}
+/* Limits the blur to the card itself, otherwise the dimmed page smudges its rounded corners. */
+.v3 #dish.wok-modal { will-change: filter }

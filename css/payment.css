@@ -1,10 +1,57 @@
-/* V3 payment. Figma 320:40687 by card and 330:41218 by QR code. */
+/* V3 payment. Figma 427:25415 by card and 427:23334 by QR code. */
+.payment { background: #f4f4f5 }
 .payment .bar { padding: 37rem 28rem }
-.payment .language { top: 24rem; right: 23rem; width: 122rem }
-.amount { position: absolute; top: 300rem; width: 100%; text-align: center }
-.amount h1 { margin: 0; font: 500 160rem/191rem Juneau; color: #ff6900 }
-.amount p { margin-top: -12rem; font: 400 32rem/38rem Juneau; color: #71717b }
-.method { position: absolute; left: 53rem; top: 637rem; width: 973rem }
-.method.qr { left: 221rem; top: 737rem; width: 638rem }
-.payment footer { height: 138rem; padding: 24rem; background: none; backdrop-filter: none; mask-image: none }
-.payment .change { width: 587rem; margin-left: auto; box-shadow: inset 0 .645rem .645rem #ffffff40, inset 0 2.741rem 2.741rem #ffffff40 }
+.payment .language { top: 24rem; right: 23rem; width: 122rem; padding-left: 48rem }
+.payment .language img { left: -28rem }
+
+/* Figma 427:25477 before and 427:25498 after the photos slide apart. */
+.photos { position: absolute; top: 217rem; width: 100%; display: flex; justify-content: center; isolation: isolate }
+.photos img {
+  --step: 120rem;
+  position: relative;
+  width: 160rem;
+  height: 160rem;
+  object-fit: cover;
+  border-radius: 40rem;
+  background: white;
+  /* Unlike a border, the outline lies on top of the photo. */
+  outline: 2rem solid #fff9;
+  outline-offset: -2rem;
+  animation: spread 650ms cubic-bezier(.22, .75, .24, 1) 200ms both paused;
+}
+.photos img + img { margin-left: -40rem }
+.photos img:not(:last-child) { box-shadow: 2rem 0 4rem #0000000f, 7rem 0 7rem #0000000d, 16rem 0 10rem #00000008, 29rem 0 12rem #00000003 }
+.photos.spread img { animation-play-state: running }
+@keyframes spread {
+  from { transform: translateX(calc(var(--from-center) * -1 * var(--step))) }
+}
+/* The pile shows only the top photo, the rest appear on the way out. */
+.photos img + img { animation-name: spread, appear }
+@keyframes appear {
+  from { opacity: 0 }
+  25% { opacity: 1 }
+}
+
+.payment-card {
+  position: absolute;
+  left: 108rem;
+  top: 1047rem;
+  width: 864rem;
+  transform: translateY(-50%);
+  padding: 120rem 0;
+  border-radius: 100rem;
+  background: white;
+  box-shadow: 0 40rem 120rem #12151f1f;
+  text-align: center;
+}
+.payment-card p { margin: 0; font: 400 32rem/38rem Juneau; color: #71717b; white-space: pre-line }
+.payment-card h1 { margin: -12rem 0 80rem; font: 500 160rem/191rem Juneau; color: #ff6900; white-space: nowrap }
+.terminal, .qr { display: block; margin: 0 auto 80rem }
+.terminal { width: 544rem; height: 544rem }
+.qr { width: 500rem; height: 500rem }
+
+.payment footer { height: 154rem; padding: 32rem; justify-content: center }
+.payment .change { width: 521rem }
+@media (prefers-reduced-motion: reduce) {
+  .photos img { animation: none }
+}

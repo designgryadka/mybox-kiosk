@@ -1,11 +1,11 @@
-/* V3 loyalty step between the cart and the checkout. Figma 406:20108 and 408:20189. */
+/* V3 loyalty step between the cart and the checkout. Figma 424:21683, 424:22120 and 424:21764. */
 /* The video has a white background, multiply blends it into the page. */
-.coin { position: absolute; left: 380rem; top: 148rem; width: 327rem; height: 327rem; mix-blend-mode: multiply }
-.bonus-title { position: absolute; top: 453.5rem; width: 100%; text-align: center }
+.coin { position: absolute; left: 380rem; top: 108rem; width: 327rem; height: 327rem; mix-blend-mode: multiply }
+.bonus-title { position: absolute; top: 431.5rem; width: 100%; text-align: center }
 .bonus-title h1 { margin: 0; font: 500 64rem/76rem Juneau }
 .reward { color: #ff6900 }
 .bonus-title p { margin-top: 8rem; font: 400 32rem/38rem Juneau; color: #71717b }
-.phone { position: absolute; left: 0; top: 655.5rem; width: 100%; height: 76rem; font: 400 64rem/76rem Juneau; color: #9f9fa9 }
+.phone { position: absolute; left: 0; top: 633.5rem; width: 100%; height: 76rem; font: 400 64rem/76rem Juneau; color: #9f9fa9 }
 /* Plain centred text that gives every glyph its place, kerning included. */
 .phone-ruler { position: absolute; width: 100%; text-align: center; white-space: pre; visibility: hidden }
 .glyph {
