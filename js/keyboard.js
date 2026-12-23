@@ -1,3 +1,4 @@
+export const russian = ['ЙЦУКЕНГШЩЗХЪ', 'ФЫВАПРОЛДЖЭ', 'ЯЧСМИТЬБЮ⌫', ' '];
 export const letters = ['1234567890', 'QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM⌫'];
 
 // Fills the root with rows of keys that type into the field at the caret.
@@ -11,6 +12,9 @@ export function createKeyboard(root, field, rows, typed = key => key) {
       if (erase) {
         key.ariaLabel = 'Удалить символ';
         key.className = 'erase';
+      } else if (label === ' ') {
+        key.textContent = 'Пробел';
+        key.className = 'space';
       } else key.textContent = label;
       key.onclick = () => {
         const start = field.selectionStart;

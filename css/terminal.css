@@ -1,0 +1,36 @@
+/* V3 sizes for the 15.6" terminal, 1rem is 0.18 mm there: touch targets from 13 mm, text from 24.
+   They differ from Figma, see "Расхождения с Figma" in PROJECT_CONTEXT.md. */
+
+/* Catalog tile: the counter is as high as the plus button it grows from. */
+.v3 article .counter { height: 80rem; border-radius: 40rem; font-size: 32rem }
+.v3 article .counter button { width: 80rem; height: 80rem }
+.v3 article:not(.selected) .plus { background-size: 36rem }
+.v3 article.selected .counter button { background-size: 32rem }
+.v3 article small { font-size: 24rem; line-height: 28rem }
+.v3 article del { font-size: 24rem; line-height: 26rem }
+.v3 .unavailable { font-size: 24rem }
+/* The discount tag moves up so the wider counter does not cover it. */
+.v3 article.selected .tag-value { bottom: 104rem }
+/* The longest one-word category needs the extra width. */
+.v3 nav { padding-inline: 16rem }
+.v3 nav button { width: 173rem; font-size: 24rem; line-height: 26rem }
+
+/* Dish card. */
+.v3 .wok-content .facts, .v3 .noodles small { font-size: 24rem; line-height: 28rem }
+.v3 .wok-content dl { font-size: 24rem; line-height: 28rem }
+.v3 .wok-content dd { font-size: 24rem; line-height: 30rem }
+.v3 .noodles label { height: 304rem; font-size: 24rem }
+.v3 .wok-content .extra { height: 324rem }
+.v3 #dish .pick { font-size: 24rem }
+.v3 .wok-content .pick span { line-height: 26rem }
+.v3 .wok-content .pick b { font-size: 24rem; line-height: 26rem }
+.v3 #dish .extra .stepper { height: 76rem; font-size: 32rem }
+.v3 #dish .extra .stepper button { width: 76rem; background-size: 32rem }
+.v3 .wok-content .exclusions { gap: 16rem }
+.v3 #dish .exclusions button { min-width: 160rem; height: 76rem; padding: 0 32rem; font-size: 24rem }
+.v3 .exclusions [aria-pressed=true]::after { inset: 22rem 32rem }
+
+/* Basket. */
+.v3 .details small { font-size: 24rem; line-height: 28rem }
+.v3 .side .adjust { width: 225rem; height: 76rem; font-size: 32rem }
+.v3 .side .adjust button { width: 76rem; background-size: 32rem }
