@@ -7,6 +7,9 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/slide-progress.css">
   <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <!-- Builds the page before it is first shown, so the entrance does not flicker. -->
+  <script type="module" src="js/home.js" blocking="render"></script>
 </head>
 <body>
   <main class="kiosk home">
@@ -51,6 +54,5 @@
     <button class="menu-trigger" data-order>Открыть меню</button>
     <p id="status" role="status"></p>
   </main>
-  <script type="module" src="js/home.js"></script>
 </body>
 </html>

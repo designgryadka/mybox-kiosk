@@ -1,3 +1,4 @@
+import './motion.js';
 import './home-link.js';
 import {readCart, saveCart, totals, rubles} from './cart-data.js';
 import {cartUrl, catalogUrl, loginUrl, paymentUrl} from './version.js';

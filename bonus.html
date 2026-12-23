@@ -10,6 +10,9 @@
   <link rel="stylesheet" href="css/number-step.css">
   <link rel="stylesheet" href="css/bonus.css">
   <link rel="stylesheet" href="css/footer-blur.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <!-- Builds the page before it is first shown, so the entrance does not flicker. -->
+  <script type="module" src="js/bonus.js" blocking="render"></script>
 </head>
 <body>
   <main class="kiosk catalog cart number-step bonus">
@@ -31,6 +34,5 @@
       <button type="button" class="confirm orange">Подтвердить</button>
     </footer>
   </main>
-  <script type="module" src="js/bonus.js"></script>
 </body>
 </html>

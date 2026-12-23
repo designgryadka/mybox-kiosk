@@ -1,4 +1,5 @@
 import './home-link.js';
+import {roll, bump, fold} from './motion.js';
 import {accompaniments} from './dish-options.js';
 import {extras, noodleNames} from './catalog-data.js';
 import {readCart, saveCart, meal, totals, sides, unitPrice, rubles} from './cart-data.js';
@@ -46,8 +47,10 @@ function controls(parent, name, initial, change) {
   minus.ariaLabel = 'Уменьшить: ' + name;
   plus.ariaLabel = 'Увеличить: ' + name;
   let current = initial;
+  let shown = initial;
   function draw() {
-    box.querySelector('output').value = current;
+    roll(box.querySelector('output'), current, current > shown);
+    shown = current;
     minus.disabled = !current;
     parent.classList.toggle('active', current > 0);
   }
@@ -56,6 +59,7 @@ function controls(parent, name, initial, change) {
     change(current);
     draw();
     refresh();
+    bump(find('.checkout'));
   }
   minus.onclick = () => adjust(-1);
   plus.onclick = () => adjust(1);
@@ -88,7 +92,7 @@ function render() {
       if (count) line.count = count;
       else {
         delete cart.lines[id];
-        row.remove();
+        fold(row);
       }
     });
     find('.lines').append(row);

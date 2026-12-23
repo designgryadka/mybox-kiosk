@@ -1,3 +1,4 @@
+import './motion.js';
 import './home-link.js';
 import {homeUrl} from './version.js';
 import {resetOrder} from './cart-data.js';

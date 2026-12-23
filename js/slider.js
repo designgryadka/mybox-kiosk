@@ -15,8 +15,11 @@ export function startSlider(root, slides, dots, duration = config.dwell) {
     slide.hidden = false;
     if (previous) {
       dots.children[current].removeAttribute('aria-current');
-      for (const animation of slides.getAnimations({subtree: true})) animation.cancel();
-      for (const layer of slides.children) layer.hidden = layer !== previous && layer !== slide;
+      for (const layer of slides.children) {
+        // Only the slides themselves, the words inside have their own entrance.
+        for (const animation of layer.getAnimations()) animation.cancel();
+        layer.hidden = layer !== previous && layer !== slide;
+      }
       if (reduced.matches) previous.hidden = true;
       else {
         const motion = {duration: 450, easing: 'ease-in-out'};
