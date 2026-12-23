@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MYBOX — Заказ принят</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/catalog.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/payment.css">
+  <link rel="stylesheet" href="css/done.css">
+</head>
+<body>
+  <main class="kiosk catalog cart payment done">
+    <div class="bar">
+      <a class="home-link" aria-label="На первый экран"><img src="assets/images/Logo.svg" alt="MYBOX"></a>
+      <div class="language"><img src="assets/images/country.svg" alt="">RU</div>
+    </div>
+    <div class="pager-card">
+      <div class="accepted">
+        <h1>Отлично! Мы уже начали готовить заказ</h1>
+        <p>Теперь возьми пейджер,<br>чтобы узнать когда он будет готов</p>
+      </div>
+      <div class="pager-number">
+        <b>318</b>
+        <p>Номер твоего пейджера.<br>Он запищит, когда заказ будет готов.</p>
+      </div>
+      <img class="pager" src="assets/done/pager.webp" alt="">
+    </div>
+    <section class="in-app">
+      <div>
+        <b>SM9436318</b>
+        <p>Номер твоего заказа<br>в приложении</p>
+      </div>
+      <img src="assets/done/qr.webp" alt="QR-код для перехода в приложение">
+      <button type="button" class="new-order"><span>Новый заказ</span></button>
+    </section>
+  </main>
+  <script type="module" src="js/done.js"></script>
+</body>
+</html>

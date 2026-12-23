@@ -46,7 +46,8 @@
 }
 .payment-card p { margin: 0; font: 400 32rem/38rem Juneau; color: #71717b; white-space: pre-line }
 .payment-card h1 { margin: -12rem 0 80rem; font: 500 160rem/191rem Juneau; color: #ff6900; white-space: nowrap }
-.terminal, .qr { display: block; margin: 0 auto 80rem }
+.paid { display: block; margin: 0 auto 80rem; background: none }
+.terminal, .qr { display: block }
 .terminal { width: 544rem; height: 544rem }
 .qr { width: 500rem; height: 500rem }
 

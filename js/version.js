@@ -30,5 +30,6 @@ export const bonusUrl = 'bonus.html' + query;
 export const loginUrl = bonusUrl + '&login=1';
 export const checkoutUrl = 'checkout.html' + query;
 export const paymentUrl = 'payment.html' + query;
+export const doneUrl = 'done.html' + query;
 export const homeUrl = version === 3 ? '/v3' : version === 2 ? 'video.html' : 'index.html';
 export const cartKey = 'mybox.cart.v' + version;

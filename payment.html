@@ -20,9 +20,11 @@
     <div class="payment-card">
       <p>Сумма к оплате:</p>
       <h1></h1>
-      <video class="terminal" muted loop playsinline aria-hidden="true" hidden
-        src="assets/payment/terminal.webm" poster="assets/payment/terminal.webp" preload="none"></video>
-      <img class="qr" src="assets/payment/qr.webp" alt="Qr-код для оплаты" hidden>
+      <button type="button" class="paid" aria-label="Оплатить">
+        <video class="terminal" muted loop playsinline aria-hidden="true" hidden
+          src="assets/payment/terminal.webm" poster="assets/payment/terminal.webp" preload="none"></video>
+        <img class="qr" src="assets/payment/qr.webp" alt="" hidden>
+      </button>
       <p class="hint"></p>
     </div>
     <footer><button type="button" class="change tonal">Изменить способ оплаты</button></footer>

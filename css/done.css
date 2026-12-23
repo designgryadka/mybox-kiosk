@@ -1,0 +1,77 @@
+/* V3 order accepted. Figma 451:26771, 5 seconds later it turns into 451:27750. */
+.done {
+  --switch-at: 5s;
+  --switch: 900ms cubic-bezier(.65, 0, .2, 1) var(--switch-at) both;
+  --loader: 10s;
+}
+.pager-card {
+  position: absolute;
+  left: 108rem;
+  top: 282rem;
+  width: 864rem;
+  height: 1000rem;
+  overflow: hidden;
+  border-radius: 100rem;
+  background: white;
+  box-shadow: 0 40rem 120rem #12151f1f;
+  text-align: center;
+}
+.pager-card p { font: 400 32rem/38rem Juneau; color: #71717b }
+.accepted, .pager-number { position: absolute; left: 64rem; width: 736rem }
+.accepted { top: 120rem; animation: accepted-out 350ms ease-in var(--switch-at) both }
+.accepted h1 { margin: 0 0 12rem; font: 500 64rem/76rem Juneau }
+.pager-number { top: 60rem; animation: number-in 600ms cubic-bezier(.22, .75, .24, 1) calc(var(--switch-at) + 300ms) both }
+.pager-number b { display: block; height: 324rem; font: 500 300rem/358rem Juneau; color: #ff6900 }
+/* The pager shrinks from 698 to 572 and stays at the bottom edge of the card. */
+.pager {
+  position: absolute;
+  left: 83rem;
+  bottom: 0;
+  width: 698rem;
+  height: 560rem;
+  transform-origin: bottom;
+  animation: pager-shrink var(--switch);
+}
+@keyframes accepted-out {
+  to { opacity: 0; visibility: hidden; transform: translateY(-40rem) }
+}
+@keyframes number-in {
+  from { opacity: 0; visibility: hidden; transform: translateY(40rem) scale(.9) }
+}
+@keyframes pager-shrink {
+  to { transform: scale(.8195) }
+}
+
+.in-app { position: absolute; inset: 1381rem 0 0; background: var(--orange); color: white }
+.in-app div { position: absolute; left: 144rem; top: 127rem }
+.in-app b { display: block; font: 500 72rem/86rem Juneau }
+.in-app p { margin-top: 8rem; font: 400 32rem/30rem Juneau }
+.in-app > img { position: absolute; left: 607rem; top: 40rem; width: 329rem }
+.new-order {
+  position: absolute;
+  left: 320rem;
+  top: 399rem;
+  width: 440rem;
+  height: 100rem;
+  overflow: hidden;
+  border-radius: 999rem;
+  background: black;
+  font: 500 32rem/32rem Juneau;
+}
+.new-order::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, white, #fff9);
+  opacity: .3;
+  transform-origin: left;
+  animation: new-order-time var(--loader) linear both;
+}
+.new-order span { position: relative }
+@keyframes new-order-time {
+  from { transform: scaleX(0) }
+}
+/* The second screen still appears, without the movement on the way. */
+@media (prefers-reduced-motion: reduce) {
+  .accepted, .pager-number, .pager { animation-duration: 1ms; animation-delay: var(--switch-at) }
+}
