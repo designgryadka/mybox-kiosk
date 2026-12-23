@@ -32,6 +32,12 @@ export function forgetCustomer() {
   saveCart(cart);
 }
 
+// Forgets the whole paid order: dishes, promo code, customer, service and payment.
+// The empty cart is saved, a missing one would bring the demo dishes back.
+export function resetOrder() {
+  saveCart({lines: {}, sides: {}, promo: ''});
+}
+
 // Refreshing any page signs the customer out, moving between pages does not.
 if (performance.getEntriesByType('navigation')[0]?.type === 'reload') forgetCustomer();
 
