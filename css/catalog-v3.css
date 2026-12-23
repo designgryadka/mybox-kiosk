@@ -47,6 +47,10 @@
 /* Search results may leave a gap before a wide card, the next card fills it. */
 .v3 section { grid-auto-flow: dense }
 
+/* Spacing 464:9238: 32 px above the first title, 20 px between a title and its cards. */
+.v3 .menu { padding-top: 32rem }
+.v3 .menu h2 { margin-bottom: -12rem } /* The rows of the grid are 32 px apart. */
+
 /* js/catalog-scroll.js sets data-promo on the first scroll, so nothing animates on load. */
 .v3 main[data-promo=compact] { --promo-height: 92rem }
 .v3 [data-promo=compact] .banner-strip { opacity: 0; visibility: hidden; transform: translateY(-48rem) }
