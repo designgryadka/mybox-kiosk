@@ -10,16 +10,9 @@
 }
 .checkout-scroll::-webkit-scrollbar { display: none }
 .scene { position: absolute; inset: 0 0 auto; height: 700rem; overflow: hidden; background: url("../assets/checkout/scene.webp") 0 0 / 100% 100% }
-.scene img { position: absolute }
 /* The snow melts away before the white ground and the customer's name. */
 .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(black 60%, transparent 84%) }
-.mascot { left: 209rem; top: 150rem; width: 661rem }
-.mascot-left { left: 0; top: 247rem; width: 238rem }
-.mascot-right { left: 849rem; top: 247rem; width: 231rem }
-.guest .mascot { left: 220rem }
-.guest .mascot-left { left: -2rem }
-.guest .mascot-right { left: 890rem }
-.scene p { position: absolute; top: 114rem; width: 100%; text-align: center; font: 500 24rem/29rem Juneau; color: #9f9fa9 }
+.mascot { position: absolute; left: 209rem; top: 150rem; width: 661rem }
 .checkout-page .bar { position: relative; height: 595rem; padding: 39rem 28rem }
 .checkout-page .home-link img { mask: url("../assets/home/mask.svg") center / contain no-repeat }
 .checkout-page .language { top: 24rem; right: 23rem; width: 122rem; padding-left: 48rem; overflow: hidden; color: white; box-shadow: inset 0 0 1rem #fffa }
@@ -104,7 +97,7 @@
 .spend[aria-checked=true] i { background: #ff6900 }
 .spend[aria-checked=true] i::before { background: white; transform: translateX(68rem) }
 .spend b { display: block; font: 500 36rem/32rem Juneau }
-.spend small { display: block; margin-top: 8rem; font: 400 28rem/33rem Juneau; opacity: .6 }
+.spend small { display: block; margin-top: 8rem; font: 400 22rem/25rem Juneau; opacity: .6 }
 .checkout-page .receipts { display: flex; gap: 20rem; margin-top: 50rem }
 .receipts label {
   flex: none;
