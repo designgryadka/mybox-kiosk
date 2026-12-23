@@ -1,5 +1,5 @@
-// Falling snow on the checkout sky. Two canvases, one behind the mascots and a
-// sparse one in front of them, take the place of the flakes drawn in the design.
+// Falling snow on the checkout sky. Two canvases, one behind the mascot and a
+// sparse one in front of it, take the place of the flakes drawn in the design.
 const layers = [
   {canvas: '.snow-back', count: 130, size: [2, 13], speed: [14, 34], opacity: [.45, .9]},
   {canvas: '.snow-front', count: 16, size: [9, 20], speed: [38, 60], opacity: [.6, .95]}
