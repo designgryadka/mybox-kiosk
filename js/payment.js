@@ -1,11 +1,13 @@
 import './home-link.js';
 import {meal, readCart, totals, rubles} from './cart-data.js';
-import {catalogUrl, checkoutUrl} from './version.js';
+import {catalogUrl, checkoutUrl, doneUrl} from './version.js';
 import {goBack} from './back-link.js';
 
 const find = selector => document.querySelector(selector);
 // The row on the page has room for five dishes.
 const maxPhotos = 5;
+// There is no real payment yet: it succeeds by itself or with a tap on the picture.
+const paymentTime = 10000;
 
 const cart = readCart();
 const {count, price} = totals(cart);
@@ -45,4 +47,18 @@ find('.payment-card h1').textContent = rubles(price).replace(/\s₽/, '₽');
 if (cart.payment === 'qr') showQr();
 else showCard();
 showPhotos();
-find('.change').onclick = () => goBack(checkoutUrl);
+
+// Replaces the history entry, a paid order has no way back to the payment.
+const finish = () => location.replace(doneUrl);
+let timer;
+const wait = () => {
+  clearTimeout(timer);
+  if (count) timer = setTimeout(finish, paymentTime);
+};
+find('.paid').onclick = finish;
+find('.change').onclick = () => {
+  clearTimeout(timer);
+  goBack(checkoutUrl);
+};
+// A page restored from the history counts the time anew.
+addEventListener('pageshow', wait);
