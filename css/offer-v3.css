@@ -28,7 +28,6 @@
 .v3 .offer-conditions b { padding: 8rem 0; font: 700 40rem/48rem Juneau, sans-serif; text-align: center }
 .v3 .offer-conditions hr { width: 100%; margin: 6rem 0; border: none; border-top: 1rem solid #d4d4d8 }
 .v3 .offer-conditions small { font-size: inherit; color: #71717b }
-.v3 .offer-link { display: block; width: 320rem; height: 320rem; margin: 40rem auto 0 }
 
 .v3 .offer footer { height: 140rem }
 .v3 .offer:not(.long) footer { display: none }

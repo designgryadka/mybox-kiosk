@@ -18,7 +18,6 @@ dialog.innerHTML = `
       <h2></h2>
       <div class="shelf"></div>
       <div class="offer-conditions"></div>
-      <img class="offer-link" alt="QR-код страницы акции на mybox.ru">
     </div>
   </div>
   <footer></footer>`;
@@ -47,7 +46,6 @@ function productTile(product) {
 export function openOffer(name) {
   const {title, date, description, productsTitle, products = [], conditions = ''} = offers[name];
   find('.offer-hero').src = heroUrl(name);
-  find('.offer-link').src = `assets/offer/qr/${name}.svg`;
   find('h1').textContent = title;
   find('.offer-date').hidden = !date;
   find('.offer-date').textContent = date ? `Срок действия акции — до ${date}` : '';
