@@ -1,7 +1,9 @@
-// Sets from mybox.ru/stroitel, 23.12.2026. The site descriptions are left out on purpose.
+import {setDetails} from './set-details.js';
+
+// Sets from mybox.ru/stroitel, 23.12.2026.
 function set(photo, name, pieces, grams, price, options = {}) {
-  return { name, portion: `${pieces} шт / ${grams} г`, price, description: '',
-    photo: `assets/catalog/webp/sets/${photo}.webp`, ...options };
+  return { name, portion: `${pieces} шт / ${grams} г`, price,
+    photo: `assets/catalog/webp/sets/${photo}.webp`, ...setDetails[photo], ...options };
 }
 
 export const sets = {

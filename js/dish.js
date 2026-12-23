@@ -1,6 +1,7 @@
 import {accompaniments, ingredients} from './dish-options.js';
 import {useModalDish, useProductCard} from './version.js';
 import { rolls } from './rolls.js';
+import {renderSet} from './set-card.js';
 import { unitPrice, rubles } from './cart-data.js';
 import { extras, extraPrice, exclusions } from './catalog-data.js';
 
@@ -106,9 +107,15 @@ export function openDish(item, onSave) {
     if (!content.childElementCount) {
       content.append(document.querySelector(useProductCard ? '#product-details' : '#wok-details').content.cloneNode(true));
     }
-    if (useProductCard) content.querySelector('.food-info').hidden = !product.noodles;
+    if (useProductCard) {
+      content.querySelector('.food-info').hidden = !product.ingredients;
+      content.querySelector('.food-ingredients').textContent = product.ingredients;
+      content.querySelector('.food-allergens').textContent = product.allergens;
+      for (const block of content.querySelectorAll('.set-options')) block.hidden = !product.contents;
+      if (product.contents) renderSet(content, product.contents, accessories, refresh);
+    }
     content.querySelector('.wok-options').hidden = !product.noodles;
-    content.querySelector('.roll-options').hidden = !!product.noodles && !useProductCard;
+    content.querySelector('.roll-options').hidden = !!product.contents || !!product.noodles && !useProductCard;
     if (product.noodles) {
       for (const radio of content.querySelectorAll('input')) {
         radio.checked = radio.value === (item.noodle ?? 'egg');
@@ -154,7 +161,7 @@ export function openDish(item, onSave) {
   content.querySelector('h1').textContent = product.name;
   content.querySelector('.facts').textContent = product.portion;
   content.querySelector('.dish-body p').textContent = product.description;
-  if (product.noodles) {
+  if (product.calories) {
     const calories = document.createElement('span');
     calories.textContent = product.calories;
     const icon = new Image();
@@ -188,6 +195,7 @@ export function openDish(item, onSave) {
   dish.showModal();
   content.scrollTop = 0;
   if (sides) sides.scrollLeft = 0;
+  for (const shelf of content.querySelectorAll('.shelf')) shelf.scrollLeft = 0;
   gallery.scrollLeft = 0;
   if (!wok) content.querySelector('.extras').scrollLeft = 0;
 }

@@ -12,7 +12,9 @@ export const rolls = {
     description: 'Нежная курочка в сладко-солёном терияки с овощами — любимая классика в азиатском стиле.',
     photo: 'assets/dish/wok.webp', noodles: true,
     calories: '254.8 ккал',
-    ...(useProductCard && {portion: '1 шт / 317 г', calories: '199.56ккал', cardPhoto: 'assets/dish/wok-card.webp'})
+    ...(useProductCard && {portion: '1 шт / 317 г', calories: '199.56ккал', cardPhoto: 'assets/dish/wok-card.webp',
+      ingredients: 'вода, соус рыбный, соус Терияки, кабачок, капуста пекинская, мука пшеничная, морковь, курица, соль, лук репчатый, фасоль стручковая, кунжут белый, чеснок, имбирь',
+      allergens: 'злаки, содержащие глютен, и продукты их переработки, соя'})
   },
   californiaShrimp: roll('Ролл Калифорния с креветкой', 200, 490, 'californiaShrimp',
     'Калифорния со сладковатой креветкой и хрустящим огурцом – выбор очевиден!'),

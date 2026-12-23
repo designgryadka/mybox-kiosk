@@ -14,7 +14,8 @@
   font: 500 22rem/1 Juneau,sans-serif;
 }
 #dish::backdrop { background: #292929 }
-#dish button { -webkit-tap-highlight-color: transparent; width: auto; height: auto; border-radius: 999rem; font: inherit }
+/* Shelf tiles keep the catalog buttons. */
+#dish button:where(:not(.shelf *)) { -webkit-tap-highlight-color: transparent; width: auto; height: auto; border-radius: 999rem; font: inherit }
 .dish-top { height: 113rem; padding: 32rem }
 .dish-top > img { width: 136rem }
 #dish .language { right: 32rem; top: 25rem }
