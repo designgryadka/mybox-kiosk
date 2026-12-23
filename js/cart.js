@@ -4,7 +4,8 @@ import {extras, noodleNames} from './catalog-data.js';
 import {readCart, saveCart, meal, totals, sides, unitPrice, rubles} from './cart-data.js';
 import {createKeyboard, letters} from './keyboard.js';
 
-import {useModalCart, useBonusStep, catalogUrl, bonusUrl, checkoutUrl} from './version.js';
+import {version, useModalCart, useBonusStep, catalogUrl, bonusUrl, checkoutUrl} from './version.js';
+document.body.classList.add('v' + version);
 let cart = readCart();
 const find = selector => document.querySelector(selector);
 const clone = selector => find(selector).content.firstElementChild.cloneNode(true);
