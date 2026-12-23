@@ -29,7 +29,7 @@ export function startSlider(root, slides, dots, duration = config.dwell, transit
         const exit = transition(previous, slide, direction);
         exit.onfinish = () => {
           previous.hidden = true;
-          exit.cancel();
+          for (const animation of [exit, ...previous.getAnimations({subtree: true})]) animation.cancel();
         };
       }
     }

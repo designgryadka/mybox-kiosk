@@ -9,7 +9,7 @@ export function layeredTransition(previous, slide, direction) {
   const shift = x => 'translateX(' + x * direction + '%)';
 
   // The new slide stays above the old one until the change is over.
-  slide.animate({zIndex: [1, 1]}, 900);
+  slide.animate({zIndex: [1, 1]}, {duration: 900, fill: 'forwards'});
   oldFood.animate({opacity: [1, 0], transform: ['none', shift(-6)]}, leave);
   oldText.animate({opacity: [1, 0], transform: ['none', shift(-10)]}, leave);
 
