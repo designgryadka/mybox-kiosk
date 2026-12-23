@@ -3,7 +3,7 @@ import {rubles} from './cart-data.js';
 import {enableDragScroll} from './drag-scroll.js';
 import {roll} from './motion.js';
 
-function tile({name, portion, price, photo}) {
+export function tile({name, portion, price, photo}) {
   const card = document.querySelector('#product').content.firstElementChild.cloneNode(true);
   const img = card.querySelector('img');
   img.src = photo;

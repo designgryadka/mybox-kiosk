@@ -1,19 +1,35 @@
 /* Window of a V3 catalog banner. Figma 199:14725, the shared look is in css/offer.css.
-   The height follows the text, up to the height of the dish card. The text is 24, not 22, for the terminal. */
+   The height follows the text up to 1760 from Figma, a longer text scrolls. It is 24, not 22, for the terminal. */
 .v3 .offer {
   --u: 1rem;
   inset: auto 0 20rem;
   margin: 0 auto;
   height: fit-content;
-  max-height: 1880rem;
+  max-height: 1760rem;
   color: #09090b;
+  font-family: Juneau, sans-serif;
+  will-change: filter; /* Limits the blur to the window itself, see css/footer-blur.css. */
 }
 .v3 .offer[open] { display: flex }
-.v3 .offer-scroll { flex: 1; height: auto }
+.v3 .offer-scroll { flex: 1; min-width: 0; height: auto }
+.v3 .offer-scroll::-webkit-scrollbar { display: none }
 .v3 .offer form button { height: 80rem }
 .v3 .offer h1 { line-height: 40rem }
 .v3 .offer .offer-date { font: 500 24rem/32rem Juneau, sans-serif }
-.v3 .offer-copy { gap: 14rem; font-size: 24rem; line-height: 30rem }
-.v3 .offer-copy p { text-wrap: pretty; white-space: pre-line }
-.v3 .offer-copy b { font-weight: 500 }
+.v3 .offer :is(.offer-description, .offer-conditions) { margin-top: 24rem; font: 400 24rem/30rem Juneau, sans-serif; text-wrap: pretty }
+.v3 .offer h2 { margin: 36rem 0 20rem; font: 500 28rem/32rem Juneau, sans-serif }
+.v3 .offer .shelf { margin: 0 -40rem; padding: 0 40rem }
+.v3 .offer .shelf article { width: 309rem }
+.v3 .offer .shelf strong { margin-top: 12rem }
+.v3 .offer-conditions { display: grid; gap: 14rem }
+.v3 .offer .shelf + .offer-conditions { margin-top: 40rem }
+.v3 .offer-conditions ul { display: grid; gap: 10rem; margin: 0; padding: 0; list-style: none }
+.v3 .offer-conditions .marked { padding-left: 32rem; list-style: disc }
+.v3 .offer-conditions b { padding: 8rem 0; font: 700 40rem/48rem Juneau, sans-serif; text-align: center }
+.v3 .offer-conditions hr { width: 100%; margin: 6rem 0; border: none; border-top: 1rem solid #d4d4d8 }
+.v3 .offer-conditions small { font-size: inherit; color: #71717b }
 .v3 .offer-link { display: block; width: 320rem; height: 320rem; margin: 40rem auto 0 }
+
+.v3 .offer footer { height: 140rem }
+.v3 .offer:not(.long) footer { display: none }
+.v3 .offer.long .offer-body { padding-bottom: 140rem }
