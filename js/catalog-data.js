@@ -1,4 +1,4 @@
-import {useModalDish, useHorizontalMenu, useSets} from './version.js';
+import {useModalDish, useHorizontalMenu, useSets, useWideCards} from './version.js';
 import {sets} from './sets.js';
 
 // Legacy sample used by the prefilled basket.
@@ -10,10 +10,21 @@ export const product = {
   previous: 520
 };
 
+// Shows every dish as available for the demo. The unavailable marks stay in js/rolls.js and js/sets.js.
+export const allAvailable = true;
+
+// Cards two columns wide and their photos. In a row of three they must not start in the last column.
+export const wideCards = useWideCards ? {
+  tempuraShrimp: 'assets/catalog/webp/tempuraShrimpWide.webp',
+  setFireParty: 'assets/catalog/webp/sets/fireParty.webp',
+  setHundredPlus: 'assets/catalog/webp/sets/hundredPlusWide.webp',
+  setTempura: 'assets/catalog/webp/sets/tempura.webp'
+} : {};
+
 export const sections = [
   { title: 'Фирменные роллы', items: ['californiaShrimp', 'californiaClassic', 'spicyTartar'] },
   { title: 'Роллы в тубусе', items: ['tubePhilly', 'tubeCalifornia', 'tubeChicken'] },
-  { title: 'Горячие роллы', items: ['tempuraShrimp', 'tempuraChicken', 'tempuraEel', 'tempuraSalmon', 'berries'] },
+  { title: 'Горячие роллы', items: ['tempuraShrimp', 'tempuraChicken', 'tempuraEel', 'tempuraSalmon', ...(useWideCards ? [] : ['berries'])] },
   { title: 'Запеченные роллы', items: [
     'chickenBacon', 'boldBacon', 'passionateTuna', 'tenderShrimp', 'smokySalmon', 'cheeseMango',
     'tsypa', 'kyoto', 'samurai', 'hotPhilly', 'crabPhilly', 'nagato'
