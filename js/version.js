@@ -10,6 +10,8 @@ export const useModalDish = version !== 1;
 export const useProductCard = version === 3;
 // V3 catalog: the promo header collapses on scroll and a back-to-top button appears.
 export const useCollapsingPromo = version === 3;
+// V3 banners are split into background, food and text, each layer moves on its own.
+export const useLayeredPromo = version === 3;
 // V3 search opens its own keyboard, a kiosk browser may have none.
 export const useSearchKeyboard = version === 3;
 export const useHorizontalMenu = version === 2;
