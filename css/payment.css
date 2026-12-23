@@ -50,7 +50,7 @@
 .terminal { width: 544rem; height: 544rem }
 .qr { width: 500rem; height: 500rem }
 
-.payment footer { height: 154rem; padding: 32rem; justify-content: center; background: none; backdrop-filter: none; mask-image: none }
+.payment footer { height: 154rem; padding: 32rem; justify-content: center }
 .payment .change { width: 521rem }
 @media (prefers-reduced-motion: reduce) {
   .photos img { animation: none }
