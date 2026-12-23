@@ -42,7 +42,7 @@
 }
 .keypad .erase:disabled { opacity: 1; background: #ffffff4d; cursor: default }
 .keypad .erase:disabled::before { background: #e8d7c7 }
-.number-step footer { height: 154rem; background: none; backdrop-filter: none; mask-image: none }
+.number-step footer { height: 154rem }
 .cart.number-step footer :is(a,.back) { left: 32rem }
 
 /* SMS code window. Figma 424:22420 and 424:22527. */
