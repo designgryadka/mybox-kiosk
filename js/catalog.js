@@ -4,7 +4,7 @@ import {mountSearchKeyboard} from './search-keyboard.js';
 import { rolls } from './rolls.js';
 import { readCart, saveCart, totals, meal, rubles } from './cart-data.js';
 import { openDish } from './dish.js';
-import { categories, sections, cardOffers } from './catalog-data.js';
+import { categories, sections, cardOffers, wideCards, allAvailable } from './catalog-data.js';
 
 import {version, usePromoHeader, useModalDish, useModalCart, useCollapsingPromo, useSearchKeyboard, cartUrl, homeUrl} from './version.js';
 document.querySelector('main > a').href = homeUrl;
@@ -32,6 +32,8 @@ const cards = [];
 const groups = [];
 const template = document.querySelector('#product');
 
+const isAvailable = name => allAvailable || !rolls[name].unavailable;
+
 function image(name) {
   const img = new Image();
   img.src = path(name);
@@ -49,8 +51,8 @@ function updateBasket() {
   document.querySelector('.thumbnails').replaceChildren(...previews);
   document.querySelector('.basket output').textContent = rubles(totals(cart).price);
   for (const {card, name} of cards) {
+    if (!isAvailable(name)) continue;
     const count = cart.lines[name]?.count ?? 0;
-    if (rolls[name].unavailable) continue;
     card.querySelector('output').textContent = count || '';
     card.classList.toggle('selected', count > 0);
   }
@@ -88,7 +90,8 @@ function makeProduct(name) {
   const card = template.content.firstElementChild.cloneNode(true);
   cards.push({name, card});
   const product = rolls[name];
-  card.querySelector('img').src = product.photo;
+  card.querySelector('img').src = wideCards[name] ?? product.photo;
+  card.classList.toggle('wide', name in wideCards);
   const open = card.querySelector('.open-dish');
   open.textContent = product.name;
   open.onclick = () => {
@@ -104,7 +107,7 @@ function makeProduct(name) {
     if (product.badge) card.querySelector('.photo').dataset.badge = product.badge;
   }
   card.querySelector('strong').textContent = rubles(product.price);
-  if (product.unavailable) {
+  if (!isAvailable(name)) {
     open.disabled = true;
     card.querySelector('.counter').remove();
     card.querySelector('.unavailable').hidden = false;

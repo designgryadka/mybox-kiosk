@@ -9,6 +9,12 @@
   box-shadow: 2rem 0 4rem #0000000f, 7rem 0 7rem #0000000d, 16rem 0 10rem #00000008, 29rem 0 12rem #00000003;
 }
 
+/* Cards two columns wide, the photo is as high as in the usual card next to it. */
+.v3 article.wide { grid-column: span 2 }
+.v3 article.wide .photo { aspect-ratio: 546 / 331 }
+/* Search results may leave a gap before a wide card, the next card fills it. */
+.v3 section { grid-auto-flow: dense }
+
 /* js/catalog-scroll.js sets data-promo on the first scroll, so nothing animates on load. */
 .v3 .promotions { background: #fa5703; border-radius: 0 0 44rem 44rem }
 .v3 .promo-slides { bottom: auto; height: var(--promo-full) }
