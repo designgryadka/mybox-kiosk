@@ -4,14 +4,14 @@ const video = location.pathname.endsWith('/video.html');
 export const version = location.pathname === '/v3' || requested === '3' ? 3
   : location.pathname === '/v2' || video || requested === '2' ? 2 : 1;
 
-export const usePromoHeader = version !== 1;
+export const usePromoHeader = version === 2;
+// V3 catalog: a light header with a row of banner cards to swipe.
+export const useBannerStrip = version === 3;
 export const useModalDish = version !== 1;
 // V3 product card: stays open after adding and edits the cart line in place.
 export const useProductCard = version === 3;
-// V3 catalog: the promo header collapses on scroll and a back-to-top button appears.
+// V3 catalog: the banner row collapses on scroll and a back-to-top button appears.
 export const useCollapsingPromo = version === 3;
-// V3 banners are split into background, food and text, each layer moves on its own.
-export const useLayeredPromo = version === 3;
 // V3 search opens its own keyboard, a kiosk browser may have none.
 export const useSearchKeyboard = version === 3;
 export const useHorizontalMenu = version === 2;

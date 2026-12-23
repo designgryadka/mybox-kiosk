@@ -1,0 +1,17 @@
+.promo-dots {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% + 13rem);
+  transform: translateX(-50%);
+  display: flex;
+}
+.promo-dot { width: 16rem; height: 32rem; background: transparent; padding: 12rem 4rem }
+.promo-dot[aria-current="true"] { width: 64rem }
+.promo-dot span { display: block; height: 8rem; border-radius: 24rem; background: #ffffff80; overflow: hidden }
+.promo-dot span::before { content: ""; display: block; height: 100%; background: white; transform-origin: left; transform: scaleX(0) }
+.promo-dot[aria-current="true"] span::before { animation: promo-time var(--duration) linear forwards }
+.paused .promo-dot span::before { animation-play-state: paused }
+@keyframes promo-time { to { transform: scaleX(1) } }
+@media (prefers-reduced-motion: no-preference) {
+  .promo-dot { transition: width 250ms ease }
+}

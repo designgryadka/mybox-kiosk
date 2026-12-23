@@ -1,0 +1,85 @@
+/* V3 product card. Figma 218:14561, 401:15227 and 401:20084. */
+.v3 #dish.wok-modal {
+  --tile: radial-gradient(100% 100% at 50% 0, #f2f5f7, white);
+  --shine: inset 0 2.98rem 2.41rem white;
+  --tile-shadow: 0 2rem 3rem #0000000a, 0 1rem 4rem #00000012, 0 0 48rem #4d4d4d1a;
+  inset: 0;
+  width: 1040rem;
+  height: 1880rem;
+  border-radius: 72rem;
+}
+.v3 #dish .wok-close { top: 36rem; right: 36rem; width: 80.3rem; height: 80.3rem; background-size: 41.54rem }
+.v3 .wok-photo { width: 992rem; aspect-ratio: 997 / 921; border-radius: 48rem }
+
+.v3 .wok-content .dish-body { padding: 32rem 24rem 180rem; gap: 44rem }
+.v3 .wok-content h1 { font-size: 44rem; line-height: 44rem; color: #09090b }
+.v3 .wok-content .facts { gap: 16rem; margin: 12rem 0 20rem; font: 400 22rem/25rem Juneau }
+.v3 .wok-content .facts span { display: flex; align-items: center; gap: 16rem; margin: 0; font-size: inherit }
+.v3 .wok-content .facts span::before { content: ""; width: 4rem; height: 4rem; border-radius: 50%; background: #71717b }
+.v3 .wok-content .facts img { width: 22rem; margin-left: -12rem }
+.v3 .wok-content h2 { font-size: 28rem; line-height: 24rem; margin-bottom: 20rem }
+.v3 .wok-content :is(.wok-options, .roll-options) { margin-bottom: -4rem }
+
+.v3 .noodles label {
+  width: 236rem;
+  height: 300rem;
+  padding: 0;
+  border-radius: 28.2rem;
+  background: var(--tile);
+  box-shadow: var(--shine), 0 2.35rem 3.525rem #0000000a, 0 1.175rem 4.7rem #00000012, 0 0 56.4rem #4d4d4d1a;
+}
+.v3 .noodles img { width: 236rem; height: 236rem; padding: 12.2rem 12.2rem 12.8rem 12.8rem }
+.v3 .noodles small { margin-top: 6.5rem; font-size: 21.15rem; line-height: 24.7rem }
+.v3 .noodles input:checked { border-width: 4rem }
+
+.v3 .wok-content .extras { grid-template-columns: repeat(4, 236rem); gap: 12rem 16rem }
+.v3 .wok-content .extra {
+  height: 300rem;
+  border-radius: 32rem;
+  background: var(--tile);
+  box-shadow: var(--shine), var(--tile-shadow);
+}
+.v3 .wok-content .extra.chosen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2rem solid #ff6900;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.v3 .wok-content .pick img { top: 16rem; left: 20rem; width: 196rem; height: 196rem }
+.v3 .wok-content .pick span { inset: auto 0 12rem; line-height: 18rem }
+.v3 .wok-content .pick b { margin-top: 4rem; line-height: 18rem }
+.v3 .wok-content .chosen .pick span { visibility: hidden }
+.v3 #dish .extra .stepper { left: 12rem; bottom: 12rem; width: 212rem; height: 58rem }
+.v3 #dish .extra .stepper button { width: 66rem }
+.v3 #dish .extra .stepper button:first-child { background-image: url("../../../assets/catalog/minus.svg") }
+.v3 #dish .extra .stepper button:last-child { background-image: url("../../../assets/catalog/plusSmall.svg") }
+
+.v3 #dish .exclusions button {
+  min-width: 145rem;
+  padding: 12rem 24rem 14rem;
+  font: 400 22rem/25rem Juneau;
+  background: var(--tile);
+  box-shadow: inset 0 4.67rem 3.78rem white, 0 3.13rem 4.7rem #0000000a, 0 1.565rem 6.26rem #00000012, 0 0 75rem #4d4d4d1a;
+}
+.v3 .food-info { background: var(--tile); box-shadow: var(--shine), 0 1rem 4rem #00000017, 0 0 48rem #4d4d4d29 }
+
+.v3 #dish .stepper { background: radial-gradient(100% 100% at 50% 0, #f2f2f2, white); box-shadow: var(--shine), var(--shadow) }
+.v3 #dish.in-cart footer .stepper { display: flex }
+.v3 #dish.in-cart .confirm span { display: inline }
+.v3 #dish .confirm { box-shadow: inset 0 .645rem .645rem #ffffff40, inset 0 2.741rem 2.741rem #ffffff40 }
+.v3 #dish.in-cart .confirm { width: auto; padding: 0 36rem 0 32rem }
+
+/* Set card: lists that scroll sideways to the edge of the window, the last visible tile is cut. Figma 219:20329. */
+.shelf { display: flex; align-items: flex-start; gap: 16rem; margin: 0 -24rem; padding: 0 24rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none }
+.shelf::-webkit-scrollbar { display: none }
+.shelf article { flex: none; width: 256rem; user-select: none }
+.shelf.wide article { width: 380rem }
+.modal-products .shelf.wide .photo { aspect-ratio: 380 / 320 }
+.v3 .shelf h3 { font-weight: 500; line-height: 26rem }
+.v3 .shelf strong { margin-top: 14rem }
+.v3 .set-sides h3 { margin: 20rem 0 0; font-weight: 400; line-height: 21rem }
+
+/* Dish title on the catalog tile. Figma 16:2250. */
+.v3 article h3 { font-weight: 400 }

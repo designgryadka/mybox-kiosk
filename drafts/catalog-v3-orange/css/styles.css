@@ -1,0 +1,156 @@
+@font-face {
+  font-family: Juneau;
+  src: url("../../../assets/fonts/Juneau-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("../../../assets/fonts/Inter-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+* { box-sizing: border-box }
+body { margin: 0; display: grid; place-items: center; min-height: 100dvh; background: #292929 }
+button { padding: 0; border: 0; cursor: pointer; touch-action: manipulation; color: inherit; font: inherit }
+button:focus-visible { outline: 4px solid #222; outline-offset: 5px }
+.kiosk {
+  /* One unit on the 1080 × 1920 design canvas. */
+  --u: min(calc(100vw / 1080), calc(100dvh / 1920));
+  width: calc(1080 * var(--u));
+  aspect-ratio: 9/16;
+  position: relative;
+  overflow: hidden;
+  background: white;
+  color: #09090b;
+  font: 500 calc(36 * var(--u))/1 Juneau, sans-serif;
+}
+header {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(233 * var(--u));
+  z-index: 4;
+  background: linear-gradient(white 20%, transparent);
+  pointer-events: none;
+}
+.brand { position: absolute; top: calc(40 * var(--u)); left: calc(32 * var(--u)); width: calc(177 * var(--u)) }
+.language {
+  position: absolute;
+  top: calc(25 * var(--u));
+  right: calc(32 * var(--u));
+  width: calc(106 * var(--u));
+  height: calc(64 * var(--u));
+  padding-left: calc(44 * var(--u));
+  border-radius: 999px;
+  background: #00000012;
+  font: 600 calc(24 * var(--u)) Inter, sans-serif;
+  pointer-events: auto;
+}
+.language img { position: absolute; width: calc(132 * var(--u)); left: calc(-32 * var(--u)); top: calc(-29 * var(--u)); pointer-events: none }
+.progress {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(52 * var(--u));
+  display: flex;
+  gap: calc(12 * var(--u));
+  pointer-events: auto;
+}
+.segment {
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  border-radius: 100px;
+  background: #eaeaea;
+  overflow: hidden;
+  transition: width .3s;
+  position: relative;
+}
+.segment.active { width: calc(89 * var(--u)) }
+.fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#ffd8bd, #fda475 5.55%, #fc7b50 23%, #fb5e29 61%, #fa6705 92%);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.carousel { position: relative; height: calc(1500 * var(--u)); touch-action: pan-y; user-select: none }
+.card {
+  position: absolute;
+  top: calc(244.19 * var(--u));
+  left: 50%;
+  width: calc(884 * var(--u));
+  height: calc(1123.23 * var(--u));
+  border-radius: calc(44 * var(--u));
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 1px calc(4 * var(--u)) #00000017, 0 0 calc(48 * var(--u)) #4d4d4d1a;
+  will-change: transform;
+}
+.card img {
+  /* Banner-2 includes a transparent shadow margin on all four sides. */
+  --pad: calc(var(--inset, 0) * var(--u));
+  position: absolute;
+  inset: calc(-1 * var(--pad));
+  width: calc(100% + 2 * var(--pad));
+  height: calc(100% + 2 * var(--pad));
+  pointer-events: none;
+}
+.choices { display: flex; justify-content: center; gap: calc(24 * var(--u)) }
+.choices button {
+  position: relative;
+  width: calc(468 * var(--u));
+  height: calc(300 * var(--u));
+  border-radius: calc(28 * var(--u));
+  overflow: hidden;
+  background: white url("../../../assets/images/bg_hero_button.svg") top center / 100% auto no-repeat;
+  box-shadow: inset 0 0 0 calc(1 * var(--u)) #d4d4d8, 0 calc(12 * var(--u)) calc(40 * var(--u)) #0000000a, 0 0 calc(30 * var(--u)) #4d4d4d1a;
+  -webkit-tap-highlight-color: transparent;
+}
+.choices [data-order="takeaway"] {
+  --pressed: url("../../../assets/images/pressed-takeaway.svg");
+  --shift: 11;
+}
+.choices [data-order="dine-in"] {
+  --pressed: url("../../../assets/images/pressed-tray.svg");
+  --shift: 14;
+}
+.choices button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: var(--pressed) center calc(-54 * var(--u)) / 100% auto no-repeat,
+    linear-gradient(#ffd8bd, #fda475 5.55%, #fc7b50 23%, #fb5e29 61%, #fa6705 92%);
+  box-shadow: inset 0 0 calc(12 * var(--u)) white;
+}
+.choices button:is(:active, .pressed) { color: white; box-shadow: none }
+.choices button:is(:active, .pressed)::before { opacity: 1 }
+.choices button:is(:active, .pressed) img { transform: translate(-50%, calc(var(--shift) * var(--u))) }
+.choices img { position: absolute; left: 50%; transform: translateX(-50%); height: 100%; top: 0 }
+.choices span { position: absolute; inset: 76% 0 auto; line-height: calc(32 * var(--u)) }
+#status { text-align: center; font-size: calc(22 * var(--u)) }
+@media(prefers-reduced-motion: reduce) {
+  .segment { transition: none }
+}
+
+/* Shared entrance for every native modal, including repeated openings. */
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: modal-rise 420ms cubic-bezier(.22, .75, .24, 1);
+  }
+  dialog[open]::backdrop {
+    animation: modal-dim 280ms ease-out;
+  }
+}
+@keyframes modal-rise {
+  from { transform: translateY(calc(50dvh + 50%)) }
+  to { transform: translateY(0) }
+}
+@keyframes modal-dim {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
+
+.home-switch { position: absolute; top: calc(40 * var(--u)); left: calc(32 * var(--u)); pointer-events: auto }
+.home-switch .brand { position: static; display: block }

@@ -26,12 +26,12 @@
 /* The last results can be scrolled above the keyboard. */
 .typing .menu, .typing nav { padding-bottom: 520rem }
 
-.v3 #search:focus { outline: 2rem solid white; outline-offset: 0 }
+.v3 #search:focus { outline: none; background-color: white; box-shadow: var(--shadow) }
 .v3 #search::-webkit-search-cancel-button {
   appearance: none;
   width: 64rem;
   height: 64rem;
   margin-right: -20rem;
-  background: white;
+  background: #71717b;
   mask: url("../assets/cart/close.svg") center / 30rem no-repeat;
 }

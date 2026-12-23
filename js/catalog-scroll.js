@@ -2,7 +2,7 @@
 const collapseAt = 24;
 const expandAt = 8;
 const showButtonAt = 600;
-const collapsedBy = 248; // 360 px promo header becomes a 112 px bar.
+const collapsedBy = 341; // The dishes move up from 453 px to 112 px, right under the search field.
 
 export function mountCatalogScroll(catalog, menu) {
   const button = catalog.querySelector('.to-top');

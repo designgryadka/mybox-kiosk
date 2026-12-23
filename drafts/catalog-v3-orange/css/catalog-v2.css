@@ -1,0 +1,142 @@
+.promo-header main.catalog {
+  --promo-height: 360rem;
+  background: linear-gradient(#f0f0f0 var(--promo-height), #e3e3e5 calc(var(--promo-height) + 206rem));
+}
+.promo-header main.catalog > a { top: 24rem; left: 24rem; width: 144rem; height: 64rem }
+.promo-header main.catalog .brand { width: 135rem; left: 4rem; top: 13rem; mask: url("../../../assets/home/mask.svg") center / contain no-repeat }
+.promo-header main.catalog .language, .promo-header #search {
+  top: 24rem;
+  color: white;
+  background-color: #00000012;
+  border: none;
+  box-shadow: inset 0 0 1rem #fffa;
+}
+.promo-header main.catalog .language { width: 122rem; padding-left: 48rem; overflow: hidden }
+.promo-header main.catalog .language img { left: -28rem }
+.promo-header #search {
+  left: 225rem;
+  padding: 0 20rem 0 56rem;
+  background-image: url("../../../assets/catalog/promos/search.svg");
+  background-position: 20rem center;
+  font: 400 24rem Juneau;
+}
+.promo-header #search::placeholder { color: white; opacity: 1 }
+.v3 nav { top: var(--promo-height); padding-top: 20rem }
+.v3 .menu { top: calc(var(--promo-height) + 20rem) }
+.v2 nav button + button::before, .v2 .basket > img { display: none }
+.v2 nav {
+  top: calc(var(--promo-height) + 20rem);
+  height: 194rem;
+  width: 100%;
+  display: flex;
+  padding: 0 32rem;
+  gap: 21rem;
+  overflow: auto hidden;
+  mask-image: linear-gradient(to left, transparent, black 125rem);
+}
+.v2 nav button {
+  flex: 0 0 144rem;
+  padding: 0;
+  margin: 0;
+  color: #09090b;
+  font-weight: 500;
+  gap: 10rem;
+  background: transparent;
+  box-shadow: none;
+}
+.v2 nav span {
+  width: 120rem;
+  height: 120rem;
+  margin: 0;
+  border-radius: 50%;
+  background-color: white;
+  mask-image: none;
+}
+.v2 nav span:not(.category-cell) { border: 12rem solid white }
+.v2 nav .tube { border-right: none }
+.v2 .tube img { width: 125%; top: -18%; right: -12% }
+.v2 .menu {
+  top: calc(var(--promo-height) + 220rem);
+  width: 100%;
+  border-radius: 60rem 60rem 0 0;
+  padding: 32rem 32rem 194rem;
+  background: #f8f9fa;
+  box-shadow: none;
+}
+.v2 .menu h2 { font-size: 40rem; line-height: 38rem }
+.v2 section:not([hidden]) ~ section { margin-top: 60rem }
+.modal-products article .photo { aspect-ratio: 245 / 306 }
+.modal-products article h3 { margin: 12rem 0 4rem; line-height: 28rem }
+.modal-products .card-price { display: flex; align-items: baseline; margin-top: auto; padding-top: 14rem }
+.modal-products .card-price del { background: center / calc(100% - 2rem) 18rem no-repeat url("../../../assets/catalog/card/strike.svg") }
+.modal-products .card-tags { position: absolute; inset: 0; pointer-events: none }
+.modal-products .card-tags img { position: absolute }
+.modal-products .tag-new, .modal-products .tag-sale {
+  top: 11.375rem;
+  left: 11.375rem;
+  width: 44.25rem;
+  height: 44.25rem;
+}
+.modal-products .tag-new { z-index: 1 }
+.modal-products .tag-new + .tag-sale { left: 48.375rem }
+.modal-products .tag-value {
+  width: 108rem;
+  height: 76rem;
+  left: 10.763rem;
+  bottom: 12.855rem;
+  transform: rotate(-8deg);
+}
+.modal-products article .counter {
+  z-index: 3;
+  background: radial-gradient(ellipse at top, #f2f2f2, white);
+  box-shadow: inset 0 3rem 2.4rem white, var(--shadow);
+}
+.modal-products article .counter button { -webkit-tap-highlight-color: transparent }
+.modal-products article:not(.selected) .plus { background-image: url("../../../assets/catalog/card/add.svg"); background-size: 30rem }
+.v2 main > footer { justify-content: center; padding-bottom: 56rem; background: linear-gradient(transparent, #f4f4f5); backdrop-filter: none; pointer-events: none }
+.v2 .basket { width: 596rem; height: 100rem; font-size: 38rem }
+.v2 .thumbnails img { width: 60rem; height: 60rem; border-radius: 50%; border: 3rem solid white; object-fit: cover; box-shadow: none }
+.v2 .thumbnails img + img { margin-right: -16rem }
+.v2 .thumbnails:empty { display: none }
+.modal-products .wok-photo { object-fit: cover }
+.wok-options { display: grid; gap: 40rem }
+#cart-sheet {
+  padding: 0;
+  border: none;
+  margin: auto;
+  width: 1080rem;
+  height: 1920rem;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  border-radius: 0;
+  overflow: hidden;
+}
+#cart-sheet::backdrop { background: #0006 }
+#cart-sheet iframe { display: block; width: 100%; height: 100%; border: none }
+.v2 .sauces img { width: 127.35%; top: -14.36%; left: -13.68% }
+.modal-products #dish.wok-modal { border-radius: 60rem 60rem 0 0 }
+.modal-products .wok-content .extras { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+
+.modal-products .wok-content .dish-body { grid-template-columns: minmax(0, 1fr) }
+.modal-products .wok-content .exclusions { flex-wrap: wrap }
+.modal-products .wok-content .accompaniments {
+  grid-template-columns: repeat(4, 246rem);
+  overflow-x: auto;
+  margin: 0 -24rem;
+  padding: 0 24rem;
+  scrollbar-width: none;
+}
+.modal-products .wok-content .facts img { margin-left: 2rem; width: 16rem }
+
+.promotions {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--promo-height);
+  overflow: hidden;
+  border-radius: 0 0 32rem 32rem;
+  user-select: none;
+  touch-action: pan-y;
+}
+.promo-slides, .promo-slide { position: absolute; inset: 0 }
+.promo-slide img { width: 100%; height: calc(var(--promo-height) - 5rem); display: block; object-fit: cover; pointer-events: none }
