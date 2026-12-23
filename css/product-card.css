@@ -12,6 +12,7 @@
 .v3 .wok-photo { width: 992rem; aspect-ratio: 997 / 921; border-radius: 48rem }
 
 .v3 .wok-content .dish-body { padding: 32rem 24rem 180rem; gap: 44rem }
+.v3 .wok-content h1 { font-size: 44rem; line-height: 44rem; color: #09090b }
 .v3 .wok-content .facts { gap: 16rem; margin: 12rem 0 20rem; font: 400 22rem/25rem Juneau }
 .v3 .wok-content .facts span { display: flex; align-items: center; gap: 16rem; margin: 0; font-size: inherit }
 .v3 .wok-content .facts span::before { content: ""; width: 4rem; height: 4rem; border-radius: 50%; background: #71717b }
