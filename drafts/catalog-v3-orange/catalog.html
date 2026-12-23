@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <!-- Копия каталога V3 с оранжевой шапкой от 23.12.2026. Картинки и корзина общие с сайтом. -->
+  <base href="/">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MYBOX — Каталог, черновик с оранжевой шапкой</title>
+  <link rel="modulepreload" href="/drafts/catalog-v3-orange/js/catalog.js">
+  <link rel="modulepreload" href="/drafts/catalog-v3-orange/js/catalog-data.js">
+  <link rel="preload" as="image" href="assets/catalog/webp/californiaShrimp.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/catalog/webp/californiaClassic.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/catalog/webp/spicyTartar.webp" fetchpriority="high">
+  <link rel="stylesheet" href="/drafts/catalog-v3-orange/css/styles.css">
+  <link rel="stylesheet" href="/drafts/catalog-v3-orange/css/catalog.css">
+  <link rel="stylesheet" href="/drafts/catalog-v3-orange/css/dish.css">
+  <link rel="stylesheet" href="/drafts/catalog-v3-orange/css/slide-progress.css">
+  <link rel="stylesheet" href="/drafts/catalog-v3-orange/css/catalog-v2.css">
+  <link rel="stylesheet" href="/drafts/catalog-v3-orange/css/catalog-v3.css">
+  <link rel="stylesheet" href="/drafts/catalog-v3-orange/css/product-card.css">
+  <link rel="stylesheet" href="/drafts/catalog-v3-orange/css/search-keyboard.css">
+  <link rel="stylesheet" href="/drafts/catalog-v3-orange/css/terminal.css">
+  <link rel="stylesheet" href="/drafts/catalog-v3-orange/css/footer-blur.css">
+</head>
+<body>
+  <main class="kiosk catalog">
+    <a href="index.html" aria-label="На стартовый экран"><img class="brand" src="assets/images/Logo.svg" alt="MYBOX"></a>
+    <input id="search" type="search" placeholder="Суши и роллы" aria-label="Поиск по каталогу">
+    <div class="language"><img src="assets/images/country.svg" alt="">RU</div>
+    <nav aria-label="Категории"></nav>
+    <div class="menu" aria-label="Меню" tabindex="0"></div>
+    <footer>
+      <div class="thumbnails"></div>
+      <button class="basket" aria-label="Корзина"><img src="assets/catalog/bag.svg" alt=""><output></output></button>
+    </footer>
+    <button class="to-top" type="button" aria-label="Наверх" hidden></button>
+  </main>
+  <dialog id="cart-sheet" aria-label="Корзина"></dialog>
+  <dialog id="dish" class="kiosk catalog" aria-labelledby="dish-title">
+    <div class="dish-top">
+      <img src="assets/images/Logo.svg" alt="MYBOX">
+      <div class="language"><img src="assets/images/country.svg" alt="">RU</div>
+    </div>
+    <div class="dish-scroll roll-content">
+      <div class="gallery" tabindex="0" aria-label="Фотографии блюда">
+      </div>
+      <div class="dish-body">
+        <div>
+          <h1 id="dish-title"></h1>
+          <div class="facts"></div>
+          <p></p>
+        </div>
+        <dl>
+          <dt>Состав</dt>
+          <dd class="ingredients"></dd>
+          <dt>Аллергены</dt>
+          <dd>Данные не указаны</dd>
+        </dl>
+        <div>
+          <h2>Приборы и соусы</h2>
+          <div class="accompaniments"></div>
+        </div>
+        <div>
+          <h2>Добавить по вкусу</h2>
+          <div class="extras"></div>
+        </div>
+        <div>
+          <h2>Убрать ингредиенты</h2>
+          <div class="exclusions"></div>
+        </div>
+      </div>
+    </div>
+    <button class="wok-close" aria-label="Закрыть карточку" hidden></button>
+    <div class="dish-scroll wok-content" hidden></div>
+    <footer>
+      <button class="back" aria-label="Назад" autofocus></button>
+      <div class="stepper">
+        <button data-step="-1" aria-label="Уменьшить количество"></button>
+        <output></output>
+        <button data-step="1" aria-label="Увеличить количество"></button>
+      </div>
+      <button class="confirm"><span>В корзине:</span> <output></output></button>
+    </footer>
+  </dialog>
+  <template id="wok-details">
+    <img class="wok-photo" alt="">
+    <div class="dish-body">
+      <div>
+        <h1 id="wok-title"></h1>
+        <div class="facts"></div>
+        <p></p>
+      </div>
+      <div class="wok-options">
+        <dl>
+          <dt>Состав</dt>
+          <dd>вода, соус рыбный, соус Терияки, кабачок, капуста пекинская, мука пшеничная, морковь, курица, соль, лук репчатый, фасоль стручковая, кунжут белый, чеснок, имбирь</dd>
+          <dt>Аллергены</dt>
+          <dd>злаки, содержащие глютен, и продукты их переработки, соя</dd>
+        </dl>
+        <div>
+          <h2 id="noodle-title">Выбрать лапшу</h2>
+          <div class="noodles" role="radiogroup" aria-labelledby="noodle-title">
+            <label><input type="radio" name="noodle" value="egg" checked><img src="assets/dish/egg.webp" alt="">Яичная<small>180 г</small></label>
+            <label><input type="radio" name="noodle" value="glass"><img src="assets/dish/glass.webp" alt="">Стеклянная<small>180 г</small></label>
+            <label><input type="radio" name="noodle" value="buckwheat"><img src="assets/dish/buckwheat.webp" alt="">Гречневая<small>180 г</small></label>
+          </div>
+        </div>
+      </div>
+      <div class="roll-options">
+        <h2>Добавить по вкусу</h2>
+        <div class="extras"></div>
+      </div>
+      <div>
+        <h2>Убрать ингредиенты</h2>
+        <div class="exclusions"></div>
+      </div>
+      <div>
+        <h2>Приборы и соусы</h2>
+        <div class="accompaniments"></div>
+      </div>
+    </div>
+  </template>
+  <template id="product-details">
+    <img class="wok-photo" alt="">
+    <div class="dish-body">
+      <div>
+        <h1 id="wok-title"></h1>
+        <div class="facts"></div>
+        <p></p>
+      </div>
+      <div class="wok-options">
+        <div>
+          <h2 id="noodle-title">Выбрать лапшу</h2>
+          <div class="noodles" role="radiogroup" aria-labelledby="noodle-title">
+            <label><input type="radio" name="noodle" value="egg" checked><img src="assets/dish/egg.webp" alt="">Яичная<small>180 г</small></label>
+            <label><input type="radio" name="noodle" value="glass"><img src="assets/dish/glass.webp" alt="">Стеклянная<small>180 г</small></label>
+            <label><input type="radio" name="noodle" value="buckwheat"><img src="assets/dish/buckwheat.webp" alt="">Гречневая<small>180 г</small></label>
+          </div>
+        </div>
+      </div>
+      <div class="set-options">
+        <h2 class="set-title"></h2>
+        <div class="shelf set-contents"></div>
+      </div>
+      <div class="set-options">
+        <h2>Приборы и соусы</h2>
+        <div class="shelf set-sides"></div>
+      </div>
+      <div class="roll-options">
+        <h2>Добавки по вкусу</h2>
+        <div class="extras"></div>
+      </div>
+      <div>
+        <h2>Убрать ингредиенты</h2>
+        <div class="exclusions"></div>
+      </div>
+      <dl class="food-info">
+        <dt>Состав</dt>
+        <dd class="food-ingredients"></dd>
+        <dt>Аллергены</dt>
+        <dd class="food-allergens"></dd>
+      </dl>
+    </div>
+  </template>
+  <template id="dish-photos">
+        <div>
+          <img alt="">
+          <img class="pepper" src="assets/dish/pepper.svg" alt="Острое">
+          <div class="badges"><span>Новое</span><span>Хит</span></div>
+        </div>
+        <div><img src="assets/dish/nori.webp" alt="Ролл с креветкой"></div>
+        <div><img src="assets/dish/tuna.webp" alt="Суши с тунцом"></div>
+  </template>
+  <template id="accompaniment">
+    <div>
+      <div class="photo">
+        <img alt="">
+        <div class="stepper">
+          <button data-step="-1"></button>
+          <output></output>
+          <button data-step="1"></button>
+        </div>
+      </div>
+      <span></span>
+      <strong></strong>
+    </div>
+  </template>
+  <template id="extra">
+    <div class="extra">
+      <button class="pick">
+        <img alt="">
+        <span></span>
+      </button>
+      <div class="stepper" hidden>
+        <button data-step="-1"></button>
+        <output></output>
+        <button data-step="1"></button>
+      </div>
+    </div>
+  </template>
+  <template id="card-price">
+    <div class="card-price"><strong></strong><del hidden></del></div>
+  </template>
+  <template id="catalog-promotions">
+    <div class="promotions" role="region" aria-label="Акции" aria-roledescription="Карусель">
+      <div class="promo-slides"></div>
+      <div class="promo-dots" role="group" aria-label="Выбор акции"></div>
+    </div>
+    <div class="promo-slide" hidden><img draggable="false" alt=""></div>
+    <button class="promo-dot" type="button"><span></span></button>
+  </template>
+  <template id="card-tags">
+    <div class="card-tags">
+      <img class="tag-new" src="assets/catalog/card/new.svg" alt="Новинка">
+      <img class="tag-sale" src="assets/catalog/card/sale.svg" alt="">
+      <img class="tag-value" src="assets/catalog/card/value.svg" alt="Выгода 10%">
+    </div>
+  </template>
+  <template id="product">
+    <article>
+      <div class="photo">
+        <img alt="">
+        <span class="unavailable" hidden>Временно<br>недоступно</span>
+        <div class="counter">
+          <button class="minus" aria-label="Убрать один"></button>
+          <output></output>
+          <button class="plus" aria-label="Добавить один"></button>
+        </div>
+      </div>
+      <h3><button class="open-dish"></button></h3>
+      <small></small>
+      <p></p>
+      <strong></strong>
+    </article>
+  </template>
+  <script type="module" src="/drafts/catalog-v3-orange/js/catalog.js"></script>
+</body>
+</html>

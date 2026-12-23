@@ -1,0 +1,216 @@
+import {mountPromotions} from './promotions.js';
+import {mountCatalogScroll} from './catalog-scroll.js';
+import {mountSearchKeyboard} from './search-keyboard.js';
+import { rolls } from './rolls.js';
+import { readCart, saveCart, totals, meal, rubles } from './cart-data.js';
+import { openDish } from './dish.js';
+import { categories, sections, cardOffers, wideCards, allAvailable } from './catalog-data.js';
+
+import {version, usePromoHeader, useModalDish, useModalCart, useCollapsingPromo, useSearchKeyboard, cartUrl, homeUrl} from './version.js';
+document.querySelector('main > a').href = homeUrl;
+document.body.classList.add('v' + version);
+document.body.classList.toggle('modal-products', useModalDish);
+if (usePromoHeader) {
+  document.body.classList.add('promo-header');
+  const catalog = document.querySelector('main.catalog');
+  catalog.querySelector('.brand').src = 'assets/home/logo.svg';
+  catalog.querySelector('.language img').src = 'assets/home/country.svg';
+  catalog.querySelector('#search').placeholder = 'Найти блюдо';
+  mountPromotions(catalog);
+}
+if (useModalCart) {
+  document.querySelector('.basket').prepend(document.querySelector('.thumbnails'));
+}
+
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('nav');
+const search = document.querySelector('#search');
+if (useCollapsingPromo) mountCatalogScroll(document.querySelector('main.catalog'), menu);
+let cart = readCart();
+const path = name => name === 'sauces' ? 'assets/catalog/sauces.png' : `assets/catalog/webp/${name}.webp`;
+const cards = [];
+const groups = [];
+const template = document.querySelector('#product');
+
+const isAvailable = name => allAvailable || !rolls[name].unavailable;
+
+function image(name) {
+  const img = new Image();
+  img.src = path(name);
+  img.alt = '';
+  return img;
+}
+
+function updateBasket() {
+  const previews = Object.keys(cart.lines).slice(0, useModalCart ? 3 : 5).reverse().map(id => {
+    const img = new Image();
+    img.src = meal(id).photo;
+    img.alt = '';
+    return img;
+  });
+  document.querySelector('.thumbnails').replaceChildren(...previews);
+  document.querySelector('.basket output').textContent = rubles(totals(cart).price);
+  for (const {card, name} of cards) {
+    if (!isAvailable(name)) continue;
+    const count = cart.lines[name]?.count ?? 0;
+    card.querySelector('output').textContent = count || '';
+    card.classList.toggle('selected', count > 0);
+  }
+}
+
+function changeLine(name, item) {
+  if (!item.count) delete cart.lines[name];
+  else {
+    const {count, extras, accessories, noodle, removed} = item;
+    cart.lines[name] = {count, extras, accessories, noodle, removed: [...(removed ?? [])]};
+  }
+  saveCart(cart);
+  updateBasket();
+}
+
+function applyCardOffer(card, name, product) {
+  const {isNew, sale, value} = cardOffers[name] ?? {};
+  card.querySelector('strong').replaceWith(document.querySelector('#card-price').content.cloneNode(true));
+  const tags = document.querySelector('#card-tags').content.firstElementChild.cloneNode(true);
+  if (!isNew && product.badge !== 'NEW') tags.querySelector('.tag-new').remove();
+  if (sale) {
+    const previous = card.querySelector('del');
+    previous.textContent = rubles(Math.round(product.price / 0.9));
+    previous.hidden = false;
+  } else tags.querySelector('.tag-sale').remove();
+  const benefit = tags.querySelector('.tag-value');
+  if (value) {
+    benefit.src = `assets/catalog/card/value${value}.svg`;
+    benefit.alt = `Выгода ${value}%`;
+  } else if (!sale) benefit.remove();
+  if (tags.childElementCount) card.querySelector('.photo').append(tags);
+}
+
+function makeProduct(name) {
+  const card = template.content.firstElementChild.cloneNode(true);
+  cards.push({name, card});
+  const product = rolls[name];
+  card.querySelector('img').src = wideCards[name] ?? product.photo;
+  card.classList.toggle('wide', name in wideCards);
+  const open = card.querySelector('.open-dish');
+  open.textContent = product.name;
+  open.onclick = () => {
+    const item = {name, ...cart.lines[name]};
+    openDish(item, () => changeLine(name, item));
+  };
+  card.querySelector('small').textContent = product.portion;
+  if (useModalDish) {
+    card.querySelector('p').remove();
+    applyCardOffer(card, name, product);
+  } else {
+    card.querySelector('p').textContent = product.description;
+    if (product.badge) card.querySelector('.photo').dataset.badge = product.badge;
+  }
+  card.querySelector('strong').textContent = rubles(product.price);
+  if (!isAvailable(name)) {
+    open.disabled = true;
+    card.querySelector('.counter').remove();
+    card.querySelector('.unavailable').hidden = false;
+    return card;
+  }
+  for (const delta of [-1, 1]) {
+    card.querySelector(delta > 0 ? '.plus' : '.minus').onclick = () => {
+      const line = cart.lines[name] ?? {count: 0};
+      changeLine(name, {...line, count: Math.max(0, line.count + delta)});
+    };
+  }
+  return card;
+}
+
+function promo(name) {
+  const tile = document.createElement('div');
+  tile.className = 'promo ' + name;
+  tile.append(image(name));
+  tile.firstChild.alt = 'Освежающие новинки';
+  return tile;
+}
+
+for (const {title, items} of sections) {
+  const section = document.createElement('section');
+  const heading = document.createElement('h2');
+  heading.textContent = title;
+  section.append(heading);
+  for (const name of items) {
+    section.append(name === 'berries' ? promo(name) : makeProduct(name));
+  }
+  menu.append(section);
+  groups.push(section);
+}
+
+const empty = document.createElement('p');
+menu.append(empty);
+empty.hidden = true;
+
+const normalize = text => text.toLowerCase().replaceAll('ё', 'е');
+
+function filter() {
+  const query = normalize(search.value.trim());
+  for (const entry of nav.children) entry.setAttribute("aria-pressed", "false");
+  groups.forEach((group, i) => {
+    const {title, items} = sections[i];
+    items.forEach((id, index) => {
+      const dish = rolls[id];
+      group.children[index + 1].hidden = !!query && (!dish ||
+        !normalize([title, dish.name, dish.description].join(' ')).includes(query));
+    });
+    group.hidden = !group.querySelector('article:not([hidden])');
+  });
+  empty.hidden = groups.some(group => !group.hidden);
+  empty.textContent = 'Ничего не найдено';
+  menu.scrollTop = 0;
+}
+search.addEventListener('input', filter);
+if (useSearchKeyboard) mountSearchKeyboard(document.querySelector('main.catalog'), search);
+
+categories.forEach(([title, name, target], i) => {
+  const button = document.createElement('button');
+  const icon = document.createElement('span');
+  if (typeof name === 'number') {
+    icon.className = 'category-cell';
+    icon.style.backgroundPosition = `${name % 3 * 50}% ${Math.floor(name / 3) * 50}%`;
+  } else {
+    icon.className = name;
+    icon.append(image(name));
+  }
+  button.append(icon, title);
+  button.setAttribute('aria-pressed', String(target === 0));
+  button.onclick = () => {
+    if (search.value) {
+      search.value = '';
+      filter();
+    }
+    for (const entry of nav.children) entry.setAttribute('aria-pressed', String(entry === button));
+    groups.forEach(group => { group.hidden = target === undefined; });
+    empty.hidden = target !== undefined;
+    if (!empty.hidden) empty.textContent = 'В этой категории пока нет блюд';
+    else menu.scrollTo({ top: groups[target].offsetTop - groups[0].offsetTop, behavior: 'smooth' });
+  };
+  nav.append(button);
+});
+
+const sheet = document.querySelector('#cart-sheet');
+document.querySelector('.basket').onclick = () => {
+  if (!useModalCart) return location.assign(cartUrl);
+  const frame = document.createElement('iframe');
+  frame.title = 'Корзина';
+  frame.src = cartUrl;
+  sheet.replaceChildren(frame);
+  sheet.showModal();
+};
+sheet.onclose = () => {
+  sheet.replaceChildren();
+  cart = readCart();
+  updateBasket();
+};
+window.addEventListener('pageshow', event => {
+  if (event.persisted) {
+    cart = readCart();
+    updateBasket();
+  }
+});
+updateBasket();

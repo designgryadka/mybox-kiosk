@@ -1,0 +1,37 @@
+/* V3 search keyboard. Not in Figma, the keys repeat the promo code keyboard. */
+.search-keyboard {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  padding: 32rem 24rem 40rem;
+  border-radius: 56rem 56rem 0 0;
+  background: #f4f4f5;
+  box-shadow: 0 -8rem 48rem #0000002e;
+}
+.search-keyboard > div { display: flex; justify-content: center; gap: 8rem }
+.search-keyboard > div + div { margin-top: 12rem }
+.search-keyboard button {
+  flex: 0 0 78rem;
+  height: 94rem;
+  color: black;
+  background: white;
+  border-radius: 20rem;
+  border-bottom: 1rem solid #d8d8de;
+  box-shadow: 0 4rem 4rem #00000014;
+  font: 500 36rem/1 Inter, sans-serif;
+}
+.search-keyboard .erase { flex-basis: 164rem; background: white url("../../../assets/cart/erase.svg") center / 32rem no-repeat }
+.search-keyboard .space { flex-basis: 680rem; font-size: 28rem; color: #71717b }
+.search-keyboard .done { flex-basis: 250rem; border: none; background: var(--orange); color: white; font: 500 36rem/1 Juneau }
+/* The last results can be scrolled above the keyboard. */
+.typing .menu, .typing nav { padding-bottom: 520rem }
+
+.v3 #search:focus { outline: 2rem solid white; outline-offset: 0 }
+.v3 #search::-webkit-search-cancel-button {
+  appearance: none;
+  width: 64rem;
+  height: 64rem;
+  margin-right: -20rem;
+  background: white;
+  mask: url("../../../assets/cart/close.svg") center / 30rem no-repeat;
+}

@@ -1,4 +1,5 @@
 import {mountPromotions} from './promotions.js';
+import {mountBannerStrip} from './banner-strip.js';
 import {mountCatalogScroll} from './catalog-scroll.js';
 import {mountSearchKeyboard} from './search-keyboard.js';
 import { rolls } from './rolls.js';
@@ -6,7 +7,7 @@ import { readCart, saveCart, totals, meal, rubles } from './cart-data.js';
 import { openDish } from './dish.js';
 import { categories, sections, cardOffers, wideCards, allAvailable } from './catalog-data.js';
 
-import {version, usePromoHeader, useModalDish, useModalCart, useCollapsingPromo, useSearchKeyboard, cartUrl, homeUrl} from './version.js';
+import {version, usePromoHeader, useBannerStrip, useModalDish, useModalCart, useCollapsingPromo, useSearchKeyboard, cartUrl, homeUrl} from './version.js';
 document.querySelector('main > a').href = homeUrl;
 document.body.classList.add('v' + version);
 document.body.classList.toggle('modal-products', useModalDish);
@@ -17,6 +18,11 @@ if (usePromoHeader) {
   catalog.querySelector('.language img').src = 'assets/home/country.svg';
   catalog.querySelector('#search').placeholder = 'Найти блюдо';
   mountPromotions(catalog);
+}
+if (useBannerStrip) {
+  const catalog = document.querySelector('main.catalog');
+  catalog.querySelector('#search').placeholder = 'Найти блюдо';
+  mountBannerStrip(catalog);
 }
 if (useModalCart) {
   document.querySelector('.basket').prepend(document.querySelector('.thumbnails'));
