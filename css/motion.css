@@ -111,6 +111,6 @@
 .motion .in-app { animation: rise 640ms var(--ease-out) 120ms backwards }
 
 /* First screen: the words of a slide come one after another. */
-.motion .pitch > * { animation: rise 640ms var(--ease-out) 180ms backwards }
-.motion .pitch > :nth-child(2) { animation-delay: 270ms }
-.motion .pitch > :nth-child(3) { animation-delay: 360ms }
+.motion .pitch > * { animation: rise 760ms var(--ease-out) 380ms backwards }
+.motion .pitch > :nth-child(2) { animation-delay: 480ms }
+.motion .pitch > :nth-child(3) { animation-delay: 580ms }

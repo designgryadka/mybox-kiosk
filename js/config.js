@@ -17,4 +17,6 @@ export const config = Object.freeze({
   ]
 });
 
-export const homeSlideDuration = 3000; // Shorter than the 5 s videos, so each one resumes on its next turn.
+export const homeSlideDuration = 5000;
+// The first screen changes slides slower and softer than the promo header of the catalog.
+export const homeSlideMotion = {duration: 900, easing: 'cubic-bezier(.5, 0, .15, 1)'};

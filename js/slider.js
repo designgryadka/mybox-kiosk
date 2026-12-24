@@ -1,6 +1,7 @@
 import {config} from './config.js';
 
-export function startSlider(root, slides, dots, duration = config.dwell) {
+export function startSlider(root, slides, dots, duration = config.dwell,
+  motion = {duration: 450, easing: 'ease-in-out'}) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let current = -1;
   let start;
@@ -19,20 +20,24 @@ export function startSlider(root, slides, dots, duration = config.dwell) {
         // Only the slides themselves, the words inside have their own entrance.
         for (const animation of layer.getAnimations()) animation.cancel();
         layer.hidden = layer !== previous && layer !== slide;
+        if (layer.hidden) layer.querySelector('video')?.pause();
       }
-      if (reduced.matches) previous.hidden = true;
+      // The video of the leaving slide plays until it is out of sight, a frozen picture would be noticeable.
+      const leave = () => {
+        previous.hidden = true;
+        previous.querySelector('video')?.pause();
+      };
+      if (reduced.matches) leave();
       else {
-        const motion = {duration: 450, easing: 'ease-in-out'};
         const exit = previous.animate({transform: ['none', 'translateX(' + -direction * 100 + '%)']},
           {...motion, fill: 'forwards'});
         exit.onfinish = () => {
-          previous.hidden = true;
+          leave();
           exit.cancel();
         };
         slide.animate({transform: ['translateX(' + direction * 100 + '%)', 'none']}, motion);
       }
     }
-    previous?.querySelector('video')?.pause();
     const video = slide.querySelector('video');
     if (video && current !== -1) {
       video.play().catch(() => {}); // The poster stays visible if autoplay is blocked.

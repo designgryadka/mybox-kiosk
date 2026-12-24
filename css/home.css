@@ -66,15 +66,15 @@ html { font-size: min(calc(100vw / 1080), calc(100dvh / 1920)) }
 .pitch small { font-size: 28rem }
 .menu-trigger {
   position: absolute;
-  left: 323rem;
+  left: 214.5rem;
   bottom: 80rem;
-  width: 434rem;
-  height: 90rem;
-  padding-right: 4rem;
+  width: 651rem;
+  height: 135rem;
+  padding-right: 6rem;
   border-radius: 100rem;
   background: linear-gradient(#ffd8bd, #fda475 5.55%, #fc7b50 23%, #fb5e29 61%, #fa6705 92%);
-  box-shadow: inset 0 .645rem .645rem #ffffff40, inset 0 2.741rem 2.741rem #ffffff40;
-  font: 500 38rem Juneau;
+  box-shadow: inset 0 .967rem .967rem #ffffff40, inset 0 4.111rem 4.111rem #ffffff40;
+  font: 500 57rem Juneau;
 }
 .menu-trigger:active { filter: brightness(.87) }
 .home #status { position: absolute; top: 90rem; right: 32rem; z-index: 5; pointer-events: none }
@@ -95,7 +95,7 @@ html { font-size: min(calc(100vw / 1080), calc(100dvh / 1920)) }
 @keyframes menu-wave {
   0% { inset: 0; opacity: 0; animation-timing-function: ease-out }
   14% { opacity: .18; animation-timing-function: ease-in-out }
-  100% { inset: -50rem; opacity: 0 }
+  100% { inset: -75rem; opacity: 0 }
 }
 
 @font-face { font-family: Juneau; font-weight: 400; src: url("../assets/fonts/Juneau-Regular.ttf"); font-display: swap }

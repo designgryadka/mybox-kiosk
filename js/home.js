@@ -1,6 +1,6 @@
 import './motion.js';
 import './order.js';
-import {homeSlideDuration} from './config.js';
+import {homeSlideDuration, homeSlideMotion} from './config.js';
 import {version, homeUrl} from './version.js';
 import {forgetCustomer} from './cart-data.js';
 import {startSlider} from './slider.js';
@@ -15,4 +15,4 @@ if (version === 3) {
 // Every logo leads here, and a new order starts without the previous customer.
 forgetCustomer();
 addEventListener('pageshow', event => { if (event.persisted) forgetCustomer(); });
-startSlider(home, home.querySelector('.home-slides'), home.querySelector('.promo-dots'), homeSlideDuration);
+startSlider(home, home.querySelector('.home-slides'), home.querySelector('.promo-dots'), homeSlideDuration, homeSlideMotion);
