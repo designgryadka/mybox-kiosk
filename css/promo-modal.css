@@ -19,11 +19,16 @@ body:not(.v3) .code .ticket { display: none }
   background: white;
   box-shadow: 0 1.35rem 5.4rem #00000017, 0 0 64.6rem #4d4d4d1f;
 }
+/* Twelve Russian letters fit the row of ten digits, so the letter rows have narrower keys and gaps. */
+.v3 .code .keyboard > div:not(:first-child) { gap: 8rem }
+.v3 .code .keyboard > div:nth-child(3) { width: 879rem }
+.v3 .code .keyboard > div:last-child { width: 960rem }
+.v3 .code .keyboard .erase { flex-basis: 153rem }
 /* Chrome puts the caret of an empty centred field in the middle of the placeholder,
-   so the caret in front of the text is drawn as a background. */
+   so the caret in front of the text is drawn as a background. Its offset depends on the placeholder text. */
 .v3 .code input:placeholder-shown { caret-color: transparent; text-indent: 15rem }
 .v3 .code input:placeholder-shown:focus {
-  background: white linear-gradient(#ff6900, #ff6900) 172rem 35rem / 3.5rem 41rem no-repeat;
+  background: white linear-gradient(#ff6900, #ff6900) 192rem 35rem / 3.5rem 41rem no-repeat;
   animation: promo-caret 1.06s step-end infinite;
 }
 @keyframes promo-caret { 50% { background-size: 0 0 } }
