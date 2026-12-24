@@ -97,8 +97,6 @@
 @keyframes cell-in { from { scale: .9 } }
 
 /* Checkout. */
-.motion .mascot { animation: mascot-in 800ms var(--spring) 100ms backwards }
-@keyframes mascot-in { from { opacity: 0; translate: 0 90rem } }
 .motion .checkout-page :is(.customer, .login, form > *, .totals) { animation: rise 560ms var(--ease-out) backwards }
 .motion .checkout-page form > :nth-child(1) { animation-delay: 80ms }
 .motion .checkout-page form > :nth-child(2) { animation-delay: 150ms }

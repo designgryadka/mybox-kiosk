@@ -17,11 +17,7 @@
 <body>
   <main class="kiosk catalog cart checkout-page">
     <div class="checkout-scroll" tabindex="0" aria-label="Оформление заказа">
-      <div class="scene" aria-hidden="true">
-        <canvas class="snow-back"></canvas>
-        <img class="mascot" src="assets/checkout/cat-orange.webp" alt="">
-        <canvas class="snow-front"></canvas>
-      </div>
+      <div class="scene"></div>
       <div class="bar">
         <a class="home-link" aria-label="На первый экран"><img src="assets/home/logo.svg" alt="MYBOX"></a>
         <div class="language"><img src="assets/images/country.svg" alt="">RU</div>
@@ -34,7 +30,7 @@
       <div class="login" hidden>
         <div>
           <h2>Авторизуйся</h2>
-          <p>Чтобы копить баллы и оплачивать часть покупки!</p>
+          <p>Чтобы копить или тратить майбаксы</p>
         </div>
         <button type="button" class="tonal">Войти</button>
       </div>
@@ -49,13 +45,13 @@
           <label class="qr"><input type="radio" name="payment" value="qr"><img src="assets/checkout/qr.webp" alt="">Qr-код</label>
           <label class="card-payment"><input type="radio" name="payment" value="card"><img src="assets/checkout/card.webp" alt="">Банковская карта</label>
         </fieldset>
-        <button type="button" class="spend" role="switch" hidden>
+        <button type="button" class="spend" role="switch">
           <i></i>
-          <span><b></b><small>Ты можешь оплатить бонусами часть заказа. Мы пришлём на указанный номер СМС с кодом подтверждения</small></span>
+          <span><b></b><small>Ты можешь оплатить бонусами часть заказа. Мы пришлём на&nbsp;указанный номер СМС с кодом подтверждения</small></span>
         </button>
         <fieldset class="receipts" aria-label="Чек">
           <label><input type="radio" name="receipt" value="paper">Бумажный чек</label>
-          <label><input type="radio" name="receipt" value="electronic"><span>Чек на e-mail</span></label>
+          <label><input type="radio" name="receipt" value="electronic"><span>Чек на email</span></label>
         </fieldset>
       </form>
       <dl class="totals"></dl>
@@ -77,6 +73,5 @@
       <div class="actions"><button class="orange">Сохранить</button></div>
     </form>
   </dialog>
-  <script type="module" src="js/snow.js"></script>
 </body>
 </html>

@@ -42,15 +42,14 @@ function render() {
   find('.customer').hidden = !known;
   if (known) find('.customer-phone b').textContent = formatPhone(cart.phone);
   find('.login').hidden = known;
-  find('.spend').hidden = !known;
   find('.spend').ariaChecked = Boolean(cart.spendBonus);
   for (const [name, value] of Object.entries(defaults)) form.elements[name].value = cart[name] ?? value;
 
-  find('.receipts span').textContent = email() || 'Чек на e-mail';
+  find('.receipts span').textContent = 'Чек на ' + (email() || 'email');
 
   const rows = [
     totalRow('Позиций в заказе', count),
-    totalRow(known ? 'Майбаксы за заказ' : 'Ты можешь заработать майбаксов', reward, 'M¥')
+    totalRow(known ? 'Ты заработаешь майбаксов' : 'Ты можешь заработать майбаксов', reward, 'M¥')
   ];
   if (cart.promo) rows.push(totalRow('Промокод', cart.promo));
   rows.push(totalRow('Итого', rubles(price)));
@@ -77,8 +76,9 @@ find('.receipts [value=electronic]').onclick = event => {
     render();
   });
 };
-// Spending has to be confirmed with a code, switching it off does not.
+// Spending has to be confirmed with a code, switching it off does not. A guest logs in first.
 find('.spend').onclick = async () => {
+  if (!cart.phone) return location.assign(loginUrl);
   if (!cart.spendBonus && !await confirmBySms()) return;
   cart.spendBonus = !cart.spendBonus;
   find('.spend').ariaChecked = cart.spendBonus;
