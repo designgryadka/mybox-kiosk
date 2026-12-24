@@ -1,4 +1,4 @@
-/* V3 checkout. Figma 265:33736 with a phone number and 301:38899 without it. */
+/* V3 checkout. Figma 490:26232 with a phone number and 491:26507 without it. */
 .checkout-scroll {
   position: relative;
   height: 100%;
@@ -9,16 +9,20 @@
   padding-bottom: 170rem;
 }
 .checkout-scroll::-webkit-scrollbar { display: none }
-.scene { position: absolute; inset: 0 0 auto; height: 700rem; overflow: hidden; background: url("../assets/checkout/scene.webp") 0 0 / 100% 100% }
-/* The snow melts away before the white ground and the customer's name. */
-.scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(black 60%, transparent 84%) }
-.mascot { position: absolute; left: 209rem; top: 150rem; width: 661rem }
-.checkout-page .bar { position: relative; height: 595rem; padding: 39rem 28rem }
+.scene { position: absolute; inset: 0 0 auto; height: 440rem; background: url("../assets/checkout/header.webp") 0 0 / 100% 100% }
+.checkout-page .bar { position: relative; height: 381rem; padding: 38rem 28rem }
+.checkout-page .home-link { width: 135rem }
 .checkout-page .home-link img { mask: url("../assets/home/mask.svg") center / contain no-repeat }
-.checkout-page .language { top: 24rem; right: 23rem; width: 122rem; padding-left: 48rem; overflow: hidden; color: white; box-shadow: inset 0 0 1rem #fffa }
+.checkout-page .language { top: 24rem; right: 24rem; width: 122rem; padding-left: 48rem; overflow: hidden }
 .checkout-page .language img { left: -28rem }
+.checkout-page .language, .customer p, .login {
+  background: #ffffff3d;
+  box-shadow: inset 0 0 0 1rem #fff3c8cc;
+  backdrop-filter: blur(4rem);
+}
+.guest .language { background: #00000012 }
 
-.customer { position: relative; height: 212rem; padding-top: 6rem; text-align: center }
+.customer { position: absolute; inset: 106rem 0 auto; text-align: center; color: #09090b }
 .customer h1 { margin: 0; font: 500 56rem/56rem Juneau }
 .customer-phone { display: flex; justify-content: center; align-items: center; gap: 16rem; margin-top: 8rem; font: 400 28rem/33rem Juneau }
 .customer-phone b { font-weight: inherit }
@@ -27,45 +31,45 @@
   width: 58rem;
   height: 58rem;
   border-radius: 50%;
-  background: url("../assets/checkout/edit.svg") center / 30rem no-repeat, radial-gradient(100% 100% at 50% 0, #f2f2f2, white);
-  box-shadow: inset 0 2.98rem 2.41rem white, 0 1rem 4rem #00000017, 0 0 48rem #4d4d4d1a;
+  background: url("../assets/checkout/edit.svg") center / 30rem no-repeat, #00000012;
+  box-shadow: inset 0 0 0 1rem #fff3c899;
 }
 /* Larger touch area around the small button. */
 .customer-phone button::after { content: ""; position: absolute; inset: -16rem }
-.customer p { margin-top: 8rem; font: 400 32rem/38rem Juneau; color: #71717b }
-.customer span { color: #ff6900 }
+.customer p { width: fit-content; margin: 28rem auto 0; padding: 12rem 24rem; border-radius: 40rem; font: 400 32rem/38rem Juneau }
+.customer span { font-weight: 700 }
 .login {
-  position: relative;
+  position: absolute;
+  inset: 151rem 56rem auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 132rem;
-  margin: 32rem 40rem 30rem;
-  padding: 0 19rem 0 31rem;
-  border: 1rem solid #d4d4d8;
-  border-radius: 28rem 100rem 100rem 28rem;
-  background: #fb622e14;
+  height: 138rem;
+  padding: 0 24rem 0 44rem;
+  border-radius: 100rem;
+  color: #09090b;
 }
 .login h2 { margin: 0; font: 500 36rem/36rem Juneau }
 .login p { margin-top: 8rem; font: 400 28rem/28rem Juneau; opacity: .6 }
-.login button { width: 176rem }
+.login button { width: 175rem; padding-right: 4rem }
 
 .checkout-page fieldset { min-width: 0; margin: 0; padding: 0; border: none }
 .checkout-page input { position: absolute; opacity: 0; pointer-events: none }
 .checkout-page label { cursor: pointer }
 .checkout-page label:has(:focus-visible), .spend:focus-visible { outline: 4rem solid #222; outline-offset: 5rem }
-.checkout-page form { position: relative; padding: 0 40rem 52rem }
+.checkout-page form { position: relative; padding: 40rem 56rem 65rem; border-radius: 64rem 64rem 0 0; background: white }
 .tiles { display: flex; gap: 24rem }
-.tiles legend { padding: 0; margin-bottom: 20rem; font: 500 36rem/32rem Juneau; color: #9f9fa9 }
+.tiles legend { padding: 0; margin-bottom: 12rem; font: 500 32rem/38rem Juneau; color: #9f9fa9 }
 .tiles + .tiles { margin-top: 50rem }
 .tiles label {
   position: relative;
-  width: 488rem;
+  width: 472rem;
   height: 280rem;
   padding-top: 209rem;
   overflow: hidden;
   border-radius: 28rem;
   text-align: center;
+  text-indent: -4rem;
   font: 400 32rem/32rem Juneau;
   background: white;
   box-shadow: 0 1rem 4rem #00000017, 0 0 48rem #4d4d4d1a;
@@ -75,12 +79,12 @@
 .tiles label:has(:checked)::after { border: 2rem solid #ff6900 }
 .tiles img { position: absolute; top: 0; z-index: -1 }
 .tiles label { isolation: isolate }
-.tray img { left: 105rem; width: 288rem }
-.takeaway img { left: 96rem; width: 300rem }
-.qr img { left: 109rem; width: 269rem }
-.card-payment img { left: 145rem; top: 12rem; width: 192rem }
+.tray img { left: 97rem; width: 288rem }
+.takeaway img { left: 99rem; top: 11rem; width: 279rem }
+.qr img { left: 101rem; width: 269rem }
+.card-payment img { left: 167rem; top: 43rem; width: 148rem }
 
-.spend { display: flex; align-items: center; gap: 20rem; width: 100%; height: 106rem; margin-top: 30rem; text-align: left; background: none }
+.spend { display: flex; align-items: center; gap: 20rem; width: 100%; height: 90rem; margin-top: 70rem; text-align: left; background: none }
 .spend i { flex: none; position: relative; width: 159rem; height: 90rem; border-radius: 999rem; background: #00000012; transition: background 200ms }
 .spend i::before {
   content: "";
@@ -97,8 +101,8 @@
 .spend[aria-checked=true] i { background: #ff6900 }
 .spend[aria-checked=true] i::before { background: white; transform: translateX(68rem) }
 .spend b { display: block; font: 500 36rem/32rem Juneau }
-.spend small { display: block; margin-top: 8rem; font: 400 22rem/25rem Juneau; opacity: .6 }
-.checkout-page .receipts { display: flex; gap: 20rem; margin-top: 50rem }
+.spend small { display: block; max-width: 617rem; margin-top: 8rem; font: 400 22rem/25rem Juneau; opacity: .6 }
+.checkout-page .receipts { display: flex; gap: 20rem; margin-top: 78rem }
 .receipts label {
   flex: none;
   height: 80rem;
@@ -116,7 +120,7 @@
   --edge: #0000000a, transparent;
   position: relative;
   margin: 0;
-  padding: 28rem 73rem 52rem;
+  padding: 28rem 56rem 52rem;
   border-image: url("../assets/checkout/receipt.webp") 0 0 30 fill / 0 0 30rem;
 }
 /* Soft shadow along the edges, it stops above the torn bottom of the receipt. */
@@ -133,6 +137,7 @@
 .totals div { position: relative; display: flex; justify-content: space-between; padding: 2rem 0; font: 400 32rem/32rem Juneau; color: black }
 .totals div + div { margin-top: 20rem }
 .totals dd { margin: 0; font-weight: 500 }
+.guest .totals div:nth-child(2) { color: #71717b }
 .totals span { background: var(--orange); background-clip: text; color: transparent }
 .totals div:last-child { padding-top: 24rem; font-size: 36rem }
 .totals div:last-child::before {
@@ -140,7 +145,7 @@
   position: absolute;
   inset: 1rem 0 auto;
   height: 2rem;
-  background: repeating-linear-gradient(to right, #9f9fa9 0 18rem, transparent 18rem 32rem) -8rem 0;
+  background: repeating-linear-gradient(to right, #d4d4d8 0 21.6rem, transparent 21.6rem 40.3rem) -9.6rem 0;
 }
 .totals div:last-child dd { font-weight: 700 }
 
@@ -151,7 +156,6 @@
   margin-left: auto;
   box-shadow: inset 0 .645rem .645rem #ffffff40, inset 0 2.741rem 2.741rem #ffffff40;
 }
-.guest .pay { width: 587rem }
 /* Window for the electronic receipt address. Figma 398:21089.
    Taller than in the design by one row of keys: an address needs @ and a dot. */
 .mail { inset: 453rem 0 20rem; height: 1447rem; border-radius: 72rem; background: linear-gradient(white 676rem, #f4f4f5 676rem) }
