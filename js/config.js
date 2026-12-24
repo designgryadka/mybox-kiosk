@@ -17,4 +17,4 @@ export const config = Object.freeze({
   ]
 });
 
-export const homeSlideDuration = 5042; // One complete Tom Yam video loop, in ms.
+export const homeSlideDuration = 3000; // Shorter than the 5 s videos, so each one resumes on its next turn.

@@ -35,7 +35,6 @@ export function startSlider(root, slides, dots, duration = config.dwell) {
     previous?.querySelector('video')?.pause();
     const video = slide.querySelector('video');
     if (video && current !== -1) {
-      video.currentTime = 0;
       video.play().catch(() => {}); // The poster stays visible if autoplay is blocked.
     }
     current = next;
