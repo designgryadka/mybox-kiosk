@@ -14,6 +14,8 @@ export const useProductCard = version === 3;
 export const useCollapsingPromo = version === 3;
 // V3 search opens its own keyboard, a kiosk browser may have none.
 export const useSearchKeyboard = version === 3;
+// MYBOX promo codes are Russian letters and digits.
+export const useRussianPromo = version === 3;
 export const useHorizontalMenu = version === 2;
 export const useModalCart = version === 2;
 // V3 offers loyalty points between the cart and the checkout page.

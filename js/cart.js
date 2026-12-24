@@ -3,9 +3,9 @@ import {roll, bump, fold} from './motion.js';
 import {accompaniments} from './dish-options.js';
 import {extras, noodleNames} from './catalog-data.js';
 import {readCart, saveCart, meal, totals, sides, unitPrice, rubles} from './cart-data.js';
-import {createKeyboard, letters} from './keyboard.js';
+import {createKeyboard, letters, promoKeys} from './keyboard.js';
 
-import {version, useModalCart, useBonusStep, catalogUrl, bonusUrl, checkoutUrl} from './version.js';
+import {version, useModalCart, useBonusStep, useRussianPromo, catalogUrl, bonusUrl, checkoutUrl} from './version.js';
 document.body.classList.add('v' + version);
 let cart = readCart();
 const find = selector => document.querySelector(selector);
@@ -149,7 +149,7 @@ promo.querySelector('form').onsubmit = event => {
   promo.close();
 };
 
-createKeyboard(find('.keyboard'), field, letters);
+createKeyboard(find('.keyboard'), field, useRussianPromo ? promoKeys : letters);
 window.addEventListener('pageshow', event => {
   if (event.persisted) {
     cart = readCart();

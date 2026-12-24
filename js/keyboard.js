@@ -1,4 +1,6 @@
 export const russian = ['ЙЦУКЕНГШЩЗХЪ', 'ФЫВАПРОЛДЖЭ', 'ЯЧСМИТЬБЮ⌫', ' '];
+// Promo codes mix digits and Russian letters, Ё included.
+export const promoKeys = ['1234567890', 'ЙЦУКЕНГШЩЗХЪ', 'ФЫВАПРОЛДЖЭ', 'ЯЧСМИТЬБЮЁ⌫'];
 export const letters = ['1234567890', 'QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM⌫'];
 
 // Fills the root with rows of keys that type into the field at the caret.
