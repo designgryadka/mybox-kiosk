@@ -77,6 +77,22 @@ html { font-size: min(calc(100vw / 1080), calc(100dvh / 1920)) }
   font: 500 57rem Juneau;
 }
 .menu-trigger:active { filter: brightness(.87) }
+/* V3, Figma 507:27020. The rest of the look is shared with the first screen of V1 in css/styles.css. */
+.home .choices { position: absolute; top: 1565rem; left: 60rem }
+.home .choices button {
+  border-radius: 44rem;
+  background: white;
+  box-shadow: inset 0 0 0 1rem #d4d4d8, 0 1rem 4rem #00000017, 0 0 48rem #4d4d4d1a;
+  color: #09090b;
+  font: 400 40rem/32rem Juneau;
+}
+.home .choices button::before { background: linear-gradient(#ffd8bd, #fda475 5.55%, #fc7b50 23%, #fb5e29 61%, #fa6705 92%); box-shadow: none }
+.home .choices button:is(:active, .pressed, .chosen) { color: white; box-shadow: none }
+.home .choices button:is(:active, .pressed, .chosen)::before { opacity: 1 }
+.home .choices button:is(:active, .pressed) img { transform: translateX(-50%) }
+.home .choices img { top: -2rem }
+.home .choices [data-order=dine-in] img { margin-left: 3rem }
+.home .choices span { top: 223rem }
 .home #status { position: absolute; top: 90rem; right: 32rem; z-index: 5; pointer-events: none }
 @media (prefers-reduced-motion: no-preference) {
   .menu-trigger::before,
