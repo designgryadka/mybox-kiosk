@@ -42,7 +42,7 @@
         </fieldset>
         <fieldset class="tiles">
           <legend>Способ оплаты</legend>
-          <label class="qr"><input type="radio" name="payment" value="qr"><img src="assets/checkout/qr.webp" alt="">Qr-код</label>
+          <label class="qr"><input type="radio" name="payment" value="qr"><img src="assets/checkout/qr.webp" alt="">СБП</label>
           <label class="card-payment"><input type="radio" name="payment" value="card"><img src="assets/checkout/card.webp" alt="">Банковская карта</label>
         </fieldset>
         <button type="button" class="spend" role="switch">
@@ -50,9 +50,10 @@
           <span><b></b><small>Ты можешь оплатить бонусами часть заказа. Мы пришлём на&nbsp;указанный номер СМС с кодом подтверждения</small></span>
         </button>
         <fieldset class="receipts" aria-label="Чек">
+          <label><input type="radio" name="receipt" value="electronic">Чек на email</label>
           <label><input type="radio" name="receipt" value="paper">Бумажный чек</label>
-          <label><input type="radio" name="receipt" value="electronic"><span>Чек на email</span></label>
         </fieldset>
+        <button type="button" class="email" aria-haspopup="dialog"></button>
       </form>
       <dl class="totals"></dl>
     </div>
@@ -68,7 +69,10 @@
       <img src="assets/checkout/mail.webp" alt="">
       <h2 id="mail-title">Введи почту</h2>
       <p role="status">На неё придёт электронный чек</p>
-      <input inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="начни вводить" aria-label="Электронная почта">
+      <div class="mail-field">
+        <input inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="Введи почту" aria-label="Электронная почта">
+        <button type="button" class="wipe" aria-label="Очистить поле"></button>
+      </div>
       <div class="keyboard"></div>
       <div class="actions"><button class="orange">Сохранить</button></div>
     </form>

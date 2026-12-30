@@ -1,4 +1,4 @@
-/* V3 checkout. Figma 490:26232 with a phone number and 491:26507 without it. */
+/* V3 checkout. Figma 508:27425 with a phone number and 508:27490 without it. */
 .checkout-scroll {
   position: relative;
   height: 100%;
@@ -106,15 +106,31 @@
 .receipts label {
   flex: none;
   height: 80rem;
-  padding: 16rem 28rem;
+  padding: 16rem 32rem;
   border-radius: 999rem;
   font: 400 32rem/48rem Juneau;
   background: #00000012;
   box-shadow: inset 0 1.355rem 1.355rem #ffffff40, inset 0 5.76rem 5.76rem #ffffff40;
 }
-.receipts label:last-child { flex: 0 1 auto; min-width: 0 }
-.receipts span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
 .receipts label:has(:checked) { background: black; color: white }
+/* Opens the window with the address, it looks like the field there. Figma 508:27673. */
+.email {
+  display: block;
+  width: 100%;
+  height: 80rem;
+  margin-top: 30rem;
+  padding: 0 32rem 2rem;
+  overflow: hidden;
+  border-radius: 20rem;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 400 32rem/36rem Juneau;
+  color: #09090b;
+  background: #f4f4f5;
+}
+.email.empty { color: #9f9fa9 }
+.email.wrong { box-shadow: inset 0 0 0 2rem #fb2c36 }
 
 .totals {
   --edge: #0000000a, transparent;
@@ -156,16 +172,31 @@
   margin-left: auto;
   box-shadow: inset 0 .645rem .645rem #ffffff40, inset 0 2.741rem 2.741rem #ffffff40;
 }
-/* Window for the electronic receipt address. Figma 398:21089.
+/* Window for the electronic receipt address. Figma 508:28035.
    Taller than in the design by one row of keys: an address needs @ and a dot. */
 .mail { inset: 453rem 0 20rem; height: 1447rem; border-radius: 72rem; background: linear-gradient(white 676rem, #f4f4f5 676rem) }
-.mail form { padding-top: 344rem }
-.mail img { position: absolute; left: 327rem; top: 50rem; width: 386rem }
+.mail form { padding-top: 356rem }
+.mail img { position: absolute; left: 327rem; top: 64rem; width: 386rem }
 .mail h2 { line-height: 66rem }
 .mail p { margin-top: 8rem; font: 400 32rem/38rem Juneau; color: #71717b }
-.mail input { width: 674rem; height: 106rem; margin: 31rem auto 118rem; padding: 0 40rem; font-size: 43rem }
+.mail-field { position: relative; width: 640rem; margin: 32rem auto 131rem }
+.mail input {
+  width: 100%;
+  margin: 0;
+  padding: 0 88rem 2rem 32rem;
+  border: 2rem solid #ff6900;
+  border-radius: 20rem;
+  text-align: left;
+  color: #09090b;
+  background: #f4f4f5;
+  box-shadow: none;
+  caret-color: black;
+}
+.mail input:placeholder-shown + .wipe { display: none }
+.wipe { position: absolute; right: 0; top: 0; width: 88rem; height: 80rem; background: none }
+.wipe::before { content: ""; position: absolute; inset: 0; background: #71717b; mask: url("../assets/cart/close.svg") center / 40rem no-repeat }
 .mail.wrong p { color: #e7000b }
-.mail.wrong input { border-color: #e7000b }
+.mail.wrong input { border-color: #fb2c36 }
 .mail .keyboard > div:nth-child(4) { width: 816rem }
 .mail .keyboard > div:last-child { width: 377rem }
 @media (prefers-reduced-motion: reduce) {

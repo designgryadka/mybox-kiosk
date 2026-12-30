@@ -1,4 +1,4 @@
-import './motion.js';
+import {shake} from './motion.js';
 import './home-link.js';
 import {readCart, saveCart, totals, rubles} from './cart-data.js';
 import {cartUrl, catalogUrl, loginUrl, paymentUrl} from './version.js';
@@ -10,8 +10,8 @@ import {formatPhone} from './phone.js';
 
 const find = selector => document.querySelector(selector);
 const form = find('form');
-// Preselected so that a guest can pay without extra taps.
-const defaults = {service: 'tray', payment: 'card', receipt: 'paper'};
+// Preselected so that a guest has fewer taps before paying.
+const defaults = {service: 'tray', payment: 'card', receipt: 'electronic'};
 
 let cart;
 
@@ -45,7 +45,11 @@ function render() {
   find('.spend').ariaChecked = Boolean(cart.spendBonus);
   for (const [name, value] of Object.entries(defaults)) form.elements[name].value = cart[name] ?? value;
 
-  find('.receipts span').textContent = 'Чек на ' + (email() || 'email');
+  const field = find('.email');
+  field.hidden = form.elements.receipt.value !== 'electronic';
+  field.textContent = email() || 'Введи почту';
+  field.classList.toggle('empty', !email());
+  field.classList.remove('wrong');
 
   const rows = [
     totalRow('Позиций в заказе', count),
@@ -64,18 +68,14 @@ find('.spend b').textContent = `Списать ${balance} майбаксов`;
 form.onchange = event => {
   cart[event.target.name] = event.target.value;
   saveCart(cart);
+  render();
 };
-// Without an address the first tap asks for it, later taps on the chosen tag edit it.
-find('.receipts [value=electronic]').onclick = event => {
-  if (email() && cart.receipt !== 'electronic') return;
-  event.preventDefault();
-  editMail(email(), address => {
-    cart.email = address;
-    cart.receipt = 'electronic';
-    saveCart(cart);
-    render();
-  });
-};
+// The address is typed in a window: the keyboard over the page would hide the field.
+find('.email').onclick = () => editMail(email(), address => {
+  cart.email = address;
+  saveCart(cart);
+  render();
+});
 // Spending has to be confirmed with a code, switching it off does not. A guest logs in first.
 find('.spend').onclick = async () => {
   if (!cart.phone) return location.assign(loginUrl);
@@ -88,7 +88,14 @@ for (const button of document.querySelectorAll('.login button, .customer-phone b
   button.onclick = () => location.assign(loginUrl);
 }
 find('.to-menu').onclick = () => location.assign(catalogUrl);
-find('.pay').onclick = () => location.assign(paymentUrl);
+// There is nowhere to send the receipt without an address, so the empty field is pointed out.
+find('.pay').onclick = () => {
+  const field = find('.email');
+  if (field.hidden || email()) return location.assign(paymentUrl);
+  field.classList.add('wrong');
+  field.scrollIntoView({block: 'center', behavior: 'smooth'});
+  shake(field);
+};
 bindBack(find('footer a'), cartUrl);
 addEventListener('pageshow', event => { if (event.persisted) render(); });
 render();
