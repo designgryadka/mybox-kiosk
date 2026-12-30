@@ -2,6 +2,7 @@ import {mountPromotions} from './promotions.js';
 import {mountBannerStrip} from './banner-strip.js';
 import {mountCatalogScroll} from './catalog-scroll.js';
 import {mountCatalogNav} from './catalog-nav.js';
+import {mountVariantSwitch, mountTagPage, followGroups, stuckAt} from './catalog-variants.js';
 import {mountSearchKeyboard} from './search-keyboard.js';
 import {riseOnScroll, roll, bump, pop, fly} from './motion.js';
 import { rolls } from './rolls.js';
@@ -9,7 +10,7 @@ import { readCart, saveCart, totals, meal, rubles } from './cart-data.js';
 import { openDish } from './dish.js';
 import { categories, sections, cardOffers, wideCards, allAvailable } from './catalog-data.js';
 
-import {version, usePromoHeader, useBannerStrip, useModalDish, useModalCart, useCollapsingPromo, useNavToggle, useSearchKeyboard, cartUrl, homeUrl} from './version.js';
+import {version, usePromoHeader, useBannerStrip, useModalDish, useModalCart, useCollapsingPromo, useNavToggle, useSearchKeyboard, useVariantSwitch, catalogVariant, cartUrl, homeUrl} from './version.js';
 document.querySelector('main > a').href = homeUrl;
 document.body.classList.add('v' + version);
 document.body.classList.toggle('modal-products', useModalDish);
@@ -33,9 +34,14 @@ if (useModalCart) {
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('nav');
 const search = document.querySelector('#search');
-if (useCollapsingPromo) mountCatalogScroll(document.querySelector('main.catalog'), menu);
+const {tags} = catalogVariant;
+document.querySelector('main.catalog').classList.toggle('two-columns', catalogVariant.columns === 2);
+// The element that scrolls: the list of dishes, or the whole page with the tags.
+const scroller = tags ? mountTagPage(document.querySelector('main.catalog'), nav, menu, search) : menu;
+if (useCollapsingPromo) mountCatalogScroll(document.querySelector('main.catalog'), scroller, !tags);
+if (useVariantSwitch) mountVariantSwitch(document.querySelector('main.catalog'));
 let cart = readCart();
-if (useNavToggle) {
+if (useNavToggle && !tags) {
   // Kept with the order, so the column stays hidden after a visit to the basket.
   mountCatalogNav(document.querySelector('main.catalog'), nav, menu, !!cart.navHidden, hidden => {
     cart.navHidden = hidden;
@@ -174,7 +180,7 @@ for (const {title, items} of sections) {
   groups.push(section);
 }
 
-riseOnScroll(menu, menu.querySelectorAll('h2, article, .promo'));
+riseOnScroll(scroller, menu.querySelectorAll('h2, article, .promo'));
 
 const empty = document.createElement('p');
 menu.append(empty);
@@ -196,22 +202,25 @@ function filter() {
   });
   empty.hidden = groups.some(group => !group.hidden);
   empty.textContent = 'Ничего не найдено';
-  menu.scrollTop = 0;
+  scroller.scrollTop = tags ? stuckAt * parseFloat(getComputedStyle(document.documentElement).fontSize) : 0;
 }
 search.addEventListener('input', filter);
 if (useSearchKeyboard) mountSearchKeyboard(document.querySelector('main.catalog'), search);
 
+const goTo = tags && followGroups(scroller, nav, groups, index => nav.children[categories.findIndex(entry => entry[2] === index)]);
+
 categories.forEach(([title, name, target], i) => {
   const button = document.createElement('button');
   const icon = document.createElement('span');
-  if (typeof name === 'number') {
+  if (tags) button.textContent = title.replace('\n', ' ');
+  else if (typeof name === 'number') {
     icon.className = 'category-cell';
     icon.style.backgroundPosition = `${name % 3 * 50}% ${Math.floor(name / 3) * 50}%`;
   } else {
     icon.className = name;
     icon.append(image(name));
   }
-  button.append(icon, title);
+  if (!tags) button.append(icon, title);
   button.setAttribute('aria-pressed', String(target === 0));
   button.onclick = () => {
     if (search.value) {
@@ -222,7 +231,8 @@ categories.forEach(([title, name, target], i) => {
     groups.forEach(group => { group.hidden = target === undefined; });
     empty.hidden = target !== undefined;
     if (!empty.hidden) empty.textContent = 'В этой категории пока нет блюд';
-    else menu.scrollTo({ top: groups[target].offsetTop - groups[0].offsetTop, behavior: 'smooth' });
+    if (tags) goTo(button, groups[target]);
+    else if (empty.hidden) menu.scrollTo({ top: groups[target].offsetTop - groups[0].offsetTop, behavior: 'smooth' });
   };
   nav.append(button);
 });
