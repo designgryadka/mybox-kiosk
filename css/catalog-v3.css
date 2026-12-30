@@ -9,7 +9,7 @@
 .v3 main.catalog .language img { left: -28rem }
 .v3 main.catalog .language, .v3 #search { background-color: #00000012; box-shadow: inset 0 0 12rem #0000000a }
 /* The left padding balances the clear button, so the text is centered in the field. */
-.v3 #search { left: 264rem; width: 654rem; padding: 0 48rem 0 92rem; border: none; background-position: 20rem center; font: 400 24rem Juneau }
+.v3 #search { left: 264rem; width: 345rem; padding: 0 48rem 0 92rem; border: none; background-position: 20rem center; font: 400 24rem Juneau }
 
 /* Hides the categories. Not in Figma. The touch area is 80 px high, larger than the circle. */
 .nav-toggle {
@@ -66,6 +66,9 @@
 .v3 article.wide .photo { aspect-ratio: 546 / 331 }
 /* Search results may leave a gap before a wide card, the next card fills it. */
 .v3 section { grid-auto-flow: dense }
+
+/* The price follows the text at once, cards of one row may have it at different heights. */
+.v3 .card-price { margin-top: 0 }
 
 /* Spacing 464:9238: 32 px above the first title, 20 px between a title and its cards. */
 .v3 .menu { padding-top: 32rem }

@@ -23,6 +23,8 @@ export const useSearchKeyboard = version === 3;
 export const useRussianPromo = version === 3;
 export const useHorizontalMenu = version === 2;
 export const useModalCart = version === 2;
+// V3 lets the guest log in from the header of the catalog and the basket.
+export const useLoginButton = version === 3;
 // V3 offers loyalty points between the cart and the checkout page.
 export const useBonusStep = version === 3;
 // Only the V3 catalog has the sets and the cards two columns wide.
@@ -49,6 +51,8 @@ export const cartUrl = 'cart.html' + query;
 export const bonusUrl = 'bonus.html' + query;
 // The same phone page opened from the checkout, it asks for a code from SMS.
 export const loginUrl = bonusUrl + '&login=1';
+// The same page opened by the button in the header, it leads back to where the guest was.
+export const loginFromUrl = page => loginUrl + '&from=' + page;
 export const checkoutUrl = 'checkout.html' + query;
 export const paymentUrl = 'payment.html' + query;
 export const doneUrl = 'done.html' + query;

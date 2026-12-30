@@ -2,7 +2,7 @@ import './motion.js';
 import './home-link.js';
 import {readCart, saveCart, totals} from './cart-data.js';
 import {cartUrl, catalogUrl, checkoutUrl} from './version.js';
-import {bindBack} from './back-link.js';
+import {bindBack, goBack} from './back-link.js';
 import {phoneLength} from './phone.js';
 import {createPhoneField} from './phone-field.js';
 import {reward} from './loyalty.js';
@@ -11,13 +11,16 @@ import {confirmBySms} from './sms-code.js';
 
 const find = selector => document.querySelector(selector);
 const phone = createPhoneField(find('.phone'));
-const login = new URLSearchParams(location.search).has('login');
+const params = new URLSearchParams(location.search);
+const login = params.has('login');
+// The page with the header button that opened this one, nothing for the steps of the checkout.
+const origin = {catalog: catalogUrl, cart: cartUrl}[params.get('from')];
 const erase = createKeypad(find('.keypad'), press);
-// Opened from the checkout, the page starts with the number to correct, if there is one.
+// Opened to log in, the page starts with the number to correct, if there is one.
 const known = login && readCart().phone || '';
 let digits = known;
 
-if (!totals(readCart()).count) location.replace(catalogUrl);
+if (!origin && !totals(readCart()).count) location.replace(catalogUrl);
 
 const complete = () => digits.length === phoneLength;
 
@@ -33,7 +36,7 @@ function press(key) {
   draw();
 }
 
-// Only a new number from the checkout needs the code, the first step goes without it.
+// Only a new number entered to log in needs the code, the first step goes without it.
 async function confirm() {
   if (!login || digits === known || await confirmBySms()) proceed(digits);
 }
@@ -44,7 +47,8 @@ function proceed(phone) {
   if (cart.phone !== phone) delete cart.spendBonus;
   cart.phone = phone;
   saveCart(cart);
-  location.assign(checkoutUrl);
+  if (origin) goBack(origin);
+  else location.assign(checkoutUrl);
 }
 
 addEventListener('keydown', event => {
@@ -66,6 +70,6 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
 find('.reward').textContent = reward + ' M¥';
 find('.skip').onclick = () => proceed(known);
 find('.confirm').onclick = confirm;
-if (login) find('footer a').ariaLabel = 'Назад к оформлению';
-bindBack(find('footer a'), login ? checkoutUrl : cartUrl);
+if (login) find('footer a').ariaLabel = origin ? 'Назад' : 'Назад к оформлению';
+bindBack(find('footer a'), origin ?? (login ? checkoutUrl : cartUrl));
 draw();

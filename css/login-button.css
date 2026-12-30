@@ -1,0 +1,19 @@
+/* Log in button in the header of the V3 catalog and basket. Figma 464:9316, 507:27199. */
+.login-button {
+  position: absolute;
+  top: 24rem;
+  right: 165rem;
+  height: 64rem;
+  padding: 0 36rem 0 32rem;
+  border-radius: 64rem;
+  background: radial-gradient(100% 100% at 50% 0, #fff0, white), linear-gradient(#0033660d, #0033660d), white;
+  box-shadow: inset 0 2.98rem 2.41rem white, 0 2rem 3rem #0000000a, 0 1rem 4rem #00000012, 0 0 48rem #4d4d4d1a;
+  color: #09090b;
+  font: 600 24rem Inter, sans-serif;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Larger touch area for the terminal. */
+.login-button::after { content: ""; position: absolute; inset: -8rem }
+/* The language is narrower in the basket, the gap to it stays the same. */
+.cart .login-button { top: 25rem; right: 157rem }

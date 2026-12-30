@@ -4,13 +4,14 @@ import {mountCatalogScroll} from './catalog-scroll.js';
 import {mountCatalogNav} from './catalog-nav.js';
 import {mountVariantSwitch, mountTagPage, followGroups, stuckAt} from './catalog-variants.js';
 import {mountSearchKeyboard} from './search-keyboard.js';
+import {mountLoginButton} from './login-button.js';
 import {riseOnScroll, roll, bump, pop, fly} from './motion.js';
 import { rolls } from './rolls.js';
 import { readCart, saveCart, totals, meal, rubles } from './cart-data.js';
 import { openDish } from './dish.js';
 import { categories, sections, cardOffers, wideCards, allAvailable } from './catalog-data.js';
 
-import {version, usePromoHeader, useBannerStrip, useModalDish, useModalCart, useCollapsingPromo, useNavToggle, useSearchKeyboard, useVariantSwitch, catalogVariant, cartUrl, homeUrl} from './version.js';
+import {version, usePromoHeader, useBannerStrip, useModalDish, useModalCart, useCollapsingPromo, useNavToggle, useSearchKeyboard, useVariantSwitch, useLoginButton, catalogVariant, cartUrl, homeUrl} from './version.js';
 document.querySelector('main > a').href = homeUrl;
 document.body.classList.add('v' + version);
 document.body.classList.toggle('modal-products', useModalDish);
@@ -27,6 +28,7 @@ if (useBannerStrip) {
   catalog.querySelector('#search').placeholder = 'Найти блюдо';
   mountBannerStrip(catalog);
 }
+if (useLoginButton) mountLoginButton(document.querySelector('main.catalog > .language'), 'catalog');
 if (useModalCart) {
   document.querySelector('.basket').prepend(document.querySelector('.thumbnails'));
 }

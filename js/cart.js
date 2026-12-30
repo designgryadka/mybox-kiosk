@@ -1,11 +1,12 @@
 import './home-link.js';
 import {roll, bump, fold} from './motion.js';
+import {mountLoginButton} from './login-button.js';
 import {accompaniments} from './dish-options.js';
 import {extras, noodleNames} from './catalog-data.js';
 import {readCart, saveCart, meal, totals, sides, unitPrice, rubles} from './cart-data.js';
 import {createKeyboard, letters, promoKeys} from './keyboard.js';
 
-import {version, useModalCart, useBonusStep, useRussianPromo, catalogUrl, bonusUrl, checkoutUrl} from './version.js';
+import {version, useModalCart, useBonusStep, useRussianPromo, useLoginButton, catalogUrl, bonusUrl, checkoutUrl} from './version.js';
 document.body.classList.add('v' + version);
 let cart = readCart();
 const find = selector => document.querySelector(selector);
@@ -19,6 +20,7 @@ function leaveCart() {
   if (sheet) sheet.close();
   else location.assign(catalogUrl);
 }
+if (useLoginButton) mountLoginButton(find('.bar .language'), 'cart');
 if (useModalCart) {
   document.body.classList.add('sheet-cart');
   find('.close-cart').hidden = false;
