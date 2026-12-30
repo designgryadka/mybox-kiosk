@@ -9,7 +9,26 @@
 .v3 main.catalog .language img { left: -28rem }
 .v3 main.catalog .language, .v3 #search { background-color: #00000012; box-shadow: inset 0 0 12rem #0000000a }
 /* The left padding balances the clear button, so the text is centered in the field. */
-.v3 #search { left: 225rem; padding: 0 48rem 0 92rem; border: none; background-position: 20rem center; font: 400 24rem Juneau }
+.v3 #search { left: 264rem; width: 654rem; padding: 0 48rem 0 92rem; border: none; background-position: 20rem center; font: 400 24rem Juneau }
+
+/* Hides the categories. Not in Figma. The touch area is 80 px high, larger than the circle. */
+.nav-toggle {
+  position: absolute;
+  left: 184rem;
+  top: 24rem;
+  width: 64rem;
+  height: 64rem;
+  border-radius: 50%;
+  background: #00000012;
+  box-shadow: inset 0 0 12rem #0000000a;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-toggle::after { content: ""; position: absolute; inset: -8rem }
+.nav-toggle svg { display: block; width: 32rem; margin: auto; fill: none; stroke: #09090b; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
+.nav-toggle .arrow { transform-box: fill-box; transform-origin: center }
+/* The arrow crosses to the other side and turns over, the short line gives way to it. */
+.nav-hidden .nav-toggle .arrow { transform: translateX(17.5px) rotate(180deg) }
+.nav-hidden .nav-toggle .line { transform: translateX(-12px) }
 
 /* Banner cards 218:14534, enlarged from 256 × 318 so that the fourth one is cut by the screen edge. */
 .v3 .banner-strip {
@@ -52,6 +71,12 @@
 .v3 .menu { padding-top: 32rem }
 .v3 .menu h2 { margin-bottom: -12rem } /* The rows of the grid are 32 px apart. */
 
+/* The column leaves to the left and the dishes take its place, css/terminal.css sets its width of 205 px. */
+.v3 .nav-hidden nav { transform: translateX(-205rem); visibility: hidden }
+.v3 .nav-hidden .menu { width: 1080rem }
+/* As high as the usual card next to it, which is wider here. */
+.v3 .nav-hidden article.wide .photo { aspect-ratio: 682.67 / 416.33 }
+
 /* js/catalog-scroll.js sets data-promo on the first scroll, so nothing animates on load. */
 .v3 main[data-promo=compact] { --promo-height: 92rem }
 .v3 [data-promo=compact] .banner-strip { opacity: 0; visibility: hidden; transform: translateY(-48rem) }
@@ -72,7 +97,13 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .v3 [data-promo] { --collapse: 450ms cubic-bezier(.4, 0, .2, 1) }
-  .v3 [data-promo] :is(nav, .menu) { transition: top var(--collapse) }
+  .v3 main.catalog { --slide: 0ms }
+  .v3 main.nav-moves { --slide: 450ms cubic-bezier(.4, 0, .2, 1) }
+  .v3 [data-promo] :is(nav, .menu), .v3 .nav-moves :is(nav, .menu) {
+    transition: top var(--collapse, 0ms), width var(--slide), transform var(--slide), visibility var(--slide);
+  }
+  .nav-moves .wide .photo { transition: aspect-ratio var(--slide) }
+  .nav-moves .nav-toggle path { transition: transform 450ms cubic-bezier(.3, 1.3, .5, 1) }
   .v3 [data-promo] .banner-strip { transition: opacity var(--collapse), transform var(--collapse), visibility 450ms }
   .to-top { transition: opacity 250ms ease, transform 250ms ease, visibility 250ms }
 }

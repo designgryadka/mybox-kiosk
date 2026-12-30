@@ -12,6 +12,8 @@ export const useModalDish = version !== 1;
 export const useProductCard = version === 3;
 // V3 catalog: the banner row collapses on scroll and a back-to-top button appears.
 export const useCollapsingPromo = version === 3;
+// V3 catalog: a button in the header hides the column of categories.
+export const useNavToggle = version === 3;
 // V3 search opens its own keyboard, a kiosk browser may have none.
 export const useSearchKeyboard = version === 3;
 // MYBOX promo codes are Russian letters and digits.
