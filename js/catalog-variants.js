@@ -77,8 +77,9 @@ export function mountTagPage(catalog, nav, menu, search) {
   }
   page.addEventListener('scroll', update, {passive: true});
   update();
-  search.addEventListener('focus', () => {
-    // Results show up between the tags and the keyboard.
+  field.addEventListener('click', () => {
+    // Results show up between the tags and the keyboard. Not on focus: it comes when the button is pressed,
+    // the field would leave the pointer before the release and the tap would close the keyboard.
     if (page.scrollTop < pixels(stuckAt)) scrollPage(page, pixels(stuckAt));
   });
   return page;

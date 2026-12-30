@@ -130,6 +130,11 @@
 .v3 .to-top { bottom: 245rem }
 
 @media (prefers-reduced-motion: no-preference) {
-  .v3 .tag-bar :is(label, #search) { transition: width 320ms cubic-bezier(.4, 0, .2, 1) }
+  /* Not a transition of the width: while it runs, Chromium puts the caret back before every typed letter. */
+  .v3 .typing .tag-bar label { animation: search-open 320ms cubic-bezier(.4, 0, .2, 1) }
   .v3 .tag-bar nav { transition: opacity 200ms, visibility 200ms }
+}
+@keyframes search-open {
+  from { clip-path: inset(0 calc(100% - 74rem) 0 0 round 37rem) }
+  to { clip-path: inset(0 round 37rem) }
 }
