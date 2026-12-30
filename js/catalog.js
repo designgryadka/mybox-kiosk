@@ -1,6 +1,7 @@
 import {mountPromotions} from './promotions.js';
 import {mountBannerStrip} from './banner-strip.js';
 import {mountCatalogScroll} from './catalog-scroll.js';
+import {mountCatalogNav} from './catalog-nav.js';
 import {mountSearchKeyboard} from './search-keyboard.js';
 import {riseOnScroll, roll, bump, pop, fly} from './motion.js';
 import { rolls } from './rolls.js';
@@ -8,7 +9,7 @@ import { readCart, saveCart, totals, meal, rubles } from './cart-data.js';
 import { openDish } from './dish.js';
 import { categories, sections, cardOffers, wideCards, allAvailable } from './catalog-data.js';
 
-import {version, usePromoHeader, useBannerStrip, useModalDish, useModalCart, useCollapsingPromo, useSearchKeyboard, cartUrl, homeUrl} from './version.js';
+import {version, usePromoHeader, useBannerStrip, useModalDish, useModalCart, useCollapsingPromo, useNavToggle, useSearchKeyboard, cartUrl, homeUrl} from './version.js';
 document.querySelector('main > a').href = homeUrl;
 document.body.classList.add('v' + version);
 document.body.classList.toggle('modal-products', useModalDish);
@@ -34,6 +35,13 @@ const nav = document.querySelector('nav');
 const search = document.querySelector('#search');
 if (useCollapsingPromo) mountCatalogScroll(document.querySelector('main.catalog'), menu);
 let cart = readCart();
+if (useNavToggle) {
+  // Kept with the order, so the column stays hidden after a visit to the basket.
+  mountCatalogNav(document.querySelector('main.catalog'), nav, menu, !!cart.navHidden, hidden => {
+    cart.navHidden = hidden;
+    saveCart(cart);
+  });
+}
 const path = name => name === 'sauces' ? 'assets/catalog/sauces.png' : `assets/catalog/webp/${name}.webp`;
 const cards = [];
 let shownPrice = 0;

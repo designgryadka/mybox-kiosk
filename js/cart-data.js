@@ -25,10 +25,10 @@ export function saveCart(cart) {
   sessionStorage.setItem(storageKey, JSON.stringify(cart));
 }
 
-// Drops the phone number with everything that belongs to its owner. The dishes stay.
+// Drops the phone number with everything that belongs to its owner, and the hidden categories. The dishes stay.
 export function forgetCustomer() {
   const cart = readCart();
-  for (const key of ['phone', 'spendBonus', 'email', 'receipt']) delete cart[key];
+  for (const key of ['phone', 'spendBonus', 'email', 'receipt', 'navHidden']) delete cart[key];
   saveCart(cart);
 }
 
