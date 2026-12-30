@@ -14,12 +14,17 @@ function showHint(text, wrong) {
 
 createKeyboard(dialog.querySelector('.keyboard'), field, [...letters, '-_@.'], key => key.toLowerCase());
 field.oninput = () => showHint(intro, false);
+dialog.querySelector('.wipe').onclick = () => {
+  field.value = '';
+  field.oninput();
+  field.focus();
+};
 dialog.querySelector('.cross').onclick = () => dialog.close();
 dialog.querySelector('form').onsubmit = event => {
   event.preventDefault();
   const email = field.value.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(email)) {
-    shake(field);
+    shake(field.parentElement);
     return showHint('Проверь адрес, например name@mail.ru', true);
   }
   save(email);
